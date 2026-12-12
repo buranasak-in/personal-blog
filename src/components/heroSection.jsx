@@ -1,5 +1,5 @@
 
-function HeroSection() {
+export function HeroSection() {
   return (
     <section className="min-h-[calc(100vh-56px)] flex items-center px-6 py-12">
 
@@ -23,7 +23,7 @@ function HeroSection() {
         </div>
 
         {/* Center Image */}
-        <div className="w-full h-[436px] overflow-hidden rounded-xl">
+        <div className="w-full h-109 overflow-hidden rounded-xl">
           <img
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSoh3gTvN9fK1F5oxk-cMol0lM7AsJ6TBIISbWjq0DH3OE3ugTEyuMXb0&s=10"
             alt="Author with a cat outdoors"
@@ -63,5 +63,3 @@ function HeroSection() {
     </section>
   );
 }
-
-export default HeroSection;
