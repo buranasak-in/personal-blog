@@ -1,18 +1,17 @@
-import NavBar from "./components/navbar"
-import HeroSection from "./components/heroSection";
+import { Navbar } from "./components/navbar";
+import { HeroSection } from "./components/heroSection";
+import ArticleSection from "./components/ArticleSection";
+import { Footer } from "./components/Footer";
 
 function App() {
   return (
-
     <>
-      <NavBar />
+      <Navbar />
       <HeroSection />
-      <section>
-        <h1>My First React App on Vite</h1>
-      </section>
+      <ArticleSection />
+      <Footer />
     </>
-  
-  )
+  );
 }
 
 export default App;
