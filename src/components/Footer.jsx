@@ -15,7 +15,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2c2b27] text-white cursor-pointer transition-all duration-150 hover:scale-105 hover:opacity-90 active:scale-98 active:bg-[#080707]"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2c2b27] text-white cursor-pointer transition-all duration-150 hover:scale-105 hover:opacity-95 active:scale-98 active:bg-[#080707]"
             >
               <FaLinkedinIn className="h-3.5 w-3.5" />
             </a>
@@ -24,7 +24,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2c2b27] text-white cursor-pointer transition-all duration-150 hover:scale-105 hover:opacity-90 active:scale-98 active:bg-[#080707]"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2c2b27] text-white cursor-pointer transition-all duration-150 hover:scale-105 hover:opacity-95 active:scale-98 active:bg-[#080707]"
             >
               <FaGithub className="h-3.5 w-3.5" />
             </a>
@@ -33,7 +33,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Website"
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2c2b27] text-white cursor-pointer transition-all duration-150 hover:scale-105 hover:opacity-90 active:scale-98 active:bg-[#080707]"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#393835] text-white cursor-pointer transition-all duration-150 hover:scale-105 hover:opacity-95 active:scale-98 active:bg-[#080707]"
             >
               <FaGoogle className="h-3.5 w-3.5" />
             </a>

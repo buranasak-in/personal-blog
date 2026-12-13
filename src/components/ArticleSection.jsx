@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Search } from "lucide-react";
-import { Input } from "./ui/input";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -8,10 +9,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { BlogCard } from "./BlogCard";
+import { blogPosts } from "../data/blogPosts";
 
 const CATEGORIES = ["Highlight", "Cat", "Inspiration", "General"];
 
 export function ArticleSection() {
+  const [category, setCategory] = useState("Highlight");
+
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8">
       {/* หัวข้อ Section */}
@@ -24,19 +28,21 @@ export function ArticleSection() {
         {/* UI หน้าจอ Desktop */}
         <div className="hidden items-center justify-between gap-4 md:flex">
           <div className="flex items-center gap-2">
-            {CATEGORIES.map((category, index) => {
-              const isActive = index === 0;
+            {CATEGORIES.map((item) => {
+              const isSelected = item === category;
               return (
                 <button
-                  key={category}
+                  key={item}
                   type="button"
-                  className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 active:scale-95 ${
-                    isActive
-                      ? "bg-[#DFDDD9] text-[#26231E]"
-                      : "text-[#7A756E] hover:bg-[#E5E3DF] hover:text-[#26231E]"
+                  disabled={isSelected}
+                  onClick={() => setCategory(item)}
+                  className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 ${
+                    isSelected
+                      ? "cursor-default bg-[#DAD6D1] text-[#26231E]"
+                      : "cursor-pointer text-[#7A756E] hover:bg-[#F9F8F6] hover:text-[#26231E] active:scale-95"
                   }`}
                 >
-                  {category}
+                  {item}
                 </button>
               );
             })}
@@ -66,10 +72,11 @@ export function ArticleSection() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-medium text-[#7A756E]">
-              Category
-            </span>
-            <Select defaultValue="Highlight">
+            <span className="text-xs font-medium text-[#7A756E]">Category</span>
+            <Select
+              value={category}
+              onValueChange={(value) => setCategory(value)}
+            >
               <SelectTrigger
                 aria-label="Category"
                 className="h-11 w-full rounded-lg border-[#D8D5D0] bg-white px-3.5 text-sm text-[#26231E]"
@@ -77,9 +84,9 @@ export function ArticleSection() {
                 <SelectValue placeholder="Select category" />
               </SelectTrigger>
               <SelectContent>
-                {CATEGORIES.map((category) => (
-                  <SelectItem key={category} value={category}>
-                    {category}
+                {CATEGORIES.map((item) => (
+                  <SelectItem key={item} value={item}>
+                    {item}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -90,25 +97,17 @@ export function ArticleSection() {
 
       {/* รายการการ์ดบทความ / ผลงาน (2 คอลัมน์บน Desktop) */}
       <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
-        <BlogCard
-          image="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80"
-          category="Cat"
-          title="Understanding Cat Behavior: Why Your Feline Friend Acts the Way They Do"
-          description="Dive into the curious world of cat behavior, exploring why cats knead, purr, and chase imaginary prey. This article helps pet owners decode their feline's actions and build stronger bonds."
-          authorAvatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-          authorName="Thompson P."
-          date="11 September 2024"
-        />
-
-        <BlogCard
-          image="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80"
-          category="Cat"
-          title="The Fascinating World of Cats: Why We Love Our Furry Friends"
-          description="Cats have captivated human hearts for thousands of years. Whether lounging in a sunny spot or playfully chasing a string, these furry companions bring warmth and comfort."
-          authorAvatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-          authorName="Thompson P."
-          date="11 September 2024"
-        />
+        {blogPosts.map((post) => (
+          <BlogCard
+            key={post.id}
+            image={post.image}
+            category={post.category}
+            title={post.title}
+            description={post.description}
+            author={post.author}
+            date={post.date}
+          />
+        ))}
       </div>
     </section>
   );
