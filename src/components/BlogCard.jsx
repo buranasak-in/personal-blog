@@ -3,12 +3,11 @@ export function BlogCard({
   category,
   title,
   description,
-  authorAvatar,
-  authorName,
+  author,
   date,
 }) {
   return (
-    <article className="group flex flex-col">
+    <article className="group flex cursor-pointer flex-col">
       {/* รูปภาพปก */}
       <div className="aspect-video w-full overflow-hidden rounded-2xl bg-[#E5E3DF]">
         <img
@@ -37,12 +36,7 @@ export function BlogCard({
 
       {/* ผู้เขียนและวันที่ */}
       <div className="mt-4 flex items-center gap-2.5 text-xs text-[#6E6A63]">
-        <img
-          src={authorAvatar}
-          alt={authorName}
-          className="h-6 w-6 rounded-full object-cover"
-        />
-        <span className="font-medium text-[#26231E]">{authorName}</span>
+        <span className="font-medium text-[#26231E]">{author}</span>
         <span className="text-[#B5B0A8]">|</span>
         <span>{date}</span>
       </div>
