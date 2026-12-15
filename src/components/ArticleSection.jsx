@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import axios from "axios";
 import {
   Select,
   SelectContent,
@@ -9,12 +10,50 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { BlogCard } from "./BlogCard";
-import { blogPosts } from "../data/blogPosts";
+
 
 const CATEGORIES = ["Highlight", "Cat", "Inspiration", "General"];
+const API_URL = "https://blog-post-project-api.vercel.app/posts";
 
 export function ArticleSection() {
   const [category, setCategory] = useState("Highlight");
+  const [posts, setPosts] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function fetchPosts() {
+      try {
+        setIsLoading(true);
+        setError(null);
+
+        const params = {
+          page: 1,
+          limit: 6,
+        };
+
+        if (category !== "Highlight") {
+          params.category = category;
+        }
+
+        const response = await axios.get(API_URL, {
+          params,
+          signal: controller.signal,
+        });
+
+        setPosts(response.data.posts ?? []);
+      } catch (err) {
+        if (axios.isCancel(err)) return;
+        setError("ไม่สามารถโหลดข้อมูลบทความได้ ลองใหม่อีกครั้ง");
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchPosts();
+
+    return () => controller.abort();
+  }, [category]);
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8">
@@ -97,7 +136,7 @@ export function ArticleSection() {
 
       {/* รายการการ์ดบทความ / ผลงาน (2 คอลัมน์บน Desktop) */}
       <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
-        {blogPosts.map((post) => (
+        {posts.map((post) => (
           <BlogCard
             key={post.id}
             image={post.image}
