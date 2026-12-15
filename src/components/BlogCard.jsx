@@ -1,3 +1,5 @@
+import { formatArticleDate } from "../lib/formatDate";
+
 export function BlogCard({
   image,
   category,
@@ -35,10 +37,10 @@ export function BlogCard({
       </p>
 
       {/* ผู้เขียนและวันที่ */}
-      <div className="mt-4 flex items-center gap-2.5 text-xs text-[#6E6A63]">
-        <span className="font-medium text-[#26231E]">{author}</span>
-        <span className="text-[#B5B0A8]">|</span>
-        <span>{date}</span>
+      <div className="mt-4 flex items-center gap-2 text-xs text-[#7A756E]">
+        <span>{author}</span>
+        <span>|</span>
+        <span>{formatArticleDate(date)}</span>
       </div>
     </article>
   );
