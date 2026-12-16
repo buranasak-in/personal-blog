@@ -11,18 +11,34 @@ import {
 } from "@/components/ui/select";
 import { BlogCard } from "./BlogCard";
 
-
 const CATEGORIES = ["Highlight", "Cat", "Inspiration", "General"];
 const API_URL = "https://blog-post-project-api.vercel.app/posts";
 
 export function ArticleSection() {
   const [category, setCategory] = useState("Highlight");
+  const [searchInput, setSearchInput] = useState("");
+  const [keyword, setKeyword] = useState("");
   const [posts, setPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
   const [totalPosts, setTotalPosts] = useState(0);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+
+  // หน่วงเวลา 400ms หลังหยุดพิมพ์ ก่อนอัปเดต keyword และกลับไปหน้า 1
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const trimmed = searchInput.trim();
+      setKeyword((prevKeyword) => {
+        if (prevKeyword !== trimmed) {
+          setPage(1);
+        }
+        return trimmed;
+      });
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [searchInput]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -43,6 +59,10 @@ export function ArticleSection() {
 
         if (category !== "Highlight") {
           params.category = category;
+        }
+
+        if (keyword) {
+          params.keyword = keyword;
         }
 
         const response = await axios.get(API_URL, {
@@ -75,9 +95,13 @@ export function ArticleSection() {
     fetchPosts();
 
     return () => controller.abort();
-  }, [category, page]);
+  }, [category, page, keyword]);
 
   const hasMorePosts = posts.length < totalPosts;
+
+  const handleSearchChange = (e) => {
+    setSearchInput(e.target.value);
+  };
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8">
@@ -117,6 +141,8 @@ export function ArticleSection() {
           <div className="relative w-72">
             <Input
               type="text"
+              value={searchInput}
+              onChange={handleSearchChange}
               placeholder="Search"
               aria-label="Search articles"
               className="h-10 rounded-lg border-[#D8D5D0] bg-white pr-9 text-sm text-[#26231E] placeholder:text-[#8A857E]"
@@ -130,6 +156,8 @@ export function ArticleSection() {
           <div className="relative w-full">
             <Input
               type="text"
+              value={searchInput}
+              onChange={handleSearchChange}
               placeholder="Search"
               aria-label="Search articles"
               className="h-11 rounded-lg border-[#D8D5D0] bg-white pr-10 text-sm text-[#26231E] placeholder:text-[#8A857E]"
@@ -191,6 +219,7 @@ export function ArticleSection() {
                 description={post.description}
                 author={post.author}
                 date={post.date}
+                avatar={post.avatar}
               />
             ))}
           </div>
