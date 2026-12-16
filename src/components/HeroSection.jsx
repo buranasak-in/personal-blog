@@ -23,11 +23,11 @@ export function HeroSection() {
         </div>
 
         {/* Center Image */}
-        <div className="w-full h-109 overflow-hidden rounded-xl">
+        <div className="aspect-4/5 w-full max-w-xs mx-auto md:max-w-none md:w-79.5 md:h-109 overflow-hidden rounded-xl">
           <img
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSoh3gTvN9fK1F5oxk-cMol0lM7AsJ6TBIISbWjq0DH3OE3ugTEyuMXb0&s=10"
             alt="Author with a cat outdoors"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
           />
         </div>
 
