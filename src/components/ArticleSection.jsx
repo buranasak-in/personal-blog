@@ -201,7 +201,7 @@ export function ArticleSection() {
                 type="button"
                 disabled={isLoadingMore}
                 onClick={() => setPage((prevPage) => prevPage + 1)}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#C88A8A] bg-white px-7 py-3 text-sm font-medium text-[#26231E] transition-all duration-150 hover:bg-[#F9F8F6] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#aaa49d] hover:border-[#7A756E]  bg-white px-7 py-3 text-sm font-medium text-[#26231E] transition-all duration-150 hover:scale-102 hover:bg-[#F9F8F6] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {/* วงกลมหมุนเล็กๆ ด้านในปุ่มตอนกด View more */}
                 {isLoadingMore && (

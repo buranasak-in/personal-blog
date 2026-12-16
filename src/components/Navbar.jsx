@@ -35,14 +35,11 @@ export function Navbar() {
         {/* Mobile Dropdown Menu */}
         <div className="md:hidden">
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label="Open menu"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#2c2b27] transition-all duration-150 hover:bg-[#f0eeeb] active:scale-95"
-              >
-                <Menu className="h-5 w-5" />
-              </button>
+            <DropdownMenuTrigger
+              aria-label="Open menu"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#2c2b27] transition-all duration-150 hover:bg-[#f0eeeb] active:scale-95"
+            >
+              <Menu className="h-5 w-5" />
             </DropdownMenuTrigger>
 
             <DropdownMenuContent
