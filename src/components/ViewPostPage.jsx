@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
+import { SmilePlus, Copy, Check } from "lucide-react";
 import { formatArticleDate } from "../lib/formatDate";
+import { AuthRequiredDialog } from "./AuthRequiredDialog";
 
 const API_BASE_URL = "https://blog-post-project-api.vercel.app/posts";
 const DEFAULT_AVATAR =
@@ -13,6 +15,13 @@ export function ViewPostPage() {
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // สมมติสถานะว่ายังไม่ได้เข้าสู่ระบบตาม requirement
+  const isLoggedIn = false;
+
+  const [commentText, setCommentText] = useState("");
+  const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -42,6 +51,31 @@ export function ViewPostPage() {
     fetchPostDetail();
     return () => controller.abort();
   }, [postId]);
+
+  const handleLikeClick = () => {
+    if (!isLoggedIn) {
+      setIsAuthDialogOpen(true);
+      return;
+    }
+  };
+
+  const handleCommentSubmit = (e) => {
+    e.preventDefault();
+    if (!isLoggedIn) {
+      setIsAuthDialogOpen(true);
+      return;
+    }
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   if (isLoading) {
     return (
@@ -80,6 +114,10 @@ export function ViewPostPage() {
     );
   }
 
+  const likesCount = post.likes ?? post.likeCount ?? 321;
+  const shareUrl = encodeURIComponent(window.location.href);
+  const shareTitle = encodeURIComponent(post.title || "");
+
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8">
       {/* รูปภาพปกด้านบน */}
@@ -116,6 +154,92 @@ export function ViewPostPage() {
           <div className="markdown mt-6">
             <ReactMarkdown>{post.content || ""}</ReactMarkdown>
           </div>
+
+          {/* แถบ Like & Share */}
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#EFEEEC] px-4 py-3.5 sm:px-5">
+            <button
+              type="button"
+              onClick={handleLikeClick}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4D1CC] bg-white px-5 py-2.5 text-sm font-medium text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+            >
+              <SmilePlus className="h-4 w-4 text-[#26231E]" />
+              <span>{likesCount}</span>
+            </button>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4D1CC] bg-white px-5 py-2.5 text-sm font-medium text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 text-[#1F7A52]" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4 text-[#26231E]" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Share on Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4D1CC] bg-white text-sm font-bold text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+              >
+                f
+              </a>
+
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Share on LinkedIn"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4D1CC] bg-white text-xs font-bold text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+              >
+                in
+              </a>
+
+              <a
+                href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Share on Twitter"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4D1CC] bg-white text-sm font-bold text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+              >
+                𝕏
+              </a>
+            </div>
+          </div>
+
+          {/* ฟอร์ม Comment */}
+          <section className="mt-8">
+            <h2 className="text-base font-bold text-[#26231E]">Comment</h2>
+
+            <form onSubmit={handleCommentSubmit} className="mt-3">
+              <textarea
+                rows={4}
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                placeholder="What are your thoughts?"
+                className="w-full rounded-xl border border-[#D4D1CC] bg-white p-4 text-sm text-[#26231E] placeholder-[#8A857E] focus:border-[#2c2b27] focus:outline-none"
+              />
+
+              <div className="mt-3 flex justify-end">
+                <button
+                  type="submit"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#2c2b27] px-7 py-2.5 text-sm font-medium text-white transition-all duration-150 hover:opacity-95 active:scale-98 active:bg-[#080707]"
+                >
+                  Send
+                </button>
+              </div>
+            </form>
+          </section>
         </article>
 
         {/* การ์ดข้อมูลผู้เขียนด้านข้าง */}
@@ -147,6 +271,11 @@ export function ViewPostPage() {
           </p>
         </aside>
       </div>
+
+      <AuthRequiredDialog
+        isOpen={isAuthDialogOpen}
+        onClose={() => setIsAuthDialogOpen(false)}
+      />
     </main>
   );
 }
