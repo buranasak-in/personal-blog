@@ -24,7 +24,7 @@ export function AuthRequiredDialog({ isOpen, onClose, onLoginClick, onCreateAcco
           <X className="h-5 w-5" />
         </button>
 
-        <h2 className="mx-auto max-w-[240px] text-2xl font-bold leading-snug text-[#1E1D1B]">
+        <h2 className="mx-auto max-w-60 text-2xl font-bold leading-snug text-[#1E1D1B]">
           Create an account to continue
         </h2>
 
