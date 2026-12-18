@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
+
 import axios from "axios";
 import {
   Select,
@@ -10,14 +9,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { BlogCard } from "./BlogCard";
+import { ArticleSearchBox } from "./ArticleSearchBox";
 
 const CATEGORIES = ["Highlight", "Cat", "Inspiration", "General"];
 const API_URL = "https://blog-post-project-api.vercel.app/posts";
 
 export function ArticleSection() {
+  
   const [category, setCategory] = useState("Highlight");
-  const [searchInput, setSearchInput] = useState("");
-  const [keyword, setKeyword] = useState("");
+  
   const [posts, setPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -25,22 +25,16 @@ export function ArticleSection() {
   const [totalPosts, setTotalPosts] = useState(0);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
-  // หน่วงเวลา 400ms หลังหยุดพิมพ์ ก่อนอัปเดต keyword และกลับไปหน้า 1
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const trimmed = searchInput.trim();
-      setKeyword((prevKeyword) => {
-        if (prevKeyword !== trimmed) {
-          setPage(1);
-        }
-        return trimmed;
-      });
-    }, 400);
+  // State สำหรับโหมดแสดงผล BlogCard จากการกด Enter / แว่นขยาย
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [resetSearchSignal, setResetSearchSignal] = useState(0);
 
-    return () => clearTimeout(timer);
-  }, [searchInput]);
+  const isSearchMode = searchKeyword.length > 0;
 
   useEffect(() => {
+    if (isSearchMode) return;
+
     const controller = new AbortController();
     async function fetchPosts() {
       const isFirstPage = page === 1;
@@ -61,10 +55,7 @@ export function ArticleSection() {
           params.category = category;
         }
 
-        if (keyword) {
-          params.keyword = keyword;
-        }
-
+        
         const response = await axios.get(API_URL, {
           params,
           signal: controller.signal,
@@ -92,16 +83,32 @@ export function ArticleSection() {
         setIsLoadingMore(false);
       }
     }
+
     fetchPosts();
 
     return () => controller.abort();
-  }, [category, page, keyword]);
+  }, [category, page, isSearchMode]);
 
-  const hasMorePosts = posts.length < totalPosts;
-
-  const handleSearchChange = (e) => {
-    setSearchInput(e.target.value);
+  const handleSearchSubmit = (keyword, matchedPosts) => {
+    setSearchKeyword(keyword);
+    setSearchResults(matchedPosts);
   };
+
+  const handleSearchClear = () => {
+    setSearchKeyword("");
+    setSearchResults([]);
+  };
+
+  const handleCategoryChange = (nextCategory) => {
+    setSearchKeyword("");
+    setSearchResults([]);
+    setResetSearchSignal((prev) => prev + 1);
+    setCategory(nextCategory);
+    setPage(1);
+  };
+
+  const displayedPosts = isSearchMode ? searchResults : posts;
+  const hasMorePosts = !isSearchMode && posts.length < totalPosts;
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8">
@@ -116,16 +123,13 @@ export function ArticleSection() {
         <div className="hidden items-center justify-between gap-4 md:flex">
           <div className="flex items-center gap-2">
             {CATEGORIES.map((item) => {
-              const isSelected = item === category;
+              const isSelected = !isSearchMode && item === category;
               return (
                 <button
                   key={item}
                   type="button"
                   disabled={isSelected}
-                  onClick={() => {
-                    setCategory(item);
-                    setPage(1);
-                  }}
+                  onClick={() => handleCategoryChange(item)}
                   className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 ${
                     isSelected
                       ? "cursor-default bg-[#DAD6D1] text-[#26231E]"
@@ -138,41 +142,28 @@ export function ArticleSection() {
             })}
           </div>
 
-          <div className="relative w-72">
-            <Input
-              type="text"
-              value={searchInput}
-              onChange={handleSearchChange}
-              placeholder="Search"
-              aria-label="Search articles"
-              className="h-10 rounded-lg border-[#D8D5D0] bg-white pr-9 text-sm text-[#26231E] placeholder:text-[#8A857E]"
-            />
-            <Search className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#7A756E]" />
-          </div>
+          <ArticleSearchBox
+            className="w-72"
+            onSearchSubmit={handleSearchSubmit}
+            onSearchClear={handleSearchClear}
+            resetSignal={resetSearchSignal}
+          />
         </div>
 
         {/* UI หน้าจอ Mobile */}
         <div className="flex flex-col gap-4 md:hidden">
-          <div className="relative w-full">
-            <Input
-              type="text"
-              value={searchInput}
-              onChange={handleSearchChange}
-              placeholder="Search"
-              aria-label="Search articles"
-              className="h-11 rounded-lg border-[#D8D5D0] bg-white pr-10 text-sm text-[#26231E] placeholder:text-[#8A857E]"
-            />
-            <Search className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#7A756E]" />
-          </div>
+          <ArticleSearchBox
+            className="w-full max-w-none"
+            onSearchSubmit={handleSearchSubmit}
+            onSearchClear={handleSearchClear}
+            resetSignal={resetSearchSignal}
+          />
 
           <div className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-[#7A756E]">Category</span>
             <Select
-              value={category}
-              onValueChange={(value) => {
-                setCategory(value);
-                setPage(1);
-              }}
+              value={isSearchMode ? "" : category}
+              onValueChange={handleCategoryChange}
             >
               <SelectTrigger
                 aria-label="Category"
@@ -193,24 +184,24 @@ export function ArticleSection() {
       </div>
 
       {/* สถานะ Loading / Error / รายการการ์ดบทความ */}
-      {isLoading ? (
+      {isLoading && !isSearchMode ? (
         <div className="mt-8 flex flex-col items-center justify-center gap-2.5 py-16 text-xs font-medium tracking-wide text-[#7A756E]">
-          {/* วงกลมหมุนตอนโหลดครั้งแรกหรือเปลี่ยนหมวดหมู่ */}
+          
           <span className="h-5 w-5 animate-spin rounded-full border-[1.5px] border-[#D8D5D0] border-t-[#7A756E]" />
           <span>Loading...</span>
         </div>
-      ) : error ? (
+      ) : error && !isSearchMode ? (
         <div className="mt-8 py-12 text-center text-sm text-red-600">
           {error}
         </div>
-      ) : posts.length === 0 ? (
+      ) : displayedPosts.length === 0 ? (
         <div className="mt-8 py-12 text-center text-sm text-[#7A756E]">
           No articles found.
         </div>
       ) : (
         <>
           <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
-            {posts.map((post) => (
+            {displayedPosts.map((post) => (
               <BlogCard
                 key={post.id}
                 id={post.id}
@@ -231,9 +222,9 @@ export function ArticleSection() {
                 type="button"
                 disabled={isLoadingMore}
                 onClick={() => setPage((prevPage) => prevPage + 1)}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#aaa49d] hover:border-[#7A756E]  bg-white px-7 py-3 text-sm font-medium text-[#26231E] transition-all duration-150 hover:scale-102 hover:bg-[#F9F8F6] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#aaa49d] bg-white px-7 py-3 text-sm font-medium text-[#26231E] transition-all duration-150 hover:scale-102 hover:border-[#7A756E] hover:bg-[#F9F8F6] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {/* วงกลมหมุนเล็กๆ ด้านในปุ่มตอนกด View more */}
+                
                 {isLoadingMore && (
                   <span className="h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-[#D8D5D0] border-t-[#26231E]" />
                 )}
