@@ -5,6 +5,7 @@ import ArticleSection from "./components/ArticleSection";
 import { Footer } from "./components/Footer";
 import { ViewPostPage } from "./components/ViewPostPage";
 import { NotFoundPage } from "./components/NotFoundPage";
+import { Toaster } from "sonner";
 
 function HomePage() {
   return (
@@ -25,6 +26,8 @@ function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
+
+      <Toaster position="bottom-right" />
     </BrowserRouter>
   );
 }
