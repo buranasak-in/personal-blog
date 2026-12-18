@@ -1,14 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
-import { SmilePlus, Copy, Check } from "lucide-react";
+import { SmilePlus, Copy, Check, X } from "lucide-react";
 import { formatArticleDate } from "../lib/formatDate";
 import { AuthRequiredDialog } from "./AuthRequiredDialog";
+import { toast } from "sonner";
 
 const API_BASE_URL = "https://blog-post-project-api.vercel.app/posts";
 const DEFAULT_AVATAR =
   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSoh3gTvN9fK1F5oxk-cMol0lM7AsJ6TBIISbWjq0DH3OE3ugTEyuMXb0&s=10";
+const COPY_TOAST_ID = "copy-article-link-toast";
+const COPY_RESET_MS = 1800;
 
 export function ViewPostPage() {
   const { postId } = useParams();
@@ -18,6 +21,7 @@ export function ViewPostPage() {
 
   // สมมติสถานะว่ายังไม่ได้เข้าสู่ระบบตาม requirement
   const isLoggedIn = false;
+  const copyTimeoutRef = useRef(null);
 
   const [commentText, setCommentText] = useState("");
   const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false);
@@ -52,6 +56,14 @@ export function ViewPostPage() {
     return () => controller.abort();
   }, [postId]);
 
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
+
   const handleLikeClick = () => {
     if (!isLoggedIn) {
       setIsAuthDialogOpen(true);
@@ -68,12 +80,62 @@ export function ViewPostPage() {
   };
 
   const handleCopyLink = async () => {
+    const url = window.location.href;
+
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = url;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+
+      // รีเซ็ตตัวนับของปุ่ม Copied ให้เริ่มนับ 1800ms ใหม่ทุกครั้งที่กด
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      copyTimeoutRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimeoutRef.current = null;
+      }, COPY_RESET_MS);
+
+      // ใช้ id เดิมเพื่อให้ไม่ซ้อน และรีเซ็ตอายุของ toast รอบใหม่
+      toast.dismiss(COPY_TOAST_ID);
+      toast.custom(
+        (t) => (
+          <div className="flex w-90 max-w-[calc(100vw-2rem)] items-start justify-between gap-3 rounded-xl bg-[#5BBF63] px-5 py-4 text-white shadow-lg">
+            <div>
+              <p className="text-base font-bold leading-snug">Copied!</p>
+              <p className="mt-0.5 text-sm leading-snug text-white/95">
+                This article has been copied to your clipboard.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => toast.dismiss(t)}
+              aria-label="Close notification"
+              className="cursor-pointer rounded-md p-0.5 text-white/90 transition-colors hover:bg-white/15 hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+        ),
+        { id: COPY_TOAST_ID, duration: 3000 },
+      );
     } catch {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+        copyTimeoutRef.current = null;
+      }
       setCopied(false);
+      toast.error("ไม่สามารถคัดลอกลิงก์ได้");
     }
   };
 
@@ -114,10 +176,10 @@ export function ViewPostPage() {
     );
   }
 
-  const likesCount = post.likes ?? post.likeCount ?? 321;
+  const likesCount = post.likes ?? post.likeCount ?? 0;
   const shareUrl = encodeURIComponent(window.location.href);
-  const shareTitle = encodeURIComponent(post.title || "");
 
+  
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8">
       {/* รูปภาพปกด้านบน */}
@@ -160,9 +222,9 @@ export function ViewPostPage() {
             <button
               type="button"
               onClick={handleLikeClick}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4D1CC] bg-white px-5 py-2.5 text-sm font-medium text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#aaa49d] bg-white px-5 py-2.5 text-sm font-medium text-[#2c2b27] transition-all duration-150 hover:bg-[#f0eeeb] active:scale-98"
             >
-              <SmilePlus className="h-4 w-4 text-[#26231E]" />
+              <SmilePlus className="h-4 w-4 text-[#2c2b27]" />
               <span>{likesCount}</span>
             </button>
 
@@ -170,7 +232,7 @@ export function ViewPostPage() {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4D1CC] bg-white px-5 py-2.5 text-sm font-medium text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#aaa49d] bg-white px-5 py-2.5 text-sm font-medium text-[#2c2b27] transition-all duration-150 hover:bg-[#f0eeeb] active:scale-98"
               >
                 {copied ? (
                   <>
@@ -179,38 +241,41 @@ export function ViewPostPage() {
                   </>
                 ) : (
                   <>
-                    <Copy className="h-4 w-4 text-[#26231E]" />
+                    <Copy className="h-4 w-4 text-[#2c2b27]" />
                     <span>Copy</span>
                   </>
                 )}
               </button>
 
+              {/* Facebook */}
               <a
-                href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+                href={`https://www.facebook.com/share.php?u=${shareUrl}`}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Share on Facebook"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4D1CC] bg-white text-sm font-bold text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#aaa49d] bg-white text-sm font-bold text-[#2c2b27] transition-all duration-150 hover:bg-[#f0eeeb] active:scale-98"
               >
                 f
               </a>
 
+              {/* LinkedIn */}
               <a
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Share on LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4D1CC] bg-white text-xs font-bold text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#aaa49d] bg-white text-xs font-bold text-[#2c2b27] transition-all duration-150 hover:bg-[#f0eeeb] active:scale-98"
               >
                 in
               </a>
 
+              {/* Twitter / X */}
               <a
-                href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}
+                href={`https://www.twitter.com/share?&url=${shareUrl}`}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Share on Twitter"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4D1CC] bg-white text-sm font-bold text-[#26231E] transition-colors hover:bg-[#FAF9F7]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#aaa49d] bg-white text-sm font-bold text-[#2c2b27] transition-all duration-150 hover:bg-[#f0eeeb] active:scale-98"
               >
                 𝕏
               </a>
