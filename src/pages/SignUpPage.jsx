@@ -4,7 +4,7 @@ import { AuthCardLayout } from "@/features/auth/components/AuthCardLayout";
 import { SignUpForm } from "@/features/auth/components/SignUpForm";
 import { SignUpSuccessView } from "@/features/auth/components/SignUpSuccessView";
 
-export default function SignUpPage() {
+export default function SignUpPage({ existingUsers, onRegister }) {
   const navigate = useNavigate();
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -13,7 +13,11 @@ export default function SignUpPage() {
       {isSuccess ? (
         <SignUpSuccessView onContinue={() => navigate("/")} />
       ) : (
-        <SignUpForm onSuccess={() => setIsSuccess(true)} />
+        <SignUpForm
+          existingUsers={existingUsers}
+          onRegister={onRegister}
+          onSuccess={() => setIsSuccess(true)}
+        />
       )}
     </AuthCardLayout>
   );

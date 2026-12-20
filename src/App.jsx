@@ -12,6 +12,12 @@ import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
 
 function HomePage() {
+  const [users, setUsers] = useState(INITIAL_MOCK_USERS);
+
+  const handleRegisterUser = (newUser) => {
+    setUsers((prev) => [...prev, newUser]);
+  };
+
   return (
     <>
       <HeroSection />
@@ -37,7 +43,7 @@ function App() {
         </main>
 
         <Footer />
-        <Toaster position="bottom-right" />
+        <Toaster position="bottom-right" visibleToasts={1} />
       </div>
     </BrowserRouter>
   );

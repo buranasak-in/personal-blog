@@ -1,22 +1,33 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function validateSignUpForm(values) {
+export function validateSignUpForm(values, existingUsers = []) {
   const errors = {};
+  const trimmedName = values.name.trim();
+  const trimmedUsername = values.username.trim().toLowerCase();
+  const trimmedEmail = values.email.trim().toLowerCase();
 
-  if (!values.name.trim()) {
+  if (!trimmedName) {
     errors.name = "Please enter your full name.";
   }
 
-  if (!values.username.trim()) {
+  if (!trimmedUsername) {
     errors.username = "Please enter a username.";
-  } else if (values.username.trim().length < 3) {
+  } else if (trimmedUsername.length < 3) {
     errors.username = "Username must be at least 3 characters.";
+  } else if (
+    existingUsers.some((u) => u.username.toLowerCase() === trimmedUsername)
+  ) {
+    errors.username = "This username is already taken.";
   }
 
-  if (!values.email.trim()) {
+  if (!trimmedEmail) {
     errors.email = "Please enter your email.";
-  } else if (!EMAIL_REGEX.test(values.email.trim())) {
+  } else if (!EMAIL_REGEX.test(trimmedEmail)) {
     errors.email = "Please enter a valid email address.";
+  } else if (
+    existingUsers.some((u) => u.email.toLowerCase() === trimmedEmail)
+  ) {
+    errors.email = "This email is already in use.";
   }
 
   if (!values.password) {
@@ -30,10 +41,11 @@ export function validateSignUpForm(values) {
 
 export function validateLoginForm(values) {
   const errors = {};
+  const trimmedEmail = values.email.trim();
 
-  if (!values.email.trim()) {
+  if (!trimmedEmail) {
     errors.email = "Please enter your email.";
-  } else if (!EMAIL_REGEX.test(values.email.trim())) {
+  } else if (!EMAIL_REGEX.test(trimmedEmail)) {
     errors.email = "Please enter a valid email address.";
   }
 
