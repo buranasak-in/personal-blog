@@ -3,8 +3,8 @@ import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import ArticleSection from "./components/ArticleSection";
 import { Footer } from "./components/Footer";
-import { ViewPostPage } from "./components/ViewPostPage";
-import { NotFoundPage } from "./components/NotFoundPage";
+import ViewPostPage from "./pages/ViewPostPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import { Toaster } from "sonner";
 
 function HomePage() {
