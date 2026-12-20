@@ -1,11 +1,10 @@
-// src/features/articles/services/articlesApi.js
 import axios from "axios";
 import {
   ARTICLES_API_URL,
   ARTICLES_PAGE_LIMIT,
   SEARCH_FETCH_LIMIT,
-} from "@/constants/articles";
-import { extractPostsList } from "@/lib/searchArticles";
+} from "@/features/articles/constants/articles";
+import { extractPostsList } from "@/features/articles/utils/searchArticles";
 
 export async function fetchPostsPage({
   page = 1,

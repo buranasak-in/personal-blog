@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
-import { ARTICLES_PAGE_LIMIT } from "@/constants/articles";
+import { ARTICLES_PAGE_LIMIT } from "@/features/articles/constants/articles";
 import { fetchPostsPage } from "../services/articlesApi";
 
 export function useArticlesFeed({

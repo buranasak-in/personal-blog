@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ARTICLE_CATEGORIES } from "@/constants/articles";
+import { ARTICLE_CATEGORIES } from "@/features/articles/constants/articles";
 import { useArticlesFeed } from "../hooks/useArticlesFeed";
 import { ArticleCategoryBar } from "./ArticleCategoryBar";
 import { ArticleSearchBox } from "./ArticleSearchBox";

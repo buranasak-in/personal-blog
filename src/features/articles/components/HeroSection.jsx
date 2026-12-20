@@ -1,4 +1,4 @@
-import { DEFAULT_AUTHOR_AVATAR } from "@/constants/articles";
+import { DEFAULT_AUTHOR_AVATAR } from "@/features/articles/constants/articles";
 
 const HERO_CONTENT = {
   headingLines: ["Stay Informed,", "Stay Inspired"],

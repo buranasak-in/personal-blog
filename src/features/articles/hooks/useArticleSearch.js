@@ -1,8 +1,7 @@
-// src/features/articles/hooks/useArticleSearch.js
 import { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
-import { SEARCH_DEBOUNCE_MS } from "@/constants/articles";
-import { matchesArticleQuery } from "@/lib/searchArticles";
+import { SEARCH_DEBOUNCE_MS } from "@/features/articles/constants/articles";
+import { matchesArticleQuery } from "@/features/articles/utils/searchArticles";
 import { fetchPostsForSearch } from "../services/articlesApi";
 
 export function useArticleSearch({
@@ -56,7 +55,7 @@ export function useArticleSearch({
         onSearchClear?.();
       }
     },
-    [abortInFlightRequest, clearDebounceTimer, onSearchClear]
+    [abortInFlightRequest, clearDebounceTimer, onSearchClear],
   );
 
   const executeSearch = useCallback(
@@ -97,7 +96,7 @@ export function useArticleSearch({
         if (seq !== requestSeqRef.current || controller.signal.aborted) return;
 
         const matched = sourcePosts.filter((post) =>
-          matchesArticleQuery(post, trimmed)
+          matchesArticleQuery(post, trimmed),
         );
 
         lastFetchedQueryRef.current = trimmed;
@@ -127,7 +126,7 @@ export function useArticleSearch({
       initialPosts,
       onSearchSubmit,
       resetSearchState,
-    ]
+    ],
   );
 
   const handleQueryChange = useCallback(
@@ -145,7 +144,7 @@ export function useArticleSearch({
         executeSearch(nextValue);
       }, debounceMs);
     },
-    [clearDebounceTimer, debounceMs, executeSearch, resetSearchState]
+    [clearDebounceTimer, debounceMs, executeSearch, resetSearchState],
   );
 
   const submitSearch = useCallback(() => {

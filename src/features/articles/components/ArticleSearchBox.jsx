@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Loader2, X } from "lucide-react";
-import { getPostId } from "@/lib/searchArticles";
+import { getPostId } from "@/features/articles/utils/searchArticles";
 import { useArticleSearch } from "../hooks/useArticleSearch";
 
 export function ArticleSearchBox({

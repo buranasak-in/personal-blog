@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { DEFAULT_AUTHOR_AVATAR } from "@/constants/articles";
+import { DEFAULT_AUTHOR_AVATAR } from "@/features/articles/constants/articles";
 import { formatArticleDate } from "@/lib/formatDate";
 
 export function BlogCard({
