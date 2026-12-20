@@ -4,7 +4,7 @@ import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import { SmilePlus, Copy, Check, X } from "lucide-react";
 import { formatArticleDate } from "../lib/formatDate";
-import { AuthRequiredDialog } from "../components/AuthRequiredDialog";
+import { AuthRequiredDialog } from "../components/common/AuthRequiredDialog";
 import { toast } from "sonner";
 
 const API_BASE_URL = "https://blog-post-project-api.vercel.app/posts";

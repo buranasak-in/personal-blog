@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Navbar } from "./components/Navbar";
-import { HeroSection } from "./components/HeroSection";
-import ArticleSection from "./components/ArticleSection";
-import { Footer } from "./components/Footer";
+import { Navbar } from "./components/layout/Navbar";
+import { HeroSection } from "./features/articles/components/HeroSection";
+import ArticleSection from "./features/articles/components/ArticleSection";
+import { Footer } from "./components/layout/Footer";
 import ViewPostPage from "./pages/ViewPostPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { Toaster } from "sonner";
