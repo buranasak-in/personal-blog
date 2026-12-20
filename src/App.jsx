@@ -1,11 +1,15 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Toaster } from "sonner";
 import { Navbar } from "./components/layout/Navbar";
+import { Footer } from "./components/layout/Footer";
+
 import { HeroSection } from "./features/articles/components/HeroSection";
 import ArticleSection from "./features/articles/components/ArticleSection";
-import { Footer } from "./components/layout/Footer";
+
 import ViewPostPage from "./pages/ViewPostPage";
 import NotFoundPage from "./pages/NotFoundPage";
-import { Toaster } from "sonner";
+import SignUpPage from "./pages/SignUpPage";
+import LoginPage from "./pages/LoginPage";
 
 function HomePage() {
   return (
@@ -19,15 +23,22 @@ function HomePage() {
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/post/:postId" element={<ViewPostPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-      <Footer />
+      <div className="flex min-h-screen flex-col bg-[#F9F8F6]">
+        <Navbar />
 
-      <Toaster position="bottom-right" />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/post/:postId" element={<ViewPostPage />} />
+            <Route path="/signup" element={<SignUpPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+
+        <Footer />
+        <Toaster position="bottom-right" />
+      </div>
     </BrowserRouter>
   );
 }

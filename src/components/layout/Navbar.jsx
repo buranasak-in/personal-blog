@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Menu } from "lucide-react";
 import {
   DropdownMenu,
@@ -15,8 +15,26 @@ const AUTH_BUTTON_STYLES = {
 };
 
 export function Navbar({ onLoginClick, onSignupClick }) {
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    if (onLoginClick) {
+      onLoginClick();
+      return;
+    }
+    navigate("/login");
+  };
+
+  const handleSignup = () => {
+    if (onSignupClick) {
+      onSignupClick();
+      return;
+    }
+    navigate("/signup");
+  };
+
   return (
-    <nav className="w-full border-b border-[#e5e2df]">
+    <nav className="w-full border-b border-[#e5e2df] bg-[#F9F8F6]">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
         <Link to="/" className="text-2xl font-semibold text-[#2c2b27]">
           HS<span className="text-[#8caa8b]">.</span>
@@ -26,7 +44,7 @@ export function Navbar({ onLoginClick, onSignupClick }) {
         <div className="hidden items-center gap-2 md:flex">
           <button
             type="button"
-            onClick={onLoginClick}
+            onClick={handleLogin}
             className={AUTH_BUTTON_STYLES.secondary}
           >
             Log in
@@ -34,7 +52,7 @@ export function Navbar({ onLoginClick, onSignupClick }) {
 
           <button
             type="button"
-            onClick={onSignupClick}
+            onClick={handleSignup}
             className={AUTH_BUTTON_STYLES.primary}
           >
             Sign up
@@ -57,14 +75,14 @@ export function Navbar({ onLoginClick, onSignupClick }) {
               className="w-60 rounded-2xl border-[#e5e2df] bg-white p-2.5 shadow-md"
             >
               <DropdownMenuItem
-                onClick={onLoginClick}
+                onClick={handleLogin}
                 className="cursor-pointer justify-center rounded-full border border-[#aaa49d] py-2.5 text-sm font-medium text-[#2c2b27] focus:bg-[#f0eeeb]"
               >
                 Log in
               </DropdownMenuItem>
 
               <DropdownMenuItem
-                onClick={onSignupClick}
+                onClick={handleSignup}
                 className="mt-1.5 cursor-pointer justify-center rounded-full bg-[#2c2b27] py-2.5 text-sm font-medium text-white focus:bg-[#080707] focus:text-white"
               >
                 Sign up
