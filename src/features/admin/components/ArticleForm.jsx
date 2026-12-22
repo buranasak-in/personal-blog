@@ -47,6 +47,7 @@ export function ArticleForm({
     const err = validateAvatarFile(file);
     if (err) {
       setImageError(err);
+      e.target.value = "";
       return;
     }
 
@@ -124,7 +125,7 @@ export function ArticleForm({
         <div className="space-y-2">
           <p className="text-sm text-[#7A756E]">Thumbnail image</p>
           <div className="flex flex-wrap items-end gap-5">
-            <div className="flex h-48 w-80 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#D8D5D0] bg-[#F4F2EE]">
+            <div className="flex h-48 w-full max-w-80 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#D8D5D0] bg-[#F4F2EE]">
               {thumbnailUrl ? (
                 <img
                   src={thumbnailUrl}
@@ -160,10 +161,19 @@ export function ArticleForm({
 
         {/* Category */}
         <div className="max-w-md space-y-1.5">
-          <label className="block text-sm text-[#7A756E]">Category</label>
+          <label
+            htmlFor="article-category"
+            className="block text-sm text-[#7A756E]"
+          >
+            Category
+          </label>
           <select
+            id="article-category"
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              if (formError) setFormError("");
+            }}
             className="h-11 w-full rounded-lg border border-[#D8D5D0] bg-white px-3.5 text-sm text-[#26231E] focus:border-[#26231E] focus:outline-none"
           >
             <option value="">Select category</option>

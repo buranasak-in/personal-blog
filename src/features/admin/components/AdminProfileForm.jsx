@@ -80,14 +80,14 @@ export function AdminProfileForm({ user, onSaveProfile }) {
       </div>
 
       <div className="max-w-xl space-y-6">
-        <div className="flex flex-wrap items-center gap-5 border-b border-[#EAE7E1] pb-7">
+        <div className="flex min-w-0 flex-col items-start gap-4 border-b border-[#EAE7E1] pb-7 sm:flex-row sm:items-center sm:gap-5">
           <UserAvatar
             src={avatarUrl}
             alt={name || "Admin avatar"}
-            sizeClass="h-24 w-24"
+            sizeClass="h-24 w-24 shrink-0"
             iconClass="h-10 w-10"
           />
-          <div>
+          <div className="min-w-0">
             <input
               ref={fileInputRef}
               type="file"
@@ -98,7 +98,7 @@ export function AdminProfileForm({ user, onSaveProfile }) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-6 py-2.5 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
+              className="max-w-full cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-6 py-2.5 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
             >
               Upload profile picture
             </button>

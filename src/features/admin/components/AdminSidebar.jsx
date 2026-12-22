@@ -39,7 +39,7 @@ export function AdminSidebar({ onLogout, onCloseMobile }) {
             type="button"
             onClick={onCloseMobile}
             aria-label="Close sidebar"
-            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#E5E2DF] active:scale-98 lg:hidden"
+            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#E5E2DF] active:scale-98 md:hidden"
           >
             <X className="h-5 w-5" />
           </button>
