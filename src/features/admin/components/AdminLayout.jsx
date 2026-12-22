@@ -24,10 +24,10 @@ export function AdminLayout({ onLogout }) {
   }, [mobileOpen]);
 
   return (
-    <div className="flex min-h-screen overflow-x-hidden bg-[#FAF9F7] text-[#26231E]">
+    <div className="flex min-h-screen bg-[#FAF9F7] text-[#26231E]">
       {/* Desktop / Tablet sidebar */}
       <div className="hidden md:block">
-        <div className="sticky top-0 h-screen">
+        <div className="sticky top-0 h-screen overflow-y-auto">
           <AdminSidebar onLogout={onLogout} />
         </div>
       </div>
@@ -57,7 +57,7 @@ export function AdminLayout({ onLogout }) {
       )}
 
       {/* Main content area */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         <div className="flex items-center justify-between border-b border-[#E5E2DF] bg-[#F1EFEA] px-4 py-3 md:hidden">
           <button
             type="button"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { ResetPasswordModal } from "./ResetPasswordModal";
@@ -21,6 +21,13 @@ export function ResetPasswordForm({ user, onResetPassword }) {
   const [errors, setErrors] = useState({});
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const timeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   const handleChange = (field) => (event) => {
     const value = event.target.value;
@@ -43,8 +50,10 @@ export function ResetPasswordForm({ user, onResetPassword }) {
   };
 
   const handleConfirmReset = () => {
+    if (isSubmitting) return;
     setIsSubmitting(true);
-    setTimeout(() => {
+
+    timeoutRef.current = setTimeout(() => {
       onResetPassword?.(form.newPassword);
       setIsSubmitting(false);
       setIsModalOpen(false);
@@ -94,7 +103,7 @@ export function ResetPasswordForm({ user, onResetPassword }) {
         <div className="pt-2">
           <button
             type="submit"
-            className="w-full cursor-pointer rounded-full bg-[#26231E] px-8 py-3 text-sm font-medium text-white transition-opacity hover:opacity-95 sm:w-auto active:scale-98"
+            className="w-full cursor-pointer rounded-full bg-[#26231E] px-8 py-3 text-sm font-medium text-white transition-opacity hover:opacity-95 active:scale-98 sm:w-auto"
           >
             Reset password
           </button>
@@ -104,7 +113,9 @@ export function ResetPasswordForm({ user, onResetPassword }) {
       <ResetPasswordModal
         open={isModalOpen}
         isSubmitting={isSubmitting}
-        onCancel={() => setIsModalOpen(false)}
+        onCancel={() => {
+          if (!isSubmitting) setIsModalOpen(false);
+        }}
         onConfirm={handleConfirmReset}
       />
     </>
