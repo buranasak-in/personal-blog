@@ -156,7 +156,7 @@ export function ArticleForm({
                 <p className="mt-2 text-xs text-[#E15566]">{imageError}</p>
               )}
             </div>
-          </div>
+          </div> 
         </div>
 
         {/* Category */}

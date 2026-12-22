@@ -54,7 +54,7 @@ export function AdminSidebar({ onLogout, onCloseMobile }) {
             to={to}
             onClick={onCloseMobile}
             className={({ isActive }) =>
-              `flex cursor-pointer items-center gap-3 rounded-lg px-4 py-3 text-sm transition active:scale-98 ${
+              `flex cursor-pointer items-center gap-3 rounded-lg px-4 py-3 text-sm transition ${
                 isActive
                   ? "bg-[#DFDCD5] font-medium text-[#26231E]"
                   : "text-[#5A554F] hover:bg-[#E7E4DD] hover:text-[#26231E]"
@@ -72,7 +72,7 @@ export function AdminSidebar({ onLogout, onCloseMobile }) {
         <Link
           to="/"
           onClick={onCloseMobile}
-          className="flex cursor-pointer items-center gap-3 px-6 py-3 text-sm text-[#5A554F] transition hover:bg-[#E7E4DD] hover:text-[#26231E] active:scale-98"
+          className="flex cursor-pointer items-center gap-3 px-6 py-3 text-sm text-[#5A554F] transition hover:bg-[#E7E4DD] hover:text-[#26231E]"
         >
           <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>hh. website</span>
@@ -84,7 +84,7 @@ export function AdminSidebar({ onLogout, onCloseMobile }) {
             onCloseMobile?.();
             onLogout?.();
           }}
-          className="flex w-full cursor-pointer items-center gap-3 px-6 py-3 text-left text-sm text-[#5A554F] transition hover:bg-[#E7E4DD] hover:text-[#26231E] active:scale-98"
+          className="flex w-full cursor-pointer items-center gap-3 px-6 py-3 text-left text-sm text-[#5A554F] transition hover:bg-[#E7E4DD] hover:text-[#26231E]"
         >
           <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>Log out</span>

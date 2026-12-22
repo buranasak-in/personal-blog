@@ -25,3 +25,33 @@ export const INITIAL_ADMIN_ARTICLES = [
     updatedAt: "2026-12-19",
   },
 ];
+
+export const INITIAL_NOTIFICATIONS = [
+  {
+    id: "notif-1",
+    title: "New draft article created",
+    description: "A new article was saved as draft and is waiting for review.",
+    createdAt: "2 hours ago",
+    read: false,
+    targetPath: "/admin/articles",
+    targetLabel: "View articles",
+  },
+  {
+    id: "notif-2",
+    title: "Category updated",
+    description: "Articles linked to the renamed category were synced.",
+    createdAt: "Yesterday",
+    read: false,
+    targetPath: "/admin/categories",
+    targetLabel: "View categories",
+  },
+  {
+    id: "notif-3",
+    title: "Admin profile saved",
+    description: "Profile details and avatar were updated successfully.",
+    createdAt: "3 days ago",
+    read: true,
+    targetPath: "/admin/profile",
+    targetLabel: "View profile",
+  },
+];

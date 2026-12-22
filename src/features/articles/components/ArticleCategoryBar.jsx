@@ -47,14 +47,18 @@ export function ArticleCategoryBar({
         >
           <SelectTrigger
             aria-label="Category"
-            className="h-11 w-full rounded-lg border-[#D8D5D0] bg-white px-3.5 text-sm text-[#26231E]"
+            className="h-11 w-full cursor-pointer rounded-lg border-[#D8D5D0] bg-white px-3.5 text-sm text-[#26231E]"
           >
             <SelectValue placeholder="Select category" />
           </SelectTrigger>
           <SelectContent>
             {categories.map((item) => (
-              <SelectItem key={item} value={item}>
-                {item}
+              <SelectItem 
+                key={item} 
+                value={item}
+                className="cursor-pointer"
+                >
+                  {item}
               </SelectItem>
             ))}
           </SelectContent>
