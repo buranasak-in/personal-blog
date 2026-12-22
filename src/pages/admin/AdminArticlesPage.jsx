@@ -1,24 +1,29 @@
 import { useMemo, useState } from "react";
-import { Search, RotateCcw } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Search, RotateCcw, Plus, Trash2, Pencil } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { INITIAL_ADMIN_ARTICLES } from "@/features/admin/data/mockAdminData";
 import { ArticleStatusBadge } from "@/features/admin/components/ArticleStatusBadge";
 
-export default function AdminArticlesPage() {
-  const [articles] = useState(INITIAL_ADMIN_ARTICLES);
+export default function AdminArticlesPage({
+  articles = INITIAL_ADMIN_ARTICLES,
+  categories: propCategories = [],
+  onDeleteArticle,
+}) {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
 
-  // ดึงหมวดหมู่แบบไม่ซ้ำจากรายการบทความที่มีอยู่
+  
   const categories = useMemo(() => {
-    const unique = new Set(
-      articles.map((item) => item.category).filter(Boolean),
-    );
+    const unique = new Set([
+      ...propCategories,
+      ...articles.map((item) => item.category).filter(Boolean),
+    ]);
     return ["all", ...Array.from(unique)];
-  }, [articles]);
+  }, [articles, propCategories]);
 
-  // กรองบทความตาม search, status และ category
+
   const filteredArticles = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -52,7 +57,7 @@ export default function AdminArticlesPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-8 sm:px-10">
       {/* Header */}
-      <div className="mb-6 flex flex-col gap-2 border-b border-[#EAE7E1] pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex flex-col gap-3 border-b border-[#EAE7E1] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-[#26231E]">
             Article management
@@ -61,6 +66,14 @@ export default function AdminArticlesPage() {
             Showing {filteredArticles.length} of {articles.length} articles
           </p>
         </div>
+
+        <Link
+          to="/admin/articles/new"
+          className="inline-flex items-center gap-2 self-start rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 sm:self-auto"
+        >
+          <Plus className="h-4 w-4" />
+          <span>Create article</span>
+        </Link>
       </div>
 
       {/* Search & Filters */}
@@ -115,6 +128,9 @@ export default function AdminArticlesPage() {
               <th className="px-5 py-3.5 font-medium">Category</th>
               <th className="px-5 py-3.5 font-medium">Status</th>
               <th className="px-5 py-3.5 font-medium">Updated</th>
+              {onDeleteArticle && (
+                <th className="px-5 py-3.5 text-right font-medium">Action</th>
+              )}
             </tr>
           </thead>
           <tbody className="divide-y divide-[#EFECE6]">
@@ -130,17 +146,39 @@ export default function AdminArticlesPage() {
                   <td className="px-5 py-4 text-[#5A554F]">
                     {article.category}
                   </td>
-                  <td className="px-5 py-4">
-                    <ArticleStatusBadge status={article.status} />
-                  </td>
+                  
                   <td className="px-5 py-4 text-[#7A756E]">
                     {article.updatedAt}
+                  </td>
+                  <td className="px-5 py-4 text-right">
+                    <div className="inline-flex items-center gap-1">
+                      <Link
+                        to={`/admin/articles/${article.id}/edit`}
+                        aria-label={`Edit ${article.title}`}
+                        className="rounded-lg p-1.5 text-[#7A756E] hover:bg-[#F5F3EF] hover:text-[#26231E]"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Link>
+                      {onDeleteArticle && (
+                        <button
+                          type="button"
+                          onClick={() => onDeleteArticle(article.id)}
+                          aria-label={`Delete ${article.title}`}
+                          className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] hover:bg-[#F5F3EF] hover:text-[#B42318]"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan={4} className="px-5 py-12 text-center">
+                <td
+                  colSpan={onDeleteArticle ? 5 : 4}
+                  className="px-5 py-12 text-center"
+                >
                   <p className="text-sm font-medium text-[#26231E]">
                     No articles match your filters
                   </p>

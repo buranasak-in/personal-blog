@@ -1,34 +1,27 @@
+export const INITIAL_ADMIN_CATEGORIES = ["Cat", "General", "Inspiration"];
+
 export const INITIAL_ADMIN_ARTICLES = [
-    {
-      id: "art-1",
-      title: "Understanding React Router v7 Nested Layouts",
-      category: "Frontend",
-      status: "published",
-      author: "Admin",
-      updatedAt: "2026-12-18",
-    },
-    {
-      id: "art-2",
-      title: "Tailwind CSS Liquid Glass Patterns for Modern UI",
-      category: "Design",
-      status: "draft",
-      author: "Admin",
-      updatedAt: "2026-12-19",
-    },
-    {
-      id: "art-3",
-      title: "Debounced Search with Open Library API",
-      category: "JavaScript",
-      status: "published",
-      author: "Admin",
-      updatedAt: "2026-12-20",
-    },
-    {
-      id: "art-4",
-      title: "Structuring Feature Folders in Vite Projects",
-      category: "Architecture",
-      status: "draft",
-      author: "Admin",
-      updatedAt: "2026-12-21",
-    },
-  ];
+  {
+    id: "art-1",
+    title:
+      "Understanding Cat Behavior: Why Your Feline Friend Acts the Way They Do",
+    category: "Cat",
+    author: "Thompson P.",
+    introduction: "Why cats behave the way they do in everyday routines.",
+    content: "Full article content...",
+    thumbnailUrl: "",
+    status: "published",
+    updatedAt: "2026-12-18",
+  },
+  {
+    id: "art-2",
+    title: "The Fascinating World of Cats: Why We Love Our Furry Friends",
+    category: "Cat",
+    author: "Thompson P.",
+    introduction: "Cats have captivated human hearts for thousands of years.",
+    content: "1. Independent Yet Affectionate\n\n...",
+    thumbnailUrl: "",
+    status: "published",
+    updatedAt: "2026-12-19",
+  },
+];

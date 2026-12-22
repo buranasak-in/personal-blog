@@ -27,6 +27,13 @@ import AdminCategoriesPage from "./pages/admin/AdminCategoriesPage";
 import AdminProfilePage from "./pages/admin/AdminProfilePage";
 import AdminNotificationsPage from "./pages/admin/AdminNotificationsPage";
 import AdminResetPasswordPage from "./pages/admin/AdminResetPasswordPage";
+import AdminEditArticlePage from "./pages/admin/AdminEditArticlePage";
+
+import {
+  INITIAL_ADMIN_ARTICLES,
+  INITIAL_ADMIN_CATEGORIES,
+} from "./features/admin/data/mockAdminData";
+import AdminCreateArticlePage from "./pages/admin/AdminCreateArticlePage";
 
 function HomePage() {
   return (
@@ -42,6 +49,9 @@ function AppContent() {
   const [currentUser, setCurrentUser] = useState(null);
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
+
+  const [articles, setArticles] = useState(INITIAL_ADMIN_ARTICLES);
+  const [categories, setCategories] = useState(INITIAL_ADMIN_CATEGORIES);
 
   const handleRegisterUser = (newUser) => {
     setUsers((prev) => [...prev, newUser]);
@@ -74,6 +84,39 @@ function AppContent() {
 
   const handleResetPassword = (newPassword) => {
     syncUserState((prev) => ({ ...prev, password: newPassword }));
+  };
+
+  const handleCreateArticle = (newArticle) => {
+    setArticles((prev) => [newArticle, ...prev]);
+  };
+
+  const handleAddCategory = (name) => {
+    setCategories((prev) => (prev.includes(name) ? prev : [...prev, name]));
+  };
+
+  const handleRenameCategory = (oldName, newName) => {
+    setCategories((prev) =>
+      prev.map((cat) => (cat === oldName ? newName : cat)),
+    );
+    setArticles((prev) =>
+      prev.map((article) =>
+        article.category === oldName
+          ? { ...article, category: newName }
+          : article,
+      ),
+    );
+  };
+
+  const handleDeleteCategory = (name) => {
+    setCategories((prev) => prev.filter((cat) => cat !== name));
+  };
+
+  const handleUpdateArticle = (updatedArticle) => {
+    setArticles((prev) =>
+      prev.map((item) =>
+        item.id === updatedArticle.id ? updatedArticle : item,
+      ),
+    );
   };
 
   return (
@@ -144,10 +187,51 @@ function AppContent() {
             <Route
               path="articles"
               element={
-                <AdminArticlesPage currentUser={currentUser} users={users} />
+                <AdminArticlesPage
+                  articles={articles}
+                  categories={categories}
+                  onDeleteArticle={(id) =>
+                    setArticles((prev) => prev.filter((item) => item.id !== id))
+                  }
+                />
               }
             />
-            <Route path="categories" element={<AdminCategoriesPage />} />
+            <Route
+              path="articles/:articleId/edit"
+              element={
+                <AdminEditArticlePage
+                  articles={articles}
+                  categories={categories}
+                  onUpdateArticle={handleUpdateArticle}
+                  onDeleteArticle={(id) =>
+                    setArticles((prev) => prev.filter((item) => item.id !== id))
+                  }
+                />
+              }
+            />
+            <Route
+              path="articles/new"
+              element={
+                <AdminCreateArticlePage
+                  categories={categories}
+                  currentUser={currentUser}
+                  onCreateArticle={handleCreateArticle}
+                />
+              }
+            />
+            <Route
+              path="categories"
+              element={
+                <AdminCategoriesPage
+                  categories={categories}
+                  articles={articles}
+                  onAddCategory={handleAddCategory}
+                  onRenameCategory={handleRenameCategory}
+                  onDeleteCategory={handleDeleteCategory}
+                />
+              }
+            />
+
             <Route
               path="profile"
               element={
