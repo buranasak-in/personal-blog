@@ -1,35 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
-import { Bell, CheckCheck, Trash2, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowUpRight, Bell, CheckCheck, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
-const INITIAL_NOTIFICATIONS = [
-  {
-    id: "notif-1",
-    title: "New draft article created",
-    description: "A new article was saved as draft and is waiting for review.",
-    createdAt: "2 hours ago",
-    read: false,
-  },
-  {
-    id: "notif-2",
-    title: "Category updated",
-    description: "Articles linked to the renamed category were synced.",
-    createdAt: "Yesterday",
-    read: false,
-  },
-  {
-    id: "notif-3",
-    title: "Admin profile saved",
-    description: "Profile details and avatar were updated successfully.",
-    createdAt: "3 days ago",
-    read: true,
-  },
-];
+import { INITIAL_NOTIFICATIONS } from "@/features/admin/data/mockAdminData";
 
 export default function AdminNotificationsPage() {
   const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
   const [filter, setFilter] = useState("all"); // "all" | "unread"
   const [selectedNotification, setSelectedNotification] = useState(null);
+
+  const navigate = useNavigate();
+
+  const handleViewTarget = (item) => {
+    if (!item?.targetPath) return;
+    setSelectedNotification(null);
+    navigate(item.targetPath);
+  };
 
   const unreadCount = useMemo(
     () => notifications.filter((item) => !item.read).length,
@@ -245,7 +232,7 @@ export default function AdminNotificationsPage() {
               {selectedNotification.description}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#EAE7E1] pt-4">
+            <div className="flex items-center justify-between gap-3 border-t border-[#EAE7E1] pt-4">
               <button
                 type="button"
                 onClick={() => handleDelete(selectedNotification.id)}
@@ -255,13 +242,25 @@ export default function AdminNotificationsPage() {
                 <span>Delete</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setSelectedNotification(null)}
-                className="cursor-pointer rounded-full bg-[#26231E] px-5 py-2 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
-              >
-                Close
-              </button>
+              <div className="flex items-center gap-2">
+                {selectedNotification.targetPath && (
+                  <button
+                    type="button"
+                    onClick={() => handleViewTarget(selectedNotification)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C8C3BC] bg-white px-4 py-2 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
+                  >
+                    <span>{selectedNotification.targetLabel || "View"}</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedNotification(null)}
+                  className="cursor-pointer rounded-full bg-[#26231E] px-5 py-2 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </div>
         </div>

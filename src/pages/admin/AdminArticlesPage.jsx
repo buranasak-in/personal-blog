@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, RotateCcw, Plus, Trash2, Pencil, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -20,7 +20,17 @@ export default function AdminArticlesPage({
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
+  const [articleToDelete, setArticleToDelete] = useState(null);
 
+  useEffect(() => {
+    if (!articleToDelete) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setArticleToDelete(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [articleToDelete]);
 
   const categories = useMemo(() => {
     const unique = new Set([
@@ -30,7 +40,7 @@ export default function AdminArticlesPage({
     return ["all", ...Array.from(unique)];
   }, [articles, propCategories]);
 
-
+  
   const filteredArticles = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -61,6 +71,12 @@ export default function AdminArticlesPage({
     setCategoryFilter("all");
   };
 
+  const handleConfirmDelete = () => {
+    if (!articleToDelete) return;
+    onDeleteArticle?.(articleToDelete.id);
+    setArticleToDelete(null);
+  };
+
   return (
     <section className="mx-auto max-w-6xl px-6 py-8 sm:px-10">
       {/* Header */}
@@ -76,7 +92,7 @@ export default function AdminArticlesPage({
 
         <Link
           to="/admin/articles/new"
-          className="inline-flex items-center gap-2 self-start rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white cursor-pointer hover:opacity-90 active:scale-98 sm:self-auto"
+          className="inline-flex cursor-pointer items-center gap-2 self-start rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 active:scale-98 sm:self-auto"
         >
           <Plus className="h-4 w-4" />
           <span>Create article</span>
@@ -197,7 +213,7 @@ export default function AdminArticlesPage({
                       {onDeleteArticle && (
                         <button
                           type="button"
-                          onClick={() => onDeleteArticle(article.id)}
+                          onClick={() => setArticleToDelete(article)}
                           aria-label={`Delete ${article.title}`}
                           className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#F5F3EF] hover:text-[#B42318] active:scale-98"
                         >
@@ -233,6 +249,58 @@ export default function AdminArticlesPage({
           </tbody>
         </table>
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {articleToDelete && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-article-dialog-title"
+          onClick={() => setArticleToDelete(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md rounded-2xl bg-white px-7 py-8 text-center shadow-xl"
+          >
+            <button
+              type="button"
+              onClick={() => setArticleToDelete(null)}
+              aria-label="Close modal"
+              className="absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#7A756E] transition hover:bg-[#F5F3EF] hover:text-[#26231E] active:scale-98"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <h2
+              id="delete-article-dialog-title"
+              className="text-xl font-semibold text-[#26231E]"
+            >
+              Delete article
+            </h2>
+            <p className="mt-2 text-sm text-[#7A756E]">
+              Do you want to delete this article?
+            </p>
+
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setArticleToDelete(null)}
+                className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-7 py-2.5 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmDelete}
+                className="cursor-pointer rounded-full bg-[#26231E] px-7 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

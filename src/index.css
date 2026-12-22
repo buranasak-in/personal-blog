@@ -209,3 +209,7 @@
   margin: 2em 0;
   border-radius: 12px;
 }
+
+html {
+  scrollbar-gutter: stable;
+}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Pencil, Plus, Search, Trash2, Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
@@ -16,6 +16,17 @@ export default function AdminCategoriesPage({
   const [editingName, setEditingName] = useState(null);
   const [editingValue, setEditingValue] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [categoryToDelete, setCategoryToDelete] = useState(null);
+
+  useEffect(() => {
+    if (!categoryToDelete) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setCategoryToDelete(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [categoryToDelete]);
 
   const articleCountByCategory = useMemo(() => {
     const map = new Map();
@@ -88,7 +99,7 @@ export default function AdminCategoriesPage({
     toast.success("Category updated", { id: "admin-category-toast" });
   };
 
-  const handleDelete = (category) => {
+  const requestDelete = (category) => {
     const usedCount = articleCountByCategory.get(category) || 0;
     if (usedCount > 0) {
       toast.error("Cannot delete category in use", {
@@ -98,7 +109,24 @@ export default function AdminCategoriesPage({
       return;
     }
 
-    onDeleteCategory?.(category);
+    setCategoryToDelete(category);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!categoryToDelete) return;
+    const target = categoryToDelete;
+    setCategoryToDelete(null);
+
+    const usedCount = articleCountByCategory.get(target) || 0;
+    if (usedCount > 0) {
+      toast.error("Cannot delete category in use", {
+        id: "admin-category-toast",
+        description: `${usedCount} article(s) still use "${target}".`,
+      });
+      return;
+    }
+
+    onDeleteCategory?.(target);
     toast.success("Category deleted", { id: "admin-category-toast" });
   };
 
@@ -235,7 +263,7 @@ export default function AdminCategoriesPage({
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleDelete(category)}
+                            onClick={() => requestDelete(category)}
                             aria-label={`Delete ${category}`}
                             className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#FEF3F2] hover:text-[#B42318] active:scale-98"
                           >
@@ -260,6 +288,58 @@ export default function AdminCategoriesPage({
           </tbody>
         </table>
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {categoryToDelete && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-category-dialog-title"
+          onClick={() => setCategoryToDelete(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md rounded-2xl bg-white px-7 py-8 text-center shadow-xl"
+          >
+            <button
+              type="button"
+              onClick={() => setCategoryToDelete(null)}
+              aria-label="Close modal"
+              className="absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#7A756E] transition hover:bg-[#F5F3EF] hover:text-[#26231E] active:scale-98"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <h2
+              id="delete-category-dialog-title"
+              className="text-xl font-semibold text-[#26231E]"
+            >
+              Delete category
+            </h2>
+            <p className="mt-2 text-sm text-[#7A756E]">
+              Do you want to delete &ldquo;{categoryToDelete}&rdquo;?
+            </p>
+
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setCategoryToDelete(null)}
+                className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-7 py-2.5 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmDelete}
+                className="cursor-pointer rounded-full bg-[#26231E] px-7 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
