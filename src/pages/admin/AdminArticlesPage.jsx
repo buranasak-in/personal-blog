@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, RotateCcw, Plus, Trash2, Pencil } from "lucide-react";
+import { Search, RotateCcw, Plus, Trash2, Pencil, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { INITIAL_ADMIN_ARTICLES } from "@/features/admin/data/mockAdminData";
 import { ArticleStatusBadge } from "@/features/admin/components/ArticleStatusBadge";
 
@@ -14,7 +21,7 @@ export default function AdminArticlesPage({
   const [statusFilter, setStatusFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
 
-  
+
   const categories = useMemo(() => {
     const unique = new Set([
       ...propCategories,
@@ -28,7 +35,7 @@ export default function AdminArticlesPage({
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
     return articles.filter((article) => {
-        const matchesSearch =
+      const matchesSearch =
         !normalizedQuery ||
         (article.title ?? "").toLowerCase().includes(normalizedQuery) ||
         (article.author ?? "").toLowerCase().includes(normalizedQuery);
@@ -78,44 +85,72 @@ export default function AdminArticlesPage({
 
       {/* Search & Filters */}
       <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="relative lg:col-span-6">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8E8981]" />
-          <Input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by title or author..."
-            aria-label="Search articles"
-            className="h-11 rounded-lg border-[#D8D5D0] bg-white pl-10 text-[#26231E]"
-          />
+        <div className="lg:col-span-6">
+          <div className="relative flex items-center">
+            <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#8E8981]" />
+            <Input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by title or author..."
+              aria-label="Search articles"
+              className="h-11 rounded-lg border-[#D8D5D0] bg-white pr-10 pl-10 text-[#26231E]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#7A756E] transition-all duration-150 hover:bg-[#f0eeeb] hover:text-[#2c2b27] active:scale-98"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="lg:col-span-3">
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            aria-label="Filter by status"
-            className="h-11 w-full rounded-lg border border-[#D8D5D0] bg-white px-3 text-sm text-[#26231E] focus:border-[#26231E] focus:outline-none"
-          >
-            <option value="all">All statuses</option>
-            <option value="published">Published</option>
-            <option value="draft">Draft</option>
-          </select>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger
+              aria-label="Filter by status"
+              className="h-11 w-full cursor-pointer rounded-lg border-[#D8D5D0] bg-white px-3 text-sm text-[#26231E] transition active:scale-98"
+            >
+              <SelectValue placeholder="All statuses" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all" className="cursor-pointer">
+                All statuses
+              </SelectItem>
+              <SelectItem value="published" className="cursor-pointer">
+                Published
+              </SelectItem>
+              <SelectItem value="draft" className="cursor-pointer">
+                Draft
+              </SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         <div className="lg:col-span-3">
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            aria-label="Filter by category"
-            className="h-11 w-full rounded-lg border border-[#D8D5D0] bg-white px-3 text-sm text-[#26231E] focus:border-[#26231E] focus:outline-none"
-          >
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category === "all" ? "All categories" : category}
-              </option>
-            ))}
-          </select>
+          <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+            <SelectTrigger
+              aria-label="Filter by category"
+              className="h-11 w-full cursor-pointer rounded-lg border-[#D8D5D0] bg-white px-3 text-sm text-[#26231E] transition active:scale-98"
+            >
+              <SelectValue placeholder="All categories" />
+            </SelectTrigger>
+            <SelectContent>
+              {categories.map((category) => (
+                <SelectItem
+                  key={category}
+                  value={category}
+                  className="cursor-pointer"
+                >
+                  {category === "all" ? "All categories" : category}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
@@ -175,10 +210,7 @@ export default function AdminArticlesPage({
               ))
             ) : (
               <tr>
-                <td
-                  colSpan={5}
-                  className="px-5 py-12 text-center"
-                >
+                <td colSpan={5} className="px-5 py-12 text-center">
                   <p className="text-sm font-medium text-[#26231E]">
                     No articles match your filters
                   </p>

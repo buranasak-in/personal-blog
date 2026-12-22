@@ -143,16 +143,26 @@ export default function AdminCategoriesPage({
       )}
 
       {/* Search */}
-      <div className="relative mb-5 max-w-sm">
-        <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8E8981]" />
+      <div className="relative mb-5 flex max-w-sm items-center">
+        <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#8E8981]" />
         <Input
-          type="search"
+          type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search category..."
           aria-label="Search category"
-          className="h-10 rounded-lg border-[#D8D5D0] bg-white pl-10 text-sm"
+          className="h-10 rounded-lg border-[#D8D5D0] bg-white pr-10 pl-10 text-sm"
         />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery("")}
+            aria-label="Clear search"
+            className="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#7A756E] transition-all duration-150 hover:bg-[#f0eeeb] hover:text-[#2c2b27] active:scale-98"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       {/* Table */}

@@ -94,7 +94,7 @@ export function ArticleSearchBox({
   const showDropdown = isOpen && query.trim().length > 0;
 
   return (
-    <div ref={containerRef} className={`relative w-full max-w-sm ${className}`}>
+    <div ref={containerRef} className={`relative w-full ${className}`}>
       <div className="relative flex items-center">
         <input
           type="text"
