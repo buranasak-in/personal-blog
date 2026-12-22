@@ -14,9 +14,9 @@ import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
+import AdminPage from "./pages/AdminPage";
 
 function HomePage() {
-  
   return (
     <>
       <HeroSection />
@@ -114,6 +114,16 @@ function App() {
                   />
                 ) : (
                   <Navigate to="/login" replace />
+                )
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                currentUser?.role === "admin" ? (
+                  <AdminPage currentUser={currentUser} users={users} />
+                ) : (
+                  <Navigate to="/" replace />
                 )
               }
             />

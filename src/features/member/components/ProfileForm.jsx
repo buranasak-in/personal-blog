@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
+
 import { Input } from "@/components/ui/input";
 import { UserAvatar } from "./UserAvatar";
+import {
+  validateAvatarFile,
+  validateProfileForm,
+} from "../utils/memberValidation";
+import { showMemberSuccessToast } from "../utils/memberToast";
 
 const PROFILE_TOAST_ID = "profile-save-toast";
 
@@ -23,19 +28,9 @@ export function ProfileForm({ user, onSaveProfile }) {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setErrors((prev) => ({
-        ...prev,
-        avatar: "Please select an image file.",
-      }));
-      return;
-    }
-
-    if (file.size > 2 * 1024 * 1024) {
-      setErrors((prev) => ({
-        ...prev,
-        avatar: "Image must be 2MB or smaller.",
-      }));
+    const avatarError = validateAvatarFile(file);
+    if (avatarError) {
+      setErrors((prev) => ({ ...prev, avatar: avatarError }));
       return;
     }
 
@@ -51,10 +46,7 @@ export function ProfileForm({ user, onSaveProfile }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const nextErrors = {};
-
-    if (!name.trim()) nextErrors.name = "Please enter your name.";
-    if (!username.trim()) nextErrors.username = "Please enter a username.";
+    const nextErrors = validateProfileForm({ name, username });
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -70,27 +62,11 @@ export function ProfileForm({ user, onSaveProfile }) {
       });
       setIsSaving(false);
 
-      toast.custom(
-        (id) => (
-          <div className="flex w-[calc(100vw-2rem)] max-w-md items-start justify-between gap-3 rounded-xl bg-[#12B76A] px-5 py-4 text-white shadow-lg">
-            <div>
-              <p className="text-sm font-semibold">Saved profile</p>
-              <p className="mt-0.5 text-xs text-white/90">
-                Your profile has been successfully updated
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => toast.dismiss(id)}
-              aria-label="Close notification"
-              className="cursor-pointer text-sm leading-none text-white/80 hover:text-white"
-            >
-              ✕
-            </button>
-          </div>
-        ),
-        { id: PROFILE_TOAST_ID, duration: 3500 },
-      );
+      showMemberSuccessToast({
+        id: PROFILE_TOAST_ID,
+        title: "Saved profile",
+        description: "Your profile has been successfully updated",
+      });
     }, 200);
   };
 
@@ -193,7 +169,7 @@ export function ProfileForm({ user, onSaveProfile }) {
         <button
           type="submit"
           disabled={isSaving}
-          className="w-full cursor-pointer rounded-full bg-[#26231E] px-10 py-3 text-sm font-medium text-white transition-opacity hover:opacity-95 disabled:opacity-60 sm:w-auto"
+          className="w-full cursor-pointer rounded-full bg-[#26231E] px-10 py-3 text-sm font-medium text-white transition-opacity hover:opacity-95 disabled:opacity-60 sm:w-auto active:scale-98"
         >
           {isSaving ? "Saving..." : "Save"}
         </button>
