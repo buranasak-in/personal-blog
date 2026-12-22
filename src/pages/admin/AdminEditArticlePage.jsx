@@ -28,7 +28,7 @@ export default function AdminEditArticlePage({
           </p>
           <Link
             to="/admin/articles"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
+            className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Article management</span>

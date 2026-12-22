@@ -74,8 +74,7 @@ export default function AdminCategoriesPage({
     }
 
     const duplicated = categories.some(
-      (cat) =>
-        cat !== oldName && cat.toLowerCase() === trimmed.toLowerCase(),
+      (cat) => cat !== oldName && cat.toLowerCase() === trimmed.toLowerCase(),
     );
     if (duplicated) {
       setErrorMessage("This category already exists.");
@@ -132,7 +131,7 @@ export default function AdminCategoriesPage({
         />
         <button
           type="submit"
-          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
+          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
         >
           <Plus className="h-4 w-4" />
           <span>Add category</span>
@@ -201,7 +200,7 @@ export default function AdminCategoriesPage({
                             type="button"
                             onClick={() => saveEdit(category)}
                             aria-label="Save category"
-                            className="cursor-pointer rounded-lg p-1.5 text-[#027A48] hover:bg-[#ECFDF3]"
+                            className="cursor-pointer rounded-lg p-1.5 text-[#027A48] transition hover:bg-[#ECFDF3] active:scale-98"
                           >
                             <Check className="h-4 w-4" />
                           </button>
@@ -209,7 +208,7 @@ export default function AdminCategoriesPage({
                             type="button"
                             onClick={cancelEdit}
                             aria-label="Cancel editing"
-                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] hover:bg-[#F5F3EF]"
+                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#F5F3EF] active:scale-98"
                           >
                             <X className="h-4 w-4" />
                           </button>
@@ -220,7 +219,7 @@ export default function AdminCategoriesPage({
                             type="button"
                             onClick={() => startEdit(category)}
                             aria-label={`Edit ${category}`}
-                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] hover:bg-[#F5F3EF] hover:text-[#26231E]"
+                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#F5F3EF] hover:text-[#26231E] active:scale-98"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -228,7 +227,7 @@ export default function AdminCategoriesPage({
                             type="button"
                             onClick={() => handleDelete(category)}
                             aria-label={`Delete ${category}`}
-                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] hover:bg-[#FEF3F2] hover:text-[#B42318]"
+                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#FEF3F2] hover:text-[#B42318] active:scale-98"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>

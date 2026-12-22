@@ -84,7 +84,7 @@ export default function AdminResetPasswordPage({ user, onResetPassword }) {
 
         <button
           type="submit"
-          className="cursor-pointer rounded-full bg-[#26231E] px-8 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="cursor-pointer rounded-full bg-[#26231E] px-8 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
         >
           Reset password
         </button>
@@ -167,7 +167,7 @@ export default function AdminResetPasswordPage({ user, onResetPassword }) {
         <button
           type="button"
           onClick={() => setShowPasswords((prev) => !prev)}
-          className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#5A554F] hover:text-[#26231E]"
+          className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#5A554F] transition hover:text-[#26231E] active:scale-98"
         >
           {showPasswords ? (
             <>

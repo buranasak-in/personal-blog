@@ -23,6 +23,8 @@ export default function AdminProfilePage({ user, onSaveProfile }) {
     setUsername(user?.username || "");
     setBio(user?.bio || "");
     setAvatarUrl(user?.avatarUrl || "");
+    setAvatarError("");
+    setErrors({});
   }, [user]);
 
   const handleFileChange = (event) => {
@@ -77,7 +79,7 @@ export default function AdminProfilePage({ user, onSaveProfile }) {
         <h1 className="text-2xl font-semibold text-[#26231E]">Profile</h1>
         <button
           type="submit"
-          className="cursor-pointer rounded-full bg-[#26231E] px-8 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="cursor-pointer rounded-full bg-[#26231E] px-8 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
         >
           Save
         </button>
@@ -102,7 +104,7 @@ export default function AdminProfilePage({ user, onSaveProfile }) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-6 py-2.5 text-sm font-medium text-[#26231E] hover:bg-[#F5F3EF]"
+              className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-6 py-2.5 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
             >
               Upload profile picture
             </button>

@@ -26,7 +26,7 @@ export function AdminLayout({ onLogout }) {
             type="button"
             aria-label="Close backdrop"
             onClick={() => setMobileOpen(false)}
-            className="flex-1 bg-black/30"
+            className="flex-1 cursor-pointer bg-black/30 transition-opacity"
           />
         </div>
       )}
@@ -38,7 +38,7 @@ export function AdminLayout({ onLogout }) {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open admin menu"
-            className="flex items-center gap-2 rounded-lg px-2 py-1 text-sm font-medium text-[#26231E] hover:bg-[#E5E2DF]"
+            className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm font-medium text-[#26231E] transition hover:bg-[#E5E2DF] active:scale-98"
           >
             <Menu className="h-5 w-5" />
             <span>Admin menu</span>

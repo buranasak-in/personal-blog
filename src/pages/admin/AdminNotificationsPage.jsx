@@ -80,7 +80,7 @@ export default function AdminNotificationsPage() {
           type="button"
           onClick={handleMarkAllAsRead}
           disabled={unreadCount === 0}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C8C3BC] bg-white px-5 py-2 text-sm font-medium text-[#26231E] hover:bg-[#F5F3EF] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C8C3BC] bg-white px-5 py-2 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           <CheckCheck className="h-4 w-4" />
           <span>Mark all as read</span>
@@ -92,7 +92,7 @@ export default function AdminNotificationsPage() {
         <button
           type="button"
           onClick={() => setFilter("all")}
-          className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+          className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors active:scale-98 ${
             filter === "all"
               ? "bg-[#26231E] text-white"
               : "bg-white text-[#6E6961] border border-[#E5E2DF] hover:bg-[#F5F3EF]"
@@ -103,7 +103,7 @@ export default function AdminNotificationsPage() {
         <button
           type="button"
           onClick={() => setFilter("unread")}
-          className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+          className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors active:scale-98 ${
             filter === "unread"
               ? "bg-[#26231E] text-white"
               : "bg-white text-[#6E6961] border border-[#E5E2DF] hover:bg-[#F5F3EF]"
@@ -126,7 +126,7 @@ export default function AdminNotificationsPage() {
               <button
                 type="button"
                 onClick={() => handleMarkAsRead(item.id)}
-                className="flex flex-1 cursor-pointer items-start gap-3.5 text-left"
+                className="flex flex-1 cursor-pointer items-start gap-3.5 text-left transition active:scale-98"
               >
                 <span
                   className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${
@@ -156,7 +156,7 @@ export default function AdminNotificationsPage() {
                 type="button"
                 onClick={() => handleDelete(item.id)}
                 aria-label={`Delete ${item.title}`}
-                className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] hover:bg-[#FEF3F2] hover:text-[#B42318]"
+                className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#FEF3F2] hover:text-[#B42318] active:scale-98"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

@@ -28,10 +28,10 @@ export default function AdminArticlesPage({
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
     return articles.filter((article) => {
-      const matchesSearch =
+        const matchesSearch =
         !normalizedQuery ||
-        article.title.toLowerCase().includes(normalizedQuery) ||
-        article.author?.toLowerCase().includes(normalizedQuery);
+        (article.title ?? "").toLowerCase().includes(normalizedQuery) ||
+        (article.author ?? "").toLowerCase().includes(normalizedQuery);
 
       const matchesStatus =
         statusFilter === "all" || article.status === statusFilter;
@@ -69,7 +69,7 @@ export default function AdminArticlesPage({
 
         <Link
           to="/admin/articles/new"
-          className="inline-flex items-center gap-2 self-start rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 sm:self-auto"
+          className="inline-flex items-center gap-2 self-start rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white cursor-pointer hover:opacity-90 active:scale-98 sm:self-auto"
         >
           <Plus className="h-4 w-4" />
           <span>Create article</span>
@@ -128,9 +128,7 @@ export default function AdminArticlesPage({
               <th className="px-5 py-3.5 font-medium">Category</th>
               <th className="px-5 py-3.5 font-medium">Status</th>
               <th className="px-5 py-3.5 font-medium">Updated</th>
-              {onDeleteArticle && (
-                <th className="px-5 py-3.5 text-right font-medium">Action</th>
-              )}
+              <th className="px-5 py-3.5 text-right font-medium">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#EFECE6]">
@@ -146,16 +144,18 @@ export default function AdminArticlesPage({
                   <td className="px-5 py-4 text-[#5A554F]">
                     {article.category}
                   </td>
-                  
-                  <td className="px-5 py-4 text-[#7A756E]">
+                  <td className="px-5 py-4">
+                    <ArticleStatusBadge status={article.status} />
+                  </td>
+                  <td className="whitespace-nowrap px-5 py-4 text-[#7A756E]">
                     {article.updatedAt}
                   </td>
-                  <td className="px-5 py-4 text-right">
+                  <td className="whitespace-nowrap px-5 py-4 text-right">
                     <div className="inline-flex items-center gap-1">
                       <Link
                         to={`/admin/articles/${article.id}/edit`}
                         aria-label={`Edit ${article.title}`}
-                        className="rounded-lg p-1.5 text-[#7A756E] hover:bg-[#F5F3EF] hover:text-[#26231E]"
+                        className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#F5F3EF] hover:text-[#26231E] active:scale-98"
                       >
                         <Pencil className="h-4 w-4" />
                       </Link>
@@ -164,7 +164,7 @@ export default function AdminArticlesPage({
                           type="button"
                           onClick={() => onDeleteArticle(article.id)}
                           aria-label={`Delete ${article.title}`}
-                          className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] hover:bg-[#F5F3EF] hover:text-[#B42318]"
+                          className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#F5F3EF] hover:text-[#B42318] active:scale-98"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -176,7 +176,7 @@ export default function AdminArticlesPage({
             ) : (
               <tr>
                 <td
-                  colSpan={onDeleteArticle ? 5 : 4}
+                  colSpan={5}
                   className="px-5 py-12 text-center"
                 >
                   <p className="text-sm font-medium text-[#26231E]">
@@ -189,7 +189,7 @@ export default function AdminArticlesPage({
                     <button
                       type="button"
                       onClick={handleResetFilters}
-                      className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#D8D5D0] bg-white px-4 py-2 text-xs font-medium text-[#26231E] hover:bg-[#F7F5F2]"
+                      className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#D8D5D0] bg-white px-4 py-2 text-xs font-medium text-[#26231E] transition hover:bg-[#F7F5F2] active:scale-98"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       Reset filters

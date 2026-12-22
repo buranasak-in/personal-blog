@@ -33,6 +33,8 @@ export function ArticleForm({
     setTitle(initialValues?.title || "");
     setIntroduction(initialValues?.introduction || "");
     setContent(initialValues?.content || "");
+    setImageError("");
+    setFormError("");
   }, [initialValues]);
 
   const authorName = initialValues?.author || defaultAuthor;
@@ -98,13 +100,13 @@ export function ArticleForm({
           <button
             type="button"
             onClick={() => handleSaveWithStatus("draft")}
-            className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-6 py-2.5 text-sm font-medium text-[#26231E] hover:bg-[#F5F3EF]"
+            className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-6 py-2.5 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
           >
             Save as draft
           </button>
           <button
             type="submit"
-            className="cursor-pointer rounded-full bg-[#26231E] px-7 py-2.5 text-sm font-medium text-white hover:opacity-90"
+            className="cursor-pointer rounded-full bg-[#26231E] px-7 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
           >
             {primaryLabel}
           </button>
@@ -145,7 +147,7 @@ export function ArticleForm({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-6 py-2.5 text-sm font-medium text-[#26231E] hover:bg-[#F5F3EF]"
+                className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-6 py-2.5 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
               >
                 Upload thumbnail image
               </button>
@@ -232,7 +234,7 @@ export function ArticleForm({
             <button
               type="button"
               onClick={onDeleteArticle}
-              className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-[#26231E] underline-offset-4 hover:underline"
+              className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-[#26231E] underline-offset-4 transition hover:underline active:scale-98"
             >
               <Trash2 className="h-4 w-4" />
               <span>Delete article</span>
