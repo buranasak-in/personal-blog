@@ -16,7 +16,7 @@ export function ArticleCategoryBar({
   return (
     <div className={className}>
       {/* Desktop: Category tabs */}
-      <div className="hidden items-center gap-2 md:flex">
+      <div className="hidden flex-wrap items-center gap-1.5 md:flex">
         {categories.map((item) => {
           const isSelected = !isSearchMode && item === activeCategory;
 
@@ -26,10 +26,10 @@ export function ArticleCategoryBar({
               type="button"
               disabled={isSelected}
               onClick={() => onSelectCategory?.(item)}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 ${
+              className={`rounded-full px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition-all duration-150 ${
                 isSelected
-                  ? "cursor-default bg-[#DAD6D1] text-[#26231E]"
-                  : "cursor-pointer text-[#7A756E] hover:bg-[#F9F8F6] hover:text-[#26231E] active:scale-95"
+                  ? "cursor-default bg-[#141311] text-[#F4F1EA]"
+                  : "cursor-pointer border border-transparent text-[#6E6A63] hover:border-[#C6A87C]/50 hover:bg-[#FAF9F7] hover:text-[#141311] active:scale-95"
               }`}
             >
               {item}
@@ -40,25 +40,27 @@ export function ArticleCategoryBar({
 
       {/* Mobile: Category dropdown */}
       <div className="flex flex-col gap-1.5 md:hidden">
-        <span className="text-xs font-medium text-[#7A756E]">Category</span>
+        <span className="text-[11px] font-medium tracking-[0.16em] text-[#8F7247] uppercase">
+          Category
+        </span>
         <Select
           value={isSearchMode ? "" : activeCategory}
           onValueChange={(nextValue) => onSelectCategory?.(nextValue)}
         >
           <SelectTrigger
             aria-label="Category"
-            className="h-11 w-full cursor-pointer rounded-lg border-[#D8D5D0] bg-white px-3.5 text-sm text-[#26231E]"
+            className="h-11 w-full cursor-pointer rounded-full border-[#E5E1D8] bg-[#FAF9F7] px-4 text-xs font-medium tracking-[0.1em] text-[#141311] uppercase focus:border-[#C6A87C] focus:ring-[#C6A87C]/30"
           >
             <SelectValue placeholder="Select category" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-xl border-[#E5E1D8] bg-[#FAF9F7]">
             {categories.map((item) => (
-              <SelectItem 
-                key={item} 
+              <SelectItem
+                key={item}
                 value={item}
-                className="cursor-pointer"
-                >
-                  {item}
+                className="cursor-pointer rounded-lg text-xs font-medium tracking-[0.1em] text-[#1C1A17] uppercase focus:bg-[#F2EFE9] focus:text-[#141311]"
+              >
+                {item}
               </SelectItem>
             ))}
           </SelectContent>
