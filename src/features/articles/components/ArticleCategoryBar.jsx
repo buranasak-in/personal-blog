@@ -49,7 +49,7 @@ export function ArticleCategoryBar({
         >
           <SelectTrigger
             aria-label="Category"
-            className="h-11 w-full cursor-pointer rounded-full border-[#E5E1D8] bg-[#FAF9F7] px-4 text-xs font-medium tracking-[0.1em] text-[#141311] uppercase focus:border-[#C6A87C] focus:ring-[#C6A87C]/30"
+            className="h-11 w-full cursor-pointer rounded-full border-[#E5E1D8] bg-[#FAF9F7] px-4 text-xs font-medium tracking-widest text-[#141311] uppercase focus:border-[#C6A87C] focus:ring-[#C6A87C]/30"
           >
             <SelectValue placeholder="Select category" />
           </SelectTrigger>
@@ -58,7 +58,7 @@ export function ArticleCategoryBar({
               <SelectItem
                 key={item}
                 value={item}
-                className="cursor-pointer rounded-lg text-xs font-medium tracking-[0.1em] text-[#1C1A17] uppercase focus:bg-[#F2EFE9] focus:text-[#141311]"
+                className="cursor-pointer rounded-lg text-xs font-medium tracking-widest text-[#1C1A17] uppercase focus:bg-[#F2EFE9] focus:text-[#141311]"
               >
                 {item}
               </SelectItem>

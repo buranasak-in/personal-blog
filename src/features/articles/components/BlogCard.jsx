@@ -33,7 +33,7 @@ export function BlogCard({
             </span>
           </div>
 
-          <h3 className="font-editorial mt-2.5 line-clamp-2 min-h-[3.75rem] text-2xl leading-[1.2] font-medium text-[#141311] transition-colors duration-200 group-hover:text-[#9A7B4F]">
+          <h3 className="font-editorial mt-2.5 line-clamp-2 min-h-15 text-2xl leading-[1.2] font-medium text-[#141311] transition-colors duration-200 group-hover:text-[#9A7B4F]">
             {title}
           </h3>
 

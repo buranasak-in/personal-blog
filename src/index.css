@@ -154,6 +154,51 @@
   }
 }
 
+/* Firefox fallback (ไม่ไปทับ WebKit บน Chromium) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 168, 124, 0.55) #141311;
+  }
+}
+
+/* Chromium / Safari / Edge */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: #141311;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(198, 168, 124, 0.45),
+    rgba(198, 168, 124, 0.72)
+  );
+  border-radius: 9999px;
+  border: 2px solid #141311;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c6a87c;
+}
+
+::-webkit-scrollbar-corner {
+  background: #141311;
+}
+
 .markdown {
   font-size: 16px;
   font-weight: 400;
@@ -234,3 +279,4 @@
   margin: 2em 0;
   border-radius: 2px;
 }
+
