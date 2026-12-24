@@ -26,10 +26,10 @@ export function ArticleCategoryBar({
               type="button"
               disabled={isSelected}
               onClick={() => onSelectCategory?.(item)}
-              className={`rounded-full px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition-all duration-150 ${
+              className={`rounded-full border px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition-colors duration-150 ${
                 isSelected
-                  ? "cursor-default bg-[#141311] text-[#F4F1EA]"
-                  : "cursor-pointer border border-transparent text-[#6E6A63] hover:border-[#C6A87C]/50 hover:bg-[#FAF9F7] hover:text-[#141311] active:scale-95"
+                  ? "cursor-default border-[#141311] bg-[#141311] text-[#F4F1EA]"
+                  : "cursor-pointer border-transparent text-[#6E6A63] hover:border-[#C6A87C]/50 hover:bg-[#FAF9F7] hover:text-[#141311] active:scale-98"
               }`}
             >
               {item}

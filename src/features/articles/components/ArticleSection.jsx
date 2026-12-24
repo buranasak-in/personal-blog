@@ -48,7 +48,10 @@ export function ArticleSection() {
   const displayedPosts = isSearchMode ? searchResults : posts;
 
   return (
-    <section className="w-full bg-[#FAF9F7] text-[#1C1A17]">
+    <section
+      id="latest-articles"
+      className="w-full scroll-mt-20 bg-[#FAF9F7] text-[#1C1A17]"
+    >
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 sm:py-20">
         {/* Editorial Header */}
         <div className="mb-8 flex flex-col gap-2 border-b border-[#E5E1D8] pb-5 sm:flex-row sm:items-end sm:justify-between">

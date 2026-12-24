@@ -146,7 +146,7 @@ export function HeroSection() {
 
               {/* Edge blend so it melts into full-bleed dark hero */}
               <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-linear-to-r from-[#141311]/55 to-transparent" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-r from-[#141311]/95 via-[#141311]/40 to-transparent p-5 pt-16 sm:p-7">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-[#141311]/95 via-[#141311]/45 to-transparent p-5 pt-16 sm:p-7">
                 <p className="text-[11px] font-medium tracking-[0.2em] text-[#C6A87C] uppercase">
                   {activeItem.label}
                 </p>

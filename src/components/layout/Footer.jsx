@@ -24,7 +24,10 @@ const SOCIAL_LINK_CLASS =
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#C6A87C]/25 bg-[#141311] px-4 py-12 text-[#F4F1EA] sm:px-8">
+    <footer
+      id="footer"
+      className="scroll-mt-20 border-t border-[#C6A87C]/25 bg-[#141311] px-4 py-12 text-[#F4F1EA] sm:px-8"
+    >
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 sm:flex-row">
         {/* Brand & Social */}
         <div className="flex flex-col items-center gap-4 sm:items-start">
