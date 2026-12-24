@@ -109,9 +109,9 @@ export function ArticleSearchBox({
             }
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Search"
+          placeholder="Search articles..."
           aria-label="Search articles"
-          className="w-full rounded-xl border border-[#aaa49d] bg-white py-2.5 pr-17 pl-4 text-sm text-[#2c2b27] placeholder-[#8A857E] transition-all duration-150 focus:border-[#2c2b27] focus:outline-none"
+          className="w-full rounded-full border border-[#E5E1D8] bg-[#FAF9F7] py-2.5 pr-17 pl-4 text-xs tracking-[0.04em] text-[#141311] placeholder-[#8E867B] transition-all duration-150 focus:border-[#C6A87C] focus:ring-1 focus:ring-[#C6A87C]/40 focus:outline-none"
         />
 
         {query && (
@@ -119,9 +119,9 @@ export function ArticleSearchBox({
             type="button"
             onClick={() => resetSearchState({ notifyClear: true })}
             aria-label="Clear search"
-            className="absolute right-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#7A756E] transition-all duration-150 hover:bg-[#f0eeeb] hover:text-[#2c2b27] active:scale-98"
+            className="absolute right-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8E867B] transition-all duration-150 hover:bg-[#F2EFE9] hover:text-[#141311] active:scale-95"
           >
-            <X className="h-4 w-4" />
+            <X className="h-3.5 w-3.5" />
           </button>
         )}
 
@@ -130,12 +130,12 @@ export function ArticleSearchBox({
           onClick={submitSearch}
           disabled={isSearching}
           aria-label="Search"
-          className="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#2c2b27] transition-all duration-150 hover:bg-[#f0eeeb] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#141311] transition-all duration-150 hover:bg-[#F2EFE9] hover:text-[#8F7247] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSearching ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#C6A87C]" />
           ) : (
-            <Search className="h-4 w-4" />
+            <Search className="h-3.5 w-3.5" />
           )}
         </button>
       </div>
@@ -143,10 +143,10 @@ export function ArticleSearchBox({
       {showDropdown && (
         <div
           role="listbox"
-          className="absolute right-0 left-0 z-30 mt-2 max-h-80 overflow-y-auto rounded-xl border border-[#aaa49d] bg-white py-1.5 shadow-lg"
+          className="absolute right-0 left-0 z-30 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-[#E5E1D8] bg-[#FAF9F7] py-1.5 shadow-lg shadow-[#141311]/5"
         >
           {error ? (
-            <p className="px-4 py-3 text-xs text-red-600">{error}</p>
+            <p className="px-4 py-3 text-xs text-red-700">{error}</p>
           ) : results.length === 0 ? (
             <p className="px-4 py-3 text-xs text-[#7A756E]">
               {isSearching ? "Searching..." : "No matching articles found."}
@@ -165,10 +165,10 @@ export function ArticleSearchBox({
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => handleSelectPost(post)}
-                  className={`block w-full cursor-pointer px-4 py-2.5 text-left text-sm leading-snug transition-all duration-150 active:scale-98 ${
+                  className={`block w-full cursor-pointer border-b border-[#ECE8E0] px-4 py-2.5 text-left text-sm leading-snug transition-colors duration-150 last:border-b-0 ${
                     isActive
-                      ? "bg-[#f0eeeb] text-[#2c2b27]"
-                      : "text-[#2c2b27] hover:bg-[#f0eeeb]"
+                      ? "bg-[#F2EFE9] text-[#141311]"
+                      : "text-[#1C1A17] hover:bg-[#F2EFE9]"
                   }`}
                 >
                   <span className="line-clamp-2 font-medium">{post.title}</span>
