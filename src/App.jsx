@@ -35,6 +35,8 @@ import {
 } from "./features/admin/data/mockAdminData";
 import AdminCreateArticlePage from "./pages/admin/AdminCreateArticlePage";
 
+import { NotificationsProvider } from "@/context/NotificationsContext";
+
 function HomePage() {
   return (
     <>
@@ -267,7 +269,9 @@ function AppContent() {
 function App() {
   return (
     <BrowserRouter>
-      <AppContent />
+      <NotificationsProvider>
+        <AppContent />
+      </NotificationsProvider>
     </BrowserRouter>
   );
 }

@@ -1,15 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  ArrowUpRight,
-  Bell,
-  LogOut,
-  Menu,
-  RotateCcw,
-  Shield,
-  User,
-  X,
-} from "lucide-react";
+import { Bell, LogOut, Menu, RotateCcw, Shield, User } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +11,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserAvatar } from "@/features/member/components/UserAvatar";
+import { NotificationDetailModal } from "@/components/notifications/NotificationDetailModal";
+import { useNotifications } from "@/context/NotificationsContext";
 
 const AUTH_BUTTON_STYLES = {
   secondary:
@@ -28,69 +21,30 @@ const AUTH_BUTTON_STYLES = {
     "cursor-pointer rounded-full bg-[#2c2b27] px-8 py-2 text-sm font-medium text-white transition-all duration-150 hover:opacity-95 active:scale-98 active:bg-[#080707]",
 };
 
-const DEFAULT_NOTIFICATIONS = [
-  {
-    id: "n-1",
-    title: "New comment on your article",
-    description: "Someone left a new comment on your published post.",
-    time: "5m ago",
-    unread: true,
-    targetPath: "/admin/articles",
-  },
-  {
-    id: "n-2",
-    title: "Profile security check passed",
-    description: "Your account details and security settings look good.",
-    time: "1h ago",
-    unread: false,
-    targetPath: "/profile",
-  },
-];
-
-export function Navbar({
-  currentUser,
-  notifications = DEFAULT_NOTIFICATIONS,
-  onLogout,
-  onLoginClick,
-  onSignupClick,
-}) {
+export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
   const navigate = useNavigate();
-  const [localReadIds, setLocalReadIds] = useState([]);
+  const { notifications, unreadCount, markAsRead } = useNotifications();
   const [notifOpen, setNotifOpen] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
 
-  const unreadCount = notifications.filter(
-    (item) => item.unread && !localReadIds.includes(item.id),
-  ).length;
-
-  useEffect(() => {
-    if (!selectedNotification) return;
-
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setSelectedNotification(null);
-    };
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [selectedNotification]);
-
+  
   const handleSelectNotification = (item) => {
     if (item.unread) {
-      setLocalReadIds((prev) =>
-        prev.includes(item.id) ? prev : [...prev, item.id],
-      );
+      markAsRead(item.id);
     }
 
     setNotifOpen(false);
     requestAnimationFrame(() => {
       setSelectedNotification(item);
     });
+  };
+
+  const handleViewNotification = (item) => {
+    const path = item.targetPath;
+    setSelectedNotification(null);
+    if (!path) return;
+    if (path.startsWith("/admin") && currentUser?.role !== "admin") return;
+    navigate(path);
   };
 
   const handleLogin = () => {
@@ -153,29 +107,25 @@ export function Navbar({
                       No notifications yet
                     </div>
                   ) : (
-                    notifications.map((item) => {
-                      const isUnread =
-                        item.unread && !localReadIds.includes(item.id);
-                      return (
-                        <DropdownMenuItem
-                          key={item.id}
-                          onClick={() => handleSelectNotification(item)}
-                          className="flex cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left"
-                        >
-                          <div className="flex w-full items-center justify-between gap-2">
-                            <span className="text-xs font-medium text-[#2c2b27]">
-                              {item.title}
-                            </span>
-                            {isUnread && (
-                              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E15566]" />
-                            )}
-                          </div>
-                          <span className="text-[11px] text-[#7A756E]">
-                            {item.time}
+                    notifications.map((item) => (
+                      <DropdownMenuItem
+                        key={item.id}
+                        onClick={() => handleSelectNotification(item)}
+                        className="flex cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left"
+                      >
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span className="text-xs font-medium text-[#2c2b27]">
+                            {item.title}
                           </span>
-                        </DropdownMenuItem>
-                      );
-                    })
+                          {item.unread && (
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E15566]" />
+                          )}
+                        </div>
+                        <span className="text-[11px] text-[#7A756E]">
+                          {item.timeLabel || item.createdAt || item.time}
+                        </span>
+                      </DropdownMenuItem>
+                    ))
                   )}
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -294,67 +244,11 @@ export function Navbar({
         </div>
       </nav>
 
-      {/* Notification Detail Modal */}
-      {selectedNotification && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelectedNotification(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-[#e5e2df] bg-white p-6 text-[#2c2b27] shadow-xl"
-          >
-            <div className="flex items-start justify-between gap-3 border-b border-[#EAE7E1] pb-3">
-              <div>
-                <h2 className="text-base font-semibold">
-                  {selectedNotification.title}
-                </h2>
-                <p className="mt-0.5 text-xs text-[#7A756E]">
-                  {selectedNotification.time}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedNotification(null)}
-                aria-label="Close"
-                className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#f0eeeb] active:scale-95"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="py-4 text-sm leading-relaxed text-[#43403B]">
-              {selectedNotification.description || selectedNotification.title}
-            </p>
-
-            <div className="flex justify-end gap-2 border-t border-[#EAE7E1] pt-3">
-              {selectedNotification.targetPath && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const path = selectedNotification.targetPath;
-                    setSelectedNotification(null);
-                    navigate(path);
-                  }}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#aaa49d] px-4 py-1.5 text-sm font-medium transition hover:bg-[#f0eeeb] active:scale-98"
-                >
-                  <span>View</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setSelectedNotification(null)}
-                className="cursor-pointer rounded-full bg-[#2c2b27] px-4 py-1.5 text-sm font-medium text-white transition hover:opacity-95 active:scale-98"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <NotificationDetailModal
+        notification={selectedNotification}
+        onClose={() => setSelectedNotification(null)}
+        onView={handleViewNotification}
+      />
     </>
   );
 }
