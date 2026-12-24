@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import { X } from "lucide-react";
+import { useDialogLock } from "@/hooks/useDialogLock";
 
 export function ResetPasswordModal({
   open,
@@ -7,24 +7,7 @@ export function ResetPasswordModal({
   onCancel,
   onConfirm,
 }) {
-  useEffect(() => {
-    if (!open) return;
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape" && !isSubmitting) {
-        onCancel?.();
-      }
-    };
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open, isSubmitting, onCancel]);
+  useDialogLock(open, onCancel, { disabled: isSubmitting });
 
   if (!open) return null;
 
