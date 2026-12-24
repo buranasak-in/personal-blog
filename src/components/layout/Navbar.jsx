@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Bell, LogOut, Menu, RotateCcw, Shield, User } from "lucide-react";
 import {
@@ -16,6 +16,12 @@ import { useNotifications } from "@/context/NotificationsContext";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", to: "/", hash: "" },
+  {
+    id: "trending",
+    label: "Trending",
+    to: "/",
+    hash: "trending",
+  },
   {
     id: "latest-articles",
     label: "Articles",
@@ -53,6 +59,8 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
   const [activeSection, setActiveSection] = useState("home");
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollLockTimeoutRef = useRef(null);
 
   // Scroll to target after cross-route navigation
   useEffect(() => {
@@ -85,6 +93,14 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
     return () => cancelAnimationFrame(rafId);
   }, [pathname, hash, location.state, navigate]);
 
+  useEffect(() => {
+    return () => {
+      if (scrollLockTimeoutRef.current) {
+        clearTimeout(scrollLockTimeoutRef.current);
+      }
+    };
+  }, []);
+
   // Subtle scroll-spy on home page
   useEffect(() => {
     if (pathname !== "/") {
@@ -93,6 +109,9 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
     }
 
     const updateActiveSection = () => {
+      if (isProgrammaticScrollRef.current) return;
+
+      const trendingEl = document.getElementById("trending");
       const articlesEl = document.getElementById("latest-articles");
       const footerEl = document.getElementById("footer");
 
@@ -100,7 +119,6 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
       const scrolledToBottom =
         window.innerHeight + window.scrollY >= docHeight - 40;
 
-      // เช็กจากล่างขึ้นบน และคืนค่าทันทีไม่ให้ตกไปเข้าเงื่อนไขอื่น
       if (
         scrolledToBottom &&
         footerEl &&
@@ -110,10 +128,20 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
         return;
       }
 
+      const threshold = Math.max(160, Math.round(window.innerHeight * 0.25));
+
       if (articlesEl) {
         const articlesTop = articlesEl.getBoundingClientRect().top;
-        if (articlesTop <= 140) {
+        if (articlesTop <= threshold) {
           setActiveSection("latest-articles");
+          return;
+        }
+      }
+
+      if (trendingEl) {
+        const trendingTop = trendingEl.getBoundingClientRect().top;
+        if (trendingTop <= threshold) {
+          setActiveSection("trending");
           return;
         }
       }
@@ -134,13 +162,22 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
     event.preventDefault();
 
     if (pathname === "/") {
-      scrollToTarget(item.hash);
+      isProgrammaticScrollRef.current = true;
       setActiveSection(item.id);
+      scrollToTarget(item.hash);
+
       if (item.hash) {
         window.history.replaceState(null, "", `/#${item.hash}`);
       } else if (hash) {
         window.history.replaceState(null, "", "/");
       }
+
+      if (scrollLockTimeoutRef.current) {
+        clearTimeout(scrollLockTimeoutRef.current);
+      }
+      scrollLockTimeoutRef.current = setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+      }, 750);
       return;
     }
 

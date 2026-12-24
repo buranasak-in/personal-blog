@@ -11,6 +11,7 @@ import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 
 import { HeroSection } from "./features/articles/components/HeroSection";
+import { TrendingArticlesSection } from "./features/articles/components/TrendingArticlesSection";
 import ArticleSection from "./features/articles/components/ArticleSection";
 import { INITIAL_MOCK_USERS } from "./features/auth/data/mockUsers";
 
@@ -41,6 +42,7 @@ function HomePage() {
   return (
     <>
       <HeroSection />
+      <TrendingArticlesSection />
       <ArticleSection />
     </>
   );
