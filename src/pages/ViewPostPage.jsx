@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import { SmilePlus, Copy, Check, X } from "lucide-react";
@@ -18,6 +18,7 @@ const PAGE_BG_CLASS =
 
 export function ViewPostPage() {
   const { postId } = useParams();
+  const navigate = useNavigate();
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -66,6 +67,11 @@ export function ViewPostPage() {
       }
     };
   }, []);
+
+  const handleAuthNavigate = (path) => {
+    setIsAuthDialogOpen(false);
+    navigate(path);
+  };
 
   const handleLikeClick = () => {
     if (!isLoggedIn) {
@@ -344,6 +350,8 @@ export function ViewPostPage() {
         <AuthRequiredDialog
           isOpen={isAuthDialogOpen}
           onClose={() => setIsAuthDialogOpen(false)}
+          onCreateAccountClick={() => handleAuthNavigate("/signup")}
+          onLoginClick={() => handleAuthNavigate("/login")}
         />
       </div>
     </main>
