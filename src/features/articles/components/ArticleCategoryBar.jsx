@@ -49,16 +49,16 @@ export function ArticleCategoryBar({
         >
           <SelectTrigger
             aria-label="Category"
-            className="h-11 w-full cursor-pointer rounded-full border-[#C6A87C]/45 bg-[#FAF9F7] px-4 text-xs font-medium tracking-widest text-[#141311] uppercase transition-colors focus:border-[#9A7B4F] focus:ring-[#C6A87C]/30 data-[state=open]:border-[#9A7B4F]"
+            className="h-12 w-full cursor-pointer rounded-full border-[#C6A87C]/55 bg-white px-4 py-3 text-xs font-medium tracking-widest text-[#141311] uppercase transition-colors focus:border-[#5C4326] focus:ring-[#C6A87C]/30 data-[state=open]:border-[#5C4326]"
           >
             <SelectValue placeholder="Select category" />
           </SelectTrigger>
-          <SelectContent className="rounded-xl border-[#C6A87C]/40 bg-[#F4F1EA] text-[#141311] shadow-lg">
+          <SelectContent className="rounded-xl border-[#C6A87C]/50 bg-white py-1.5 text-[#141311] shadow-[0_14px_36px_rgba(20,19,17,0.12)]">
             {categories.map((item) => (
               <SelectItem
                 key={item}
                 value={item}
-                className="cursor-pointer rounded-lg text-xs font-medium tracking-widest text-[#141311] uppercase data-highlighted:bg-[#141311]! data-highlighted:text-[#F4F1EA]! data-highlighted:**:text-[#F4F1EA]! data-selected:bg-[#141311]/10 data-selected:text-[#141311]"
+                className="min-h-11 cursor-pointer rounded-lg py-2.5 text-xs font-medium tracking-widest text-[#141311] uppercase data-highlighted:bg-[#141311]! data-highlighted:text-[#F4F1EA]! data-highlighted:**:text-[#F4F1EA]! data-selected:bg-[#141311]/10 data-selected:text-[#141311]"
               >
                 {item}
               </SelectItem>
