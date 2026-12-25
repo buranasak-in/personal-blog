@@ -76,8 +76,8 @@ export function HeroSection() {
             </div>
 
             {/* Desktop: Overlapping 3-thumbnail stack + controls */}
-            <div className="hidden flex-col gap-3.5 md:flex">
-              <div className="relative w-fit rounded-2xl border border-[#C6A87C]/35 bg-[#1B1916]/90 p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-md md:translate-x-10 lg:translate-x-16">
+            <div className="hidden w-fit flex-col items-center gap-3.5 md:flex md:translate-x-10 lg:translate-x-16">
+              <div className="relative w-fit rounded-2xl border border-[#C6A87C]/35 bg-[#1B1916]/90 p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-md">
                 <div className="flex items-center gap-2.5">
                   {HERO_GALLERY.map((item, index) => {
                     const isSelected = index === activeIndex;
@@ -106,7 +106,7 @@ export function HeroSection() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-center gap-2.5">
                 <button
                   type="button"
                   onClick={handlePrev}
@@ -123,9 +123,6 @@ export function HeroSection() {
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
-                <span className="ml-2 text-[11px] tracking-[0.18em] text-[#A59E93] uppercase">
-                  0{activeIndex + 1} / 0{HERO_GALLERY.length}
-                </span>
               </div>
             </div>
 
@@ -186,12 +183,13 @@ export function HeroSection() {
               })}
             </div>
 
-            <div className="flex items-center gap-2.5">
+            {/* Mobile arrows */}
+            <div className="flex items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous featured image"
-                className="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/35 bg-white/5 text-[#F4F1EA]"
+                className="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/35 bg-white/5 text-[#F4F1EA] transition-colors hover:border-[#C6A87C] hover:bg-[#C6A87C] hover:text-[#141311] active:scale-95"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -199,13 +197,10 @@ export function HeroSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next featured image"
-                className="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/35 bg-white/5 text-[#F4F1EA]"
+                className="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/35 bg-white/5 text-[#F4F1EA] transition-colors hover:border-[#C6A87C] hover:bg-[#C6A87C] hover:text-[#141311] active:scale-95"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <span className="ml-2 text-[11px] tracking-[0.18em] text-[#A59E93] uppercase">
-                0{activeIndex + 1} / 0{HERO_GALLERY.length}
-              </span>
             </div>
           </div>
         </div>

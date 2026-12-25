@@ -9,9 +9,11 @@ export default function SignUpPage({ existingUsers, onRegister }) {
   const [isSuccess, setIsSuccess] = useState(false);
 
   return (
-    <AuthCardLayout title="Sign up">
+    <AuthCardLayout title="Sign up" eyebrow="Create Account">
       {isSuccess ? (
-        <SignUpSuccessView onContinue={() => navigate("/")} />
+        <SignUpSuccessView
+          onContinue={() => navigate("/", { replace: true })}
+        />
       ) : (
         <SignUpForm
           existingUsers={existingUsers}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Bell, LogOut, Menu, RotateCcw, Shield, User } from "lucide-react";
 import {
@@ -16,6 +16,12 @@ import { useNotifications } from "@/context/NotificationsContext";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", to: "/", hash: "" },
+  {
+    id: "trending",
+    label: "Trending",
+    to: "/",
+    hash: "trending",
+  },
   {
     id: "latest-articles",
     label: "Articles",
@@ -53,6 +59,8 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
   const [activeSection, setActiveSection] = useState("home");
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollLockTimeoutRef = useRef(null);
 
   // Scroll to target after cross-route navigation
   useEffect(() => {
@@ -85,6 +93,14 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
     return () => cancelAnimationFrame(rafId);
   }, [pathname, hash, location.state, navigate]);
 
+  useEffect(() => {
+    return () => {
+      if (scrollLockTimeoutRef.current) {
+        clearTimeout(scrollLockTimeoutRef.current);
+      }
+    };
+  }, []);
+
   // Subtle scroll-spy on home page
   useEffect(() => {
     if (pathname !== "/") {
@@ -93,6 +109,9 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
     }
 
     const updateActiveSection = () => {
+      if (isProgrammaticScrollRef.current) return;
+
+      const trendingEl = document.getElementById("trending");
       const articlesEl = document.getElementById("latest-articles");
       const footerEl = document.getElementById("footer");
 
@@ -100,7 +119,6 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
       const scrolledToBottom =
         window.innerHeight + window.scrollY >= docHeight - 40;
 
-      // เช็กจากล่างขึ้นบน และคืนค่าทันทีไม่ให้ตกไปเข้าเงื่อนไขอื่น
       if (
         scrolledToBottom &&
         footerEl &&
@@ -110,10 +128,20 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
         return;
       }
 
+      const threshold = Math.max(160, Math.round(window.innerHeight * 0.25));
+
       if (articlesEl) {
         const articlesTop = articlesEl.getBoundingClientRect().top;
-        if (articlesTop <= 140) {
+        if (articlesTop <= threshold) {
           setActiveSection("latest-articles");
+          return;
+        }
+      }
+
+      if (trendingEl) {
+        const trendingTop = trendingEl.getBoundingClientRect().top;
+        if (trendingTop <= threshold) {
+          setActiveSection("trending");
           return;
         }
       }
@@ -134,13 +162,22 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
     event.preventDefault();
 
     if (pathname === "/") {
-      scrollToTarget(item.hash);
+      isProgrammaticScrollRef.current = true;
       setActiveSection(item.id);
+      scrollToTarget(item.hash);
+
       if (item.hash) {
         window.history.replaceState(null, "", `/#${item.hash}`);
       } else if (hash) {
         window.history.replaceState(null, "", "/");
       }
+
+      if (scrollLockTimeoutRef.current) {
+        clearTimeout(scrollLockTimeoutRef.current);
+      }
+      scrollLockTimeoutRef.current = setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+      }, 750);
       return;
     }
 
@@ -238,28 +275,30 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
               <DropdownMenu open={notifOpen} onOpenChange={setNotifOpen}>
                 <DropdownMenuTrigger
                   aria-label="Notifications"
-                  className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/30 bg-[#1B1916] text-[#F4F1EA] transition-colors hover:border-[#C6A87C] hover:bg-[#26231F] active:scale-95 focus:outline-none"
+                  className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/55 bg-[#F4F1EA]/92 text-[#141311] shadow-[0_6px_18px_rgba(20,19,17,0.16)] transition-colors hover:border-[#C6A87C] hover:bg-white active:scale-95 data-[state=open]:border-[#C6A87C] data-[state=open]:bg-white focus:outline-none"
                 >
-                  <Bell className="h-4 w-4" />
+                  <Bell className="h-4 w-4 text-[#141311]" />
                   {unreadCount > 0 && (
-                    <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#C6A87C]" />
+                    <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#16A34A] ring-2 ring-[#F4F1EA]" />
                   )}
                 </DropdownMenuTrigger>
 
                 <DropdownMenuContent
                   align="end"
                   sideOffset={8}
-                  className="w-[calc(100vw-2rem)] max-w-xs rounded-xl border-[#2E2A25] bg-[#191714] p-1.5 text-[#F4F1EA] shadow-xl"
+                  className="w-[calc(100vw-2rem)] max-w-xs rounded-2xl border border-[#C6A87C]/50 bg-white p-1.5 text-[#141311] shadow-[0_18px_45px_rgba(20,19,17,0.12)]"
                 >
                   <DropdownMenuGroup>
-                    <DropdownMenuLabel className="flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-[#A59E93]">
+                    <DropdownMenuLabel className="flex items-center justify-between rounded-xl bg-[#FAF9F7] px-3 py-2 text-xs font-semibold text-[#141311]">
                       <span>Notifications</span>
-                      <span>{unreadCount} unread</span>
+                      <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-medium text-[#166534]">
+                        {unreadCount} unread
+                      </span>
                     </DropdownMenuLabel>
                   </DropdownMenuGroup>
-                  <DropdownMenuSeparator className="my-1 bg-[#2E2A25]" />
+                  <DropdownMenuSeparator className="my-1 bg-[#EAE4D7]" />
                   {notifications.length === 0 ? (
-                    <div className="px-3 py-4 text-center text-xs text-[#A59E93]">
+                    <div className="px-3 py-4 text-center text-xs text-[#6E6A63]">
                       No notifications yet
                     </div>
                   ) : (
@@ -267,17 +306,23 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
                       <DropdownMenuItem
                         key={item.id}
                         onClick={() => handleSelectNotification(item)}
-                        className="flex cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                        className="group flex cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left text-[#141311] transition-colors focus:bg-[#F3EFE6] focus:text-[#141311] data-highlighted:bg-[#F3EFE6] data-highlighted:text-[#141311]"
                       >
                         <div className="flex w-full items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-[#F4F1EA]">
+                          <span
+                            className={`text-xs ${
+                              item.unread
+                                ? "font-semibold text-[#141311]"
+                                : "font-medium text-[#43403B]"
+                            }`}
+                          >
                             {item.title}
                           </span>
                           {item.unread && (
-                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C6A87C]" />
+                            <span className="h-2 w-2 shrink-0 rounded-full bg-[#16A34A] ring-2 ring-[#16A34A]/20" />
                           )}
                         </div>
-                        <span className="text-[11px] text-[#A59E93]">
+                        <span className="text-[11px] text-[#6E6A63] group-focus:text-[#141311] group-data-highlighted:text-[#141311]">
                           {item.timeLabel || item.createdAt || item.time}
                         </span>
                       </DropdownMenuItem>
@@ -288,14 +333,14 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
 
               {/* User Menu Dropdown */}
               <DropdownMenu>
-                <DropdownMenuTrigger className="flex cursor-pointer items-center gap-2 rounded-full border border-[#C6A87C]/25 bg-[#1B1916] py-1 pr-3 pl-1 text-left transition-colors hover:border-[#C6A87C]/60 hover:bg-[#26231F] active:scale-98 focus:outline-none">
+                <DropdownMenuTrigger className="flex cursor-pointer items-center gap-2 rounded-full border border-[#C6A87C]/55 bg-[#F4F1EA] py-1 pr-3.5 pl-1.5 text-left text-[#141311] shadow-[0_6px_18px_rgba(20,19,17,0.16)] transition-colors hover:border-[#C6A87C] hover:bg-white active:scale-98 data-[state=open]:border-[#C6A87C] data-[state=open]:bg-white focus:outline-none">
                   <UserAvatar
                     src={currentUser.avatarUrl}
                     alt={currentUser.name}
-                    sizeClass="h-8 w-8"
+                    sizeClass="h-7 w-7"
                     iconClass="h-4 w-4"
                   />
-                  <span className="hidden max-w-35 truncate text-sm font-medium text-[#F4F1EA] sm:inline">
+                  <span className="hidden max-w-35 truncate text-sm font-medium text-[#141311] sm:inline">
                     {currentUser.name}
                   </span>
                 </DropdownMenuTrigger>
@@ -303,41 +348,41 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
                 <DropdownMenuContent
                   align="end"
                   sideOffset={8}
-                  className="w-52 rounded-xl border-[#2E2A25] bg-[#191714] p-1.5 text-[#F4F1EA] shadow-xl"
+                  className="w-52 rounded-2xl border border-[#C6A87C]/50 bg-white p-1.5 text-[#141311] shadow-[0_18px_45px_rgba(20,19,17,0.12)]"
                 >
                   <DropdownMenuItem
                     onClick={() => navigate("/profile")}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                    className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#141311] transition-colors focus:bg-[#F3EFE6] focus:text-[#141311] data-highlighted:bg-[#F3EFE6] data-highlighted:text-[#141311]"
                   >
-                    <User className="h-4 w-4 text-[#C6A87C]" />
+                    <User className="h-4 w-4 text-current" />
                     <span>Profile</span>
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
                     onClick={() => navigate("/reset-password")}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                    className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#141311] transition-colors focus:bg-[#F3EFE6] focus:text-[#141311] data-highlighted:bg-[#F3EFE6] data-highlighted:text-[#141311]"
                   >
-                    <RotateCcw className="h-4 w-4 text-[#C6A87C]" />
+                    <RotateCcw className="h-4 w-4 text-current" />
                     <span>Reset password</span>
                   </DropdownMenuItem>
 
                   {currentUser.role === "admin" && (
                     <DropdownMenuItem
                       onClick={() => navigate("/admin")}
-                      className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                      className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#141311] transition-colors focus:bg-[#F3EFE6] focus:text-[#141311] data-highlighted:bg-[#F3EFE6] data-highlighted:text-[#141311]"
                     >
-                      <Shield className="h-4 w-4 text-[#C6A87C]" />
+                      <Shield className="h-4 w-4 text-current" />
                       <span>Admin panel</span>
                     </DropdownMenuItem>
                   )}
 
-                  <DropdownMenuSeparator className="my-1 bg-[#2E2A25]" />
+                  <DropdownMenuSeparator className="my-1 bg-[#EAE4D7]" />
 
                   <DropdownMenuItem
                     onClick={handleLogout}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                    className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#B42318] transition-colors focus:bg-[#FEF3F2] focus:text-[#B42318] data-highlighted:bg-[#FEF3F2] data-highlighted:text-[#B42318]"
                   >
-                    <LogOut className="h-4 w-4 text-[#C6A87C]" />
+                    <LogOut className="h-4 w-4 text-current" />
                     <span>Log out</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>

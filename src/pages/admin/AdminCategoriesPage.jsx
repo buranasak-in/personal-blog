@@ -131,13 +131,16 @@ export default function AdminCategoriesPage({
   };
 
   return (
-    <section className="mx-auto max-w-5xl px-6 py-8 sm:px-10">
+    <section className="mx-auto max-w-5xl px-4 py-8 sm:px-10 sm:py-10">
       {/* Header */}
-      <div className="mb-6 border-b border-[#EAE7E1] pb-5">
-        <h1 className="text-2xl font-semibold text-[#26231E]">
+      <div className="mb-6 border-b border-[#C6A87C]/35 pb-5">
+        <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F7247] uppercase">
+          Editorial Workspace
+        </p>
+        <h1 className="font-editorial mt-1 text-2xl font-medium tracking-tight text-[#141311] sm:text-3xl">
           Category management
         </h1>
-        <p className="mt-1 text-sm text-[#7A756E]">
+        <p className="mt-1 text-sm text-[#6E6A63]">
           {categories.length} categories total
         </p>
       </div>
@@ -145,7 +148,7 @@ export default function AdminCategoriesPage({
       {/* Add Category */}
       <form
         onSubmit={handleAdd}
-        className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center"
+        className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center"
       >
         <Input
           value={newCategoryName}
@@ -155,13 +158,13 @@ export default function AdminCategoriesPage({
           }}
           placeholder="New category name..."
           aria-label="New category name"
-          className="h-11 max-w-sm rounded-lg border-[#D8D5D0] bg-white"
+          className="h-11 max-w-sm rounded-xl border-[#C6A87C]/45 bg-[#FAF9F7] px-3.5 text-sm text-[#141311] placeholder:text-[#A39E96] focus-visible:border-[#9A7B4F] focus-visible:ring-[#C6A87C]/30"
         />
         <button
           type="submit"
-          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#26231E] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
+          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-[#C6A87C]/50 bg-[#141311] px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-[#F4F1EA] uppercase transition-all hover:border-[#C6A87C] hover:bg-[#1C1A17] active:scale-98"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4 text-[#C6A87C]" />
           <span>Add category</span>
         </button>
       </form>
@@ -171,22 +174,22 @@ export default function AdminCategoriesPage({
       )}
 
       {/* Search */}
-      <div className="relative mb-5 flex max-w-sm items-center">
-        <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#8E8981]" />
+      <div className="relative mb-6 flex max-w-sm items-center">
+        <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#8F7247]" />
         <Input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search category..."
           aria-label="Search category"
-          className="h-10 rounded-lg border-[#D8D5D0] bg-white pr-10 pl-10 text-sm"
+          className="h-10 rounded-xl border-[#C6A87C]/45 bg-[#FAF9F7] pr-10 pl-10 text-sm text-[#141311] placeholder:text-[#A39E96] focus-visible:border-[#9A7B4F] focus-visible:ring-[#C6A87C]/30"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
             aria-label="Clear search"
-            className="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#7A756E] transition-all duration-150 hover:bg-[#f0eeeb] hover:text-[#2c2b27] active:scale-98"
+            className="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[#6E6A63] transition-all duration-150 hover:bg-[#EFECE6] hover:text-[#141311] active:scale-98"
           >
             <X className="h-4 w-4" />
           </button>
@@ -194,99 +197,104 @@ export default function AdminCategoriesPage({
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-xl border border-[#E5E2DF] bg-white">
-        <table className="w-full min-w-120 border-collapse text-left text-sm">
-          <thead>
-            <tr className="border-b border-[#EAE7E1] bg-[#F7F5F2] text-[#6E6961]">
-              <th className="px-5 py-3.5 font-medium">Category</th>
-              <th className="px-5 py-3.5 font-medium">Articles</th>
-              <th className="px-5 py-3.5 text-right font-medium">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#EFECE6]">
-            {filteredCategories.length > 0 ? (
-              filteredCategories.map((category) => {
-                const isEditing = editingName === category;
-                const count = articleCountByCategory.get(category) || 0;
-
-                return (
-                  <tr key={category} className="hover:bg-[#FAF9F7]">
-                    <td className="px-5 py-3.5 font-medium text-[#26231E]">
-                      {isEditing ? (
-                        <Input
-                          value={editingValue}
-                          onChange={(e) => setEditingValue(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter") {
-                              e.preventDefault();
-                              saveEdit(category);
-                            }
-                            if (e.key === "Escape") cancelEdit();
-                          }}
-                          className="h-9 max-w-xs rounded-lg border-[#26231E] bg-white"
-                          autoFocus
-                        />
-                      ) : (
-                        category
-                      )}
-                    </td>
-                    <td className="px-5 py-3.5 text-[#7A756E]">{count}</td>
-                    <td className="px-5 py-3.5 text-right">
-                      {isEditing ? (
-                        <div className="inline-flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => saveEdit(category)}
-                            aria-label="Save category"
-                            className="cursor-pointer rounded-lg p-1.5 text-[#027A48] transition hover:bg-[#ECFDF3] active:scale-98"
-                          >
-                            <Check className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={cancelEdit}
-                            aria-label="Cancel editing"
-                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#F5F3EF] active:scale-98"
-                          >
-                            <X className="h-4 w-4" />
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="inline-flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => startEdit(category)}
-                            aria-label={`Edit ${category}`}
-                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#F5F3EF] hover:text-[#26231E] active:scale-98"
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => requestDelete(category)}
-                            aria-label={`Delete ${category}`}
-                            className="cursor-pointer rounded-lg p-1.5 text-[#7A756E] transition hover:bg-[#FEF3F2] hover:text-[#B42318] active:scale-98"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })
-            ) : (
-              <tr>
-                <td
-                  colSpan={3}
-                  className="px-5 py-10 text-center text-sm text-[#7A756E]"
-                >
-                  No categories found.
-                </td>
+      <div className="overflow-hidden rounded-2xl border border-[#C6A87C]/50 bg-white shadow-[0_18px_45px_rgba(20,19,17,0.08)]">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-120 border-collapse text-left text-sm">
+            <thead className="border-b border-[#C6A87C]/45 bg-[#F3EFE6]">
+              <tr className="text-[11px] font-semibold tracking-[0.14em] text-[#5C564E] uppercase">
+                <th className="bg-[#F3EFE6] px-5 py-3.5">Category</th>
+                <th className="bg-[#F3EFE6] px-5 py-3.5">Articles</th>
+                <th className="bg-[#F3EFE6] px-5 py-3.5 text-right">Actions</th>
               </tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-[#EAE4D7]">
+              {filteredCategories.length > 0 ? (
+                filteredCategories.map((category) => {
+                  const isEditing = editingName === category;
+                  const count = articleCountByCategory.get(category) || 0;
+
+                  return (
+                    <tr
+                      key={category}
+                      className="bg-white transition-colors hover:bg-[#FAF7F1]"
+                    >
+                      <td className="px-5 py-3.5 font-medium text-[#141311]">
+                        {isEditing ? (
+                          <Input
+                            value={editingValue}
+                            onChange={(e) => setEditingValue(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                saveEdit(category);
+                              }
+                              if (e.key === "Escape") cancelEdit();
+                            }}
+                            className="h-9 max-w-xs rounded-lg border-[#9A7B4F] bg-[#FAF9F7] px-3 text-sm text-[#141311] focus-visible:ring-[#C6A87C]/30"
+                            autoFocus
+                          />
+                        ) : (
+                          category
+                        )}
+                      </td>
+                      <td className="px-5 py-3.5 text-[#5C564E]">{count}</td>
+                      <td className="px-5 py-3.5 text-right">
+                        {isEditing ? (
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => saveEdit(category)}
+                              aria-label="Save category"
+                              className="cursor-pointer rounded-lg p-1.5 text-[#027A48] transition hover:bg-[#ECFDF3] active:scale-98"
+                            >
+                              <Check className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={cancelEdit}
+                              aria-label="Cancel editing"
+                              className="cursor-pointer rounded-lg p-1.5 text-[#6E6A63] transition hover:bg-[#EFECE6] active:scale-98"
+                            >
+                              <X className="h-4 w-4" />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => startEdit(category)}
+                              aria-label={`Edit ${category}`}
+                              className="cursor-pointer rounded-lg p-1.5 text-[#6E6A63] transition hover:bg-[#EFECE6] hover:text-[#141311] active:scale-98"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => requestDelete(category)}
+                              aria-label={`Delete ${category}`}
+                              className="cursor-pointer rounded-lg p-1.5 text-[#6E6A63] transition hover:bg-[#FEF3F2] hover:text-[#B42318] active:scale-98"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td
+                    colSpan={3}
+                    className="px-5 py-12 text-center text-sm text-[#6E6A63]"
+                  >
+                    No categories found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Delete Confirmation Modal */}
@@ -296,43 +304,50 @@ export default function AdminCategoriesPage({
           aria-modal="true"
           aria-labelledby="delete-category-dialog-title"
           onClick={() => setCategoryToDelete(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#141311]/55 p-4 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md rounded-2xl bg-white px-7 py-8 text-center shadow-xl"
+            className="relative w-full max-w-md rounded-2xl border border-[#C6A87C]/40 bg-[#F4F1EA] px-7 py-8 text-center shadow-[0_24px_60px_rgba(20,19,17,0.22)]"
           >
             <button
               type="button"
               onClick={() => setCategoryToDelete(null)}
               aria-label="Close modal"
-              className="absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#7A756E] transition hover:bg-[#F5F3EF] hover:text-[#26231E] active:scale-98"
+              className="absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#6E6A63] transition hover:bg-[#EFECE6] hover:text-[#141311] active:scale-98"
             >
               <X className="h-4 w-4" />
             </button>
 
+            <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F7247] uppercase">
+              Confirm Removal
+            </p>
             <h2
               id="delete-category-dialog-title"
-              className="text-xl font-semibold text-[#26231E]"
+              className="font-editorial mt-1.5 text-2xl font-medium text-[#141311]"
             >
               Delete category
             </h2>
-            <p className="mt-2 text-sm text-[#7A756E]">
-              Do you want to delete &ldquo;{categoryToDelete}&rdquo;?
+            <p className="mt-2 text-sm text-[#6E6A63]">
+              Do you want to delete{" "}
+              <span className="font-medium text-[#141311]">
+                &ldquo;{categoryToDelete}&rdquo;
+              </span>
+              ?
             </p>
 
-            <div className="mt-6 flex items-center justify-center gap-3">
+            <div className="mt-7 flex items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => setCategoryToDelete(null)}
-                className="cursor-pointer rounded-full border border-[#C8C3BC] bg-white px-7 py-2.5 text-sm font-medium text-[#26231E] transition hover:bg-[#F5F3EF] active:scale-98"
+                className="cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#FAF9F7] px-7 py-2.5 text-xs font-medium tracking-[0.14em] text-[#141311] uppercase transition hover:border-[#9A7B4F] hover:bg-[#EFECE6] active:scale-98"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="cursor-pointer rounded-full bg-[#26231E] px-7 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-98"
+                className="cursor-pointer rounded-full border border-[#B42318]/40 bg-[#B42318] px-7 py-2.5 text-xs font-medium tracking-[0.14em] text-white uppercase transition hover:bg-[#991B1B] active:scale-98"
               >
                 Delete
               </button>
