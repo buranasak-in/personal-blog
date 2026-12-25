@@ -61,7 +61,7 @@ export function TrendingArticlesSection({ articles }) {
       className="w-full scroll-mt-20 bg-linear-to-b from-[#F6F2E9] via-[#EDE5D6] to-[#E4D9C6] px-4 pt-14 pb-10 text-[#141311] sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 border-b border-[#E5E1D8] pb-6">
+      <div className="mb-10 border-b-2 border-[#9A7B4F]/60 pb-6">
           <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F7247] uppercase">
             Most Liked · Curated Selection
           </p>

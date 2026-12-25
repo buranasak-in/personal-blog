@@ -304,17 +304,17 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
                       <DropdownMenuItem
                         key={item.id}
                         onClick={() => handleSelectNotification(item)}
-                        className="flex cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                        className="group flex cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left text-[#F4F1EA] transition-colors focus:bg-white focus:text-[#141311] data-highlighted:bg-white data-highlighted:text-[#141311]"
                       >
                         <div className="flex w-full items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-[#F4F1EA]">
+                          <span className="text-xs font-medium text-[#F4F1EA] group-focus:text-[#141311] group-data-highlighted:text-[#141311]">
                             {item.title}
                           </span>
                           {item.unread && (
                             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C6A87C]" />
                           )}
                         </div>
-                        <span className="text-[11px] text-[#A59E93]">
+                        <span className="text-[11px] text-[#A59E93] group-focus:text-[#5C554C] group-data-highlighted:text-[#5C554C]">
                           {item.timeLabel || item.createdAt || item.time}
                         </span>
                       </DropdownMenuItem>
@@ -344,26 +344,26 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
                 >
                   <DropdownMenuItem
                     onClick={() => navigate("/profile")}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                    className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] transition-colors focus:bg-white focus:text-[#141311] data-highlighted:bg-white data-highlighted:text-[#141311]"
                   >
-                    <User className="h-4 w-4 text-[#C6A87C]" />
+                    <User className="h-4 w-4 text-[#C6A87C] transition-colors group-focus:text-[#141311] group-data-highlighted:text-[#141311]" />
                     <span>Profile</span>
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
                     onClick={() => navigate("/reset-password")}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                    className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] transition-colors focus:bg-white focus:text-[#141311] data-highlighted:bg-white data-highlighted:text-[#141311]"
                   >
-                    <RotateCcw className="h-4 w-4 text-[#C6A87C]" />
+                    <RotateCcw className="h-4 w-4 text-[#C6A87C] transition-colors group-focus:text-[#141311] group-data-highlighted:text-[#141311]" />
                     <span>Reset password</span>
                   </DropdownMenuItem>
 
                   {currentUser.role === "admin" && (
                     <DropdownMenuItem
                       onClick={() => navigate("/admin")}
-                      className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                      className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] transition-colors focus:bg-white focus:text-[#141311] data-highlighted:bg-white data-highlighted:text-[#141311]"
                     >
-                      <Shield className="h-4 w-4 text-[#C6A87C]" />
+                      <Shield className="h-4 w-4 text-[#C6A87C] transition-colors group-focus:text-[#141311] group-data-highlighted:text-[#141311]" />
                       <span>Admin panel</span>
                     </DropdownMenuItem>
                   )}
@@ -372,9 +372,9 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
 
                   <DropdownMenuItem
                     onClick={handleLogout}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] focus:bg-[#26231F] focus:text-[#F4F1EA]"
+                    className="group flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[#F4F1EA] transition-colors focus:bg-white focus:text-[#141311] data-highlighted:bg-white data-highlighted:text-[#141311]"
                   >
-                    <LogOut className="h-4 w-4 text-[#C6A87C]" />
+                    <LogOut className="h-4 w-4 text-[#C6A87C] transition-colors group-focus:text-[#141311] group-data-highlighted:text-[#141311]" />
                     <span>Log out</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>

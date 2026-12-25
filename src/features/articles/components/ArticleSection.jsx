@@ -50,11 +50,11 @@ export function ArticleSection() {
   return (
     <section
       id="latest-articles"
-     className="w-full scroll-mt-20 bg-linear-to-b from-[#E4D9C6] via-[#EFE8DC] to-[#f9f8f4] text-[#1C1A17]"
+      className="w-full scroll-mt-20 bg-linear-to-b from-[#E4D9C6] via-[#EFE8DC] to-[#f9f8f4] text-[#1C1A17]"
     >
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 sm:py-20">
         {/* Editorial Header */}
-        <div className="mb-8 flex flex-col gap-2 border-b border-[#E5E1D8] pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-8 flex flex-col gap-2 border-b-2 border-[#9A7B4F]/40 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[11px] font-medium tracking-[0.22em] text-[#9A7B4F] uppercase">
               Curated Archive
@@ -63,12 +63,10 @@ export function ArticleSection() {
               Latest articles
             </h2>
           </div>
-
-          <div className="hidden h-px w-24 bg-[#C6A87C]/60 sm:block" />
         </div>
 
         {/* Filter & Search Toolbar */}
-        <div className="rounded-xl border border-[#E5E1D8] bg-[#F4F1EA]/70 p-4 sm:px-6 sm:py-4">
+        <div className="rounded-xl border border-[#E5E1D8] bg-[#F4F1EA] p-4 sm:px-6 sm:py-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <ArticleCategoryBar
               categories={ARTICLE_CATEGORIES}
@@ -102,7 +100,7 @@ export function ArticleSection() {
           </div>
         ) : (
           <>
-            <div className="mt-10 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {displayedPosts.map((post) => (
                 <BlogCard
                   key={post.id}
