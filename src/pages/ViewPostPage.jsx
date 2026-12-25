@@ -218,69 +218,69 @@ export function ViewPostPage() {
             </div>
 
             {/* แถบ Like & Share */}
-<div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C6A87C]/55 bg-[#f5eee1] px-4 py-3.5 sm:px-5">
-  <button
-    type="button"
-    onClick={handleLikeClick}
-    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#9A7B4F]/75 bg-white! px-5 py-2.5 text-sm font-medium text-[#141311] shadow-[0_2px_8px_rgba(20,19,17,0.06)] transition-all duration-150 hover:border-[#5C4326] hover:bg-[#FAF9F7]! active:scale-98"
-  >
-    <SmilePlus className="h-4 w-4 text-[#8F7247]" />
-    <span>{likesCount}</span>
-  </button>
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C6A87C]/55 bg-[#f5eee1] px-4 py-3.5 sm:px-5">
+              <button
+                type="button"
+                onClick={handleLikeClick}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#9A7B4F]/75 bg-white! px-5 py-2.5 text-sm font-medium text-[#141311] shadow-[0_2px_8px_rgba(20,19,17,0.06)] transition-all duration-150 hover:border-[#5C4326] hover:bg-[#FAF9F7]! active:scale-98"
+              >
+                <SmilePlus className="h-4 w-4 text-[#8F7247]" />
+                <span>{likesCount}</span>
+              </button>
 
-  <div className="flex flex-wrap items-center gap-2.5">
-    <button
-      type="button"
-      onClick={handleCopyLink}
-      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#9A7B4F]/75 bg-white! px-5 py-2.5 text-sm font-medium text-[#141311] shadow-[0_2px_8px_rgba(20,19,17,0.06)] transition-all duration-150 hover:border-[#5C4326] hover:bg-[#FAF9F7]! active:scale-98"
-    >
-      {copied ? (
-        <>
-          <Check className="h-4 w-4 text-[#1F7A52]" />
-          <span>Copied</span>
-        </>
-      ) : (
-        <>
-          <Copy className="h-4 w-4 text-[#8F7247]" />
-          <span>Copy</span>
-        </>
-      )}
-    </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#9A7B4F]/75 bg-white! px-5 py-2.5 text-sm font-medium text-[#141311] shadow-[0_2px_8px_rgba(20,19,17,0.06)] transition-all duration-150 hover:border-[#5C4326] hover:bg-[#FAF9F7]! active:scale-98"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4 text-[#1F7A52]" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 text-[#8F7247]" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
 
-    {/* Facebook */}
-    <a
-      href={`https://www.facebook.com/share.php?u=${shareUrl}`}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Share on Facebook"
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A87C]/60 bg-[#141311]! text-sm font-bold text-[#F4F1EA] transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#3A352E]! active:scale-98"
-    >
-      f
-    </a>
+                {/* Facebook */}
+                <a
+                  href={`https://www.facebook.com/share.php?u=${shareUrl}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Share on Facebook"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A87C]/60 bg-[#141311]! text-sm font-bold text-[#F4F1EA] transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#3A352E]! active:scale-98"
+                >
+                  f
+                </a>
 
-    {/* LinkedIn */}
-    <a
-      href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Share on LinkedIn"
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A87C]/60 bg-[#141311]! text-xs font-bold text-[#F4F1EA] transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#3A352E]! active:scale-98"
-    >
-      in
-    </a>
+                {/* LinkedIn */}
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Share on LinkedIn"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A87C]/60 bg-[#141311]! text-xs font-bold text-[#F4F1EA] transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#3A352E]! active:scale-98"
+                >
+                  in
+                </a>
 
-    {/* Twitter / X */}
-    <a
-      href={`https://www.twitter.com/share?&url=${shareUrl}`}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Share on Twitter"
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A87C]/60 bg-[#141311]! text-sm font-bold text-[#F4F1EA] transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#3A352E]! active:scale-98"
-    >
-      𝕏
-    </a>
-  </div>
-</div>
+                {/* Twitter / X */}
+                <a
+                  href={`https://www.twitter.com/share?&url=${shareUrl}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Share on Twitter"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A87C]/60 bg-[#141311]! text-sm font-bold text-[#F4F1EA] transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#3A352E]! active:scale-98"
+                >
+                  𝕏
+                </a>
+              </div>
+            </div>
 
             {/* ฟอร์ม Comment */}
             <section className="mt-8 border-t border-[#EAE4D7] pt-8">
