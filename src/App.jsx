@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -11,6 +11,7 @@ import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 
 import { HeroSection } from "./features/articles/components/HeroSection";
+import { TrendingArticlesSection } from "./features/articles/components/TrendingArticlesSection";
 import ArticleSection from "./features/articles/components/ArticleSection";
 import { INITIAL_MOCK_USERS } from "./features/auth/data/mockUsers";
 
@@ -28,22 +29,77 @@ import AdminProfilePage from "./pages/admin/AdminProfilePage";
 import AdminNotificationsPage from "./pages/admin/AdminNotificationsPage";
 import AdminResetPasswordPage from "./pages/admin/AdminResetPasswordPage";
 import AdminEditArticlePage from "./pages/admin/AdminEditArticlePage";
+import AdminCreateArticlePage from "./pages/admin/AdminCreateArticlePage";
 
 import {
   INITIAL_ADMIN_ARTICLES,
   INITIAL_ADMIN_CATEGORIES,
 } from "./features/admin/data/mockAdminData";
-import AdminCreateArticlePage from "./pages/admin/AdminCreateArticlePage";
 
 import { NotificationsProvider } from "@/context/NotificationsContext";
 
+const INTRO_STORAGE_KEY = "lj_intro_seen";
+
+function readIntroSeen() {
+  try {
+    return Boolean(sessionStorage.getItem(INTRO_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
+
+function writeIntroSeen() {
+  try {
+    sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+  } catch {
+    // ignore storage errors in restricted contexts
+  }
+}
+
 function HomePage() {
   return (
-    <>
+    <div className="animate-editorial-enter">
       <HeroSection />
+      <TrendingArticlesSection />
       <ArticleSection />
-    </>
+    </div>
   );
+}
+
+function IntroCurtain({ onDone }) {
+  const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setLeaving(true), 650);
+    const t2 = setTimeout(() => onDone(), 1150);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [onDone]);
+
+  return (
+    <div
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#141311] text-[#F4F1EA] transition-opacity duration-500 ${
+        leaving ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
+    >
+      <span className="font-editorial text-5xl font-semibold tracking-wide">
+        LJ<span className="text-[#C6A87C]">.</span>
+      </span>
+      <div className="mt-3 h-px w-16 bg-[#C6A87C]/70" />
+    </div>
+  );
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
 }
 
 function AppContent() {
@@ -51,9 +107,15 @@ function AppContent() {
   const [currentUser, setCurrentUser] = useState(null);
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
+  const [showIntro, setShowIntro] = useState(() => !readIntroSeen());
 
   const [articles, setArticles] = useState(INITIAL_ADMIN_ARTICLES);
   const [categories, setCategories] = useState(INITIAL_ADMIN_CATEGORIES);
+
+  const handleDoneIntro = useCallback(() => {
+    writeIntroSeen();
+    setShowIntro(false);
+  }, []);
 
   const handleRegisterUser = (newUser) => {
     setUsers((prev) => [...prev, newUser]);
@@ -68,16 +130,18 @@ function AppContent() {
   };
 
   const syncUserState = (updater) => {
-    if (!currentUser) return;
-    const nextUser = updater(currentUser);
-    setCurrentUser(nextUser);
-    setUsers((prevUsers) =>
-      prevUsers.map((u) =>
-        u.email.toLowerCase() === currentUser.email.toLowerCase()
-          ? nextUser
-          : u,
-      ),
-    );
+    setCurrentUser((prevUser) => {
+      if (!prevUser) return null;
+      const nextUser = updater(prevUser);
+
+      setUsers((prevUsers) =>
+        prevUsers.map((u) =>
+          u.email.toLowerCase() === prevUser.email.toLowerCase() ? nextUser : u,
+        ),
+      );
+
+      return nextUser;
+    });
   };
 
   const handleSaveProfile = (updatedFields) => {
@@ -121,8 +185,18 @@ function AppContent() {
     );
   };
 
+  const handleDeleteArticle = (id) => {
+    setArticles((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#F9F8F6]">
+    <div className="flex min-h-screen flex-col bg-[#F4F1EA] text-[#141311]">
+      <ScrollToTop />
+
+      {showIntro && location.pathname === "/" && (
+        <IntroCurtain onDone={handleDoneIntro} />
+      )}
+
       {!isAdminRoute && (
         <Navbar currentUser={currentUser} onLogout={handleLogout} />
       )}
@@ -192,9 +266,7 @@ function AppContent() {
                 <AdminArticlesPage
                   articles={articles}
                   categories={categories}
-                  onDeleteArticle={(id) =>
-                    setArticles((prev) => prev.filter((item) => item.id !== id))
-                  }
+                  onDeleteArticle={handleDeleteArticle}
                 />
               }
             />
@@ -205,9 +277,7 @@ function AppContent() {
                   articles={articles}
                   categories={categories}
                   onUpdateArticle={handleUpdateArticle}
-                  onDeleteArticle={(id) =>
-                    setArticles((prev) => prev.filter((item) => item.id !== id))
-                  }
+                  onDeleteArticle={handleDeleteArticle}
                 />
               }
             />
@@ -233,7 +303,6 @@ function AppContent() {
                 />
               }
             />
-
             <Route
               path="profile"
               element={

@@ -21,7 +21,9 @@ export function ResetPasswordForm({ user, onResetPassword }) {
   const [errors, setErrors] = useState({});
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const timeoutRef = useRef(null);
+  const isSubmittingRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -39,6 +41,8 @@ export function ResetPasswordForm({ user, onResetPassword }) {
 
   const handleOpenModal = (event) => {
     event.preventDefault();
+    if (isSubmittingRef.current) return;
+
     const nextErrors = validateResetPasswordForm(form, user?.password);
 
     if (Object.keys(nextErrors).length > 0) {
@@ -50,21 +54,26 @@ export function ResetPasswordForm({ user, onResetPassword }) {
   };
 
   const handleConfirmReset = () => {
-    if (isSubmitting) return;
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
 
     timeoutRef.current = setTimeout(() => {
-      onResetPassword?.(form.newPassword);
-      setIsSubmitting(false);
-      setIsModalOpen(false);
-      setForm(INITIAL_FORM);
-      setErrors({});
+      try {
+        onResetPassword?.(form.newPassword);
+        setIsModalOpen(false);
+        setForm(INITIAL_FORM);
+        setErrors({});
 
-      showMemberSuccessToast({
-        id: RESET_TOAST_ID,
-        title: "Password updated",
-        description: "Your password has been changed successfully",
-      });
+        showMemberSuccessToast({
+          id: RESET_TOAST_ID,
+          title: "Password updated",
+          description: "Your password has been changed successfully",
+        });
+      } finally {
+        setIsSubmitting(false);
+        isSubmittingRef.current = false;
+      }
     }, 200);
   };
 
@@ -77,7 +86,10 @@ export function ResetPasswordForm({ user, onResetPassword }) {
       >
         {PASSWORD_FIELDS.map(({ key, label, placeholder, autoComplete }) => (
           <div key={key} className="min-w-0 space-y-1.5">
-            <label htmlFor={key} className="block text-sm text-[#7A756E]">
+            <label
+              htmlFor={key}
+              className="block text-xs font-medium tracking-[0.12em] text-[#6E6A63] uppercase"
+            >
               {label}
             </label>
             <Input
@@ -88,8 +100,10 @@ export function ResetPasswordForm({ user, onResetPassword }) {
               value={form[key]}
               onChange={handleChange(key)}
               aria-invalid={Boolean(errors[key])}
-              className={`h-11 w-full rounded-lg bg-white text-[#26231E] ${
-                errors[key] ? "border-[#E15566]" : "border-[#D8D5D0]"
+              className={`h-11 w-full rounded-xl bg-[#FAF9F7] px-3.5 text-sm transition-colors placeholder:text-[#A39E96] ${
+                errors[key]
+                  ? "border-[#E15566] text-[#E15566] focus-visible:border-[#E15566] focus-visible:ring-[#E15566]/30"
+                  : "border-[#C6A87C]/45 text-[#141311] focus-visible:border-[#9A7B4F] focus-visible:ring-[#C6A87C]/30"
               }`}
             />
             {errors[key] && (
@@ -103,7 +117,8 @@ export function ResetPasswordForm({ user, onResetPassword }) {
         <div className="pt-2">
           <button
             type="submit"
-            className="w-full cursor-pointer rounded-full bg-[#26231E] px-8 py-3 text-sm font-medium text-white transition-opacity hover:opacity-95 active:scale-98 sm:w-auto"
+            disabled={isSubmitting}
+            className="w-full cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#141311] px-8 py-3 text-xs font-medium tracking-[0.16em] text-[#F4F1EA] uppercase transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#1C1A17] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             Reset password
           </button>
@@ -114,7 +129,7 @@ export function ResetPasswordForm({ user, onResetPassword }) {
         open={isModalOpen}
         isSubmitting={isSubmitting}
         onCancel={() => {
-          if (!isSubmitting) setIsModalOpen(false);
+          if (!isSubmittingRef.current) setIsModalOpen(false);
         }}
         onConfirm={handleConfirmReset}
       />

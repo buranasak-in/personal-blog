@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { ArticleForm } from "@/features/admin/components/ArticleForm";
@@ -8,8 +9,12 @@ export default function AdminCreateArticlePage({
   onCreateArticle,
 }) {
   const navigate = useNavigate();
+  const isSubmittingRef = useRef(false);
 
   const handleCreate = (payload, status) => {
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
+
     const newArticle = {
       id: `art-${Date.now()}`,
       ...payload,
@@ -35,11 +40,17 @@ export default function AdminCreateArticlePage({
   };
 
   return (
-    <ArticleForm
-      mode="create"
-      categories={categories}
-      defaultAuthor={currentUser?.name || "Thompson P."}
-      onSubmitArticle={handleCreate}
-    />
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-10 sm:py-10">
+      <div className="rounded-2xl border border-[#C6A87C]/45 bg-white shadow-[0_18px_45px_rgba(20,19,17,0.08)]">
+        <ArticleForm
+          mode="create"
+          categories={categories}
+          defaultAuthor={
+            currentUser?.name || currentUser?.username || "Thompson P."
+          }
+          onSubmitArticle={handleCreate}
+        />
+      </div>
+    </div>
   );
 }

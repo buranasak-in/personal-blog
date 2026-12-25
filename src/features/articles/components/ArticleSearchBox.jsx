@@ -111,7 +111,7 @@ export function ArticleSearchBox({
           onKeyDown={handleKeyDown}
           placeholder="Search articles..."
           aria-label="Search articles"
-          className="w-full rounded-full border border-[#E5E1D8] bg-[#FAF9F7] py-2.5 pr-17 pl-4 text-xs tracking-[0.04em] text-[#141311] placeholder-[#8E867B] transition-all duration-150 focus:border-[#C6A87C] focus:ring-1 focus:ring-[#C6A87C]/40 focus:outline-none"
+          className="w-full rounded-full border border-[#C6A87C]/45 bg-[#FAF9F7] py-2.5 pr-17 pl-4 text-xs tracking-[0.04em] text-[#141311] placeholder-[#8E867B] transition-all duration-150 focus:border-[#9A7B4F] focus:ring-1 focus:ring-[#C6A87C]/40 focus:outline-none"
         />
 
         {query && (
@@ -119,7 +119,7 @@ export function ArticleSearchBox({
             type="button"
             onClick={() => resetSearchState({ notifyClear: true })}
             aria-label="Clear search"
-            className="absolute right-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8E867B] transition-all duration-150 hover:bg-[#F2EFE9] hover:text-[#141311] active:scale-95"
+            className="absolute right-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8E867B] transition-all duration-150 hover:bg-[#EAE3D5] hover:text-[#141311] active:scale-95"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -130,7 +130,7 @@ export function ArticleSearchBox({
           onClick={submitSearch}
           disabled={isSearching}
           aria-label="Search"
-          className="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#141311] transition-all duration-150 hover:bg-[#F2EFE9] hover:text-[#8F7247] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#141311] transition-all duration-150 hover:bg-[#141311] hover:text-[#F4F1EA] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSearching ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin text-[#C6A87C]" />
@@ -143,7 +143,7 @@ export function ArticleSearchBox({
       {showDropdown && (
         <div
           role="listbox"
-          className="absolute right-0 left-0 z-30 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-[#E5E1D8] bg-[#FAF9F7] py-1.5 shadow-lg shadow-[#141311]/5"
+          className="absolute right-0 left-0 z-30 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-[#C6A87C]/40 bg-[#F4F1EA] py-1.5 shadow-lg shadow-[#141311]/10"
         >
           {error ? (
             <p className="px-4 py-3 text-xs text-red-700">{error}</p>
@@ -165,10 +165,10 @@ export function ArticleSearchBox({
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => handleSelectPost(post)}
-                  className={`block w-full cursor-pointer border-b border-[#ECE8E0] px-4 py-2.5 text-left text-sm leading-snug transition-colors duration-150 last:border-b-0 ${
+                  className={`block w-full cursor-pointer border-b border-[#C6A87C]/20 px-4 py-2.5 text-left text-sm leading-snug transition-colors duration-150 last:border-b-0 ${
                     isActive
-                      ? "bg-[#F2EFE9] text-[#141311]"
-                      : "text-[#1C1A17] hover:bg-[#F2EFE9]"
+                      ? "bg-[#141311] text-[#F4F1EA]"
+                      : "text-[#1C1A17] hover:bg-[#141311] hover:text-[#F4F1EA]"
                   }`}
                 >
                   <span className="line-clamp-2 font-medium">{post.title}</span>
