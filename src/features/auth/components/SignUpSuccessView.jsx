@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 export function SignUpSuccessView({ onContinue }) {
   return (
     <div className="flex flex-col items-center py-6 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#1F7A52] text-white ring-4 ring-[#C6A87C]/25">
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#1F7A52] text-white ring-4 ring-[#C6A87C]/30 shadow-[0_12px_30px_rgba(31,122,82,0.22)]">
         <Check className="h-8 w-8 stroke-[2.5]" />
       </div>
 
@@ -18,7 +18,7 @@ export function SignUpSuccessView({ onContinue }) {
       <button
         type="button"
         onClick={onContinue}
-        className="mt-8 cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#141311] px-10 py-3 text-xs font-medium tracking-[0.16em] text-[#F4F1EA] uppercase transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#1C1A17] active:scale-98"
+        className="mt-8 cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#141311] px-10 py-3.5 text-xs font-medium tracking-[0.18em] text-[#F4F1EA] uppercase transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#3A352E] active:scale-98"
       >
         Continue
       </button>
