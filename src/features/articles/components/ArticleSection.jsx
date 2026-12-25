@@ -66,7 +66,7 @@ export function ArticleSection() {
         </div>
 
         {/* Filter & Search Toolbar */}
-        <div className="rounded-xl border border-[#E5E1D8] bg-[#F4F1EA] p-4 sm:px-6 sm:py-4">
+        <div className="rounded-xl border border-[#C6A87C]/35 bg-[#F4F1EA] p-4 sm:px-6 sm:py-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <ArticleCategoryBar
               categories={ARTICLE_CATEGORIES}

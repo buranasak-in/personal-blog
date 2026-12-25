@@ -28,8 +28,8 @@ export function ArticleCategoryBar({
               onClick={() => onSelectCategory?.(item)}
               className={`rounded-full border px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition-colors duration-150 ${
                 isSelected
-                  ? "cursor-default border-[#141311] bg-[#141311] text-[#F4F1EA]"
-                  : "cursor-pointer border-transparent text-[#6E6A63] hover:border-[#C6A87C]/50 hover:bg-[#FAF9F7] hover:text-[#141311] active:scale-98"
+                  ? "cursor-default border-[#C6A87C]/60 bg-[#141311] text-[#F4F1EA] shadow-xs"
+                  : "cursor-pointer border-transparent text-[#6E6A63] hover:border-[#9A7B4F]/60 hover:bg-[#FAF9F7] hover:text-[#141311] active:scale-98"
               }`}
             >
               {item}
@@ -49,16 +49,16 @@ export function ArticleCategoryBar({
         >
           <SelectTrigger
             aria-label="Category"
-            className="h-11 w-full cursor-pointer rounded-full border-[#E5E1D8] bg-[#FAF9F7] px-4 text-xs font-medium tracking-widest text-[#141311] uppercase focus:border-[#C6A87C] focus:ring-[#C6A87C]/30"
+            className="h-11 w-full cursor-pointer rounded-full border-[#C6A87C]/45 bg-[#FAF9F7] px-4 text-xs font-medium tracking-widest text-[#141311] uppercase transition-colors focus:border-[#9A7B4F] focus:ring-[#C6A87C]/30 data-[state=open]:border-[#9A7B4F]"
           >
             <SelectValue placeholder="Select category" />
           </SelectTrigger>
-          <SelectContent className="rounded-xl border-[#E5E1D8] bg-[#FAF9F7]">
+          <SelectContent className="rounded-xl border-[#C6A87C]/40 bg-[#F4F1EA] text-[#141311] shadow-lg">
             {categories.map((item) => (
               <SelectItem
                 key={item}
                 value={item}
-                className="cursor-pointer rounded-lg text-xs font-medium tracking-widest text-[#1C1A17] uppercase focus:bg-[#F2EFE9] focus:text-[#141311]"
+                className="cursor-pointer rounded-lg text-xs font-medium tracking-widest text-[#141311] uppercase data-highlighted:bg-[#141311]! data-highlighted:text-[#F4F1EA]! data-highlighted:**:text-[#F4F1EA]! data-selected:bg-[#141311]/10 data-selected:text-[#141311]"
               >
                 {item}
               </SelectItem>

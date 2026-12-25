@@ -183,12 +183,13 @@ export function HeroSection() {
               })}
             </div>
 
+            {/* Mobile arrows */}
             <div className="flex items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous featured image"
-                className="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/35 bg-white/5 text-[#F4F1EA]"
+                className="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/35 bg-white/5 text-[#F4F1EA] transition-colors hover:border-[#C6A87C] hover:bg-[#C6A87C] hover:text-[#141311] active:scale-95"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -196,7 +197,7 @@ export function HeroSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next featured image"
-                className="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/35 bg-white/5 text-[#F4F1EA]"
+                className="flex h-9 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/35 bg-white/5 text-[#F4F1EA] transition-colors hover:border-[#C6A87C] hover:bg-[#C6A87C] hover:text-[#141311] active:scale-95"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
