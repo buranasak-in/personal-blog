@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -40,11 +40,37 @@ import { NotificationsProvider } from "@/context/NotificationsContext";
 
 function HomePage() {
   return (
-    <>
+    <div className="animate-editorial-enter">
       <HeroSection />
       <TrendingArticlesSection />
       <ArticleSection />
-    </>
+    </div>
+  );
+}
+
+function IntroCurtain({ onDone }) {
+  const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setLeaving(true), 650);
+    const t2 = setTimeout(() => onDone(), 1150);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [onDone]);
+
+  return (
+    <div
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#141311] text-[#F4F1EA] transition-opacity duration-500 ${
+        leaving ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
+    >
+      <span className="font-editorial text-5xl font-semibold tracking-wide">
+        LJ<span className="text-[#C6A87C]">.</span>
+      </span>
+      <div className="mt-3 h-px w-16 bg-[#C6A87C]/70" />
+    </div>
   );
 }
 
@@ -53,6 +79,9 @@ function AppContent() {
   const [currentUser, setCurrentUser] = useState(null);
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
+  const [showIntro, setShowIntro] = useState(
+    () => !sessionStorage.getItem("lj_intro_seen"),
+  );
 
   const [articles, setArticles] = useState(INITIAL_ADMIN_ARTICLES);
   const [categories, setCategories] = useState(INITIAL_ADMIN_CATEGORIES);
@@ -124,7 +153,16 @@ function AppContent() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F9F8F6]">
+    <div className="flex min-h-screen flex-col bg-[#f8f5ed]">
+      {showIntro && location.pathname === "/" && (
+        <IntroCurtain
+          onDone={() => {
+            sessionStorage.setItem("lj_intro_seen", "1");
+            setShowIntro(false);
+          }}
+        />
+      )}
+
       {!isAdminRoute && (
         <Navbar currentUser={currentUser} onLogout={handleLogout} />
       )}

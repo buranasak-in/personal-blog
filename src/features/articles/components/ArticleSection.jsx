@@ -50,7 +50,7 @@ export function ArticleSection() {
   return (
     <section
       id="latest-articles"
-      className="w-full scroll-mt-20 bg-[#FAF9F7] text-[#1C1A17]"
+     className="w-full scroll-mt-20 bg-linear-to-b from-[#E4D9C6] via-[#EFE8DC] to-[#f9f8f4] text-[#1C1A17]"
     >
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 sm:py-20">
         {/* Editorial Header */}

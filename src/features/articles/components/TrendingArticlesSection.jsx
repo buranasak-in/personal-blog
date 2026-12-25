@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 import { fetchTrendingPosts, getLikesCount } from "@/lib/trendingPosts";
 
-const CARD_HEIGHT_CLASSES = ["md:h-[430px]", "md:h-[380px]", "md:h-[330px]"];
-
+const CARD_HEIGHT_CLASSES = ["md:h-[500px]", "md:h-[440px]", "md:h-[380px]"];
 export function TrendingArticlesSection({ articles }) {
   const [posts, setPosts] = useState(Array.isArray(articles) ? articles : []);
   const [loading, setLoading] = useState(!articles?.length);
@@ -59,10 +58,9 @@ export function TrendingArticlesSection({ articles }) {
     <section
       id="trending"
       aria-labelledby="trending-heading"
-      className="w-full scroll-mt-20 bg-[#FAF9F7] px-4 py-16 text-[#141311] sm:px-6 lg:px-8"
+      className="w-full scroll-mt-20 bg-linear-to-b from-[#F6F2E9] via-[#EDE5D6] to-[#E4D9C6] px-4 pt-14 pb-10 text-[#141311] sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Header (ไม่มีปุ่ม All Articles แล้ว) */}
         <div className="mb-10 border-b border-[#E5E1D8] pb-6">
           <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F7247] uppercase">
             Most Liked · Curated Selection
@@ -88,7 +86,7 @@ export function TrendingArticlesSection({ articles }) {
               <Link
                 key={postId}
                 to={`/post/${postId}`}
-                className={`group relative block h-85 w-full overflow-hidden rounded-3xl border border-[#E5E1D8] bg-[#1C1A17] shadow-sm transition-colors duration-200 hover:border-[#C6A87C] ${heightClass}`}
+                className={`group relative block h-85 w-full overflow-hidden rounded-3xl border-0 bg-[#1C1A17] shadow-sm transition-all duration-200 hover:shadow-lg focus:outline-none ${heightClass}`}
               >
                 {imageUrl && (
                   <img
