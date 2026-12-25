@@ -47,7 +47,7 @@ export function LoginForm({ existingUsers = [], onSuccess }) {
 
     const toastId = toast.custom(
       (id) => (
-        <div className="flex w-[calc(100vw-2rem)] max-w-md items-start justify-between gap-3 rounded-xl bg-[#E15566] px-5 py-4 text-white shadow-lg select-none">
+        <div className="flex w-[calc(100vw-2rem)] max-w-md items-start justify-between gap-3 rounded-xl border border-white/15 bg-[#E15566] px-5 py-4 text-white shadow-lg select-none">
           <div>
             <p className="text-sm font-semibold">{title}</p>
             <p className="mt-0.5 text-xs text-white/90">{description}</p>
@@ -148,7 +148,7 @@ export function LoginForm({ existingUsers = [], onSuccess }) {
           <div key={name} className="min-w-0 space-y-1.5">
             <label
               htmlFor={`login-${name}`}
-              className="block text-sm font-medium text-[#7A756E]"
+              className="block text-xs font-medium tracking-[0.12em] text-[#6E6A63] uppercase"
             >
               {label}
             </label>
@@ -161,10 +161,10 @@ export function LoginForm({ existingUsers = [], onSuccess }) {
               value={values[name]}
               onChange={handleChange}
               aria-invalid={isInvalid}
-              className={`h-11 w-full rounded-lg bg-white px-3.5 text-sm placeholder:text-[#A39E96] ${
+              className={`h-11 w-full rounded-xl bg-[#FAF9F7] px-3.5 text-sm transition-colors placeholder:text-[#A39E96] ${
                 isInvalid
-                  ? "border-[#E15566] text-[#E15566] focus-visible:ring-[#E15566]"
-                  : "border-[#D8D5D0] text-[#26231E]"
+                  ? "border-[#E15566] text-[#E15566] focus-visible:border-[#E15566] focus-visible:ring-[#E15566]/30"
+                  : "border-[#C6A87C]/45 text-[#141311] focus-visible:border-[#9A7B4F] focus-visible:ring-[#C6A87C]/30"
               }`}
             />
             {errors[name] && (
@@ -180,17 +180,17 @@ export function LoginForm({ existingUsers = [], onSuccess }) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full cursor-pointer rounded-full bg-[#26231E] px-10 py-3 text-sm font-medium text-white transition-all duration-150 hover:opacity-95 active:scale-98 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="w-full cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#141311] px-10 py-3 text-xs font-medium tracking-[0.16em] text-[#F4F1EA] uppercase transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#1C1A17] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? "Logging in..." : "Log in"}
         </button>
       </div>
 
-      <p className="pt-1 text-center text-sm text-[#7A756E]">
+      <p className="pt-1 text-center text-sm text-[#6E6A63]">
         Don&apos;t have any account?{" "}
         <Link
           to="/signup"
-          className="font-medium text-[#26231E] underline underline-offset-4 hover:opacity-75"
+          className="font-medium text-[#141311] underline decoration-[#C6A87C]/70 underline-offset-4 transition-colors hover:text-[#9A7B4F]"
         >
           Sign up
         </Link>

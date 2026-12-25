@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -29,14 +29,32 @@ import AdminProfilePage from "./pages/admin/AdminProfilePage";
 import AdminNotificationsPage from "./pages/admin/AdminNotificationsPage";
 import AdminResetPasswordPage from "./pages/admin/AdminResetPasswordPage";
 import AdminEditArticlePage from "./pages/admin/AdminEditArticlePage";
+import AdminCreateArticlePage from "./pages/admin/AdminCreateArticlePage";
 
 import {
   INITIAL_ADMIN_ARTICLES,
   INITIAL_ADMIN_CATEGORIES,
 } from "./features/admin/data/mockAdminData";
-import AdminCreateArticlePage from "./pages/admin/AdminCreateArticlePage";
 
 import { NotificationsProvider } from "@/context/NotificationsContext";
+
+const INTRO_STORAGE_KEY = "lj_intro_seen";
+
+function readIntroSeen() {
+  try {
+    return Boolean(sessionStorage.getItem(INTRO_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
+
+function writeIntroSeen() {
+  try {
+    sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+  } catch {
+    // ignore storage errors in restricted contexts
+  }
+}
 
 function HomePage() {
   return (
@@ -74,17 +92,30 @@ function IntroCurtain({ onDone }) {
   );
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 function AppContent() {
   const [users, setUsers] = useState(INITIAL_MOCK_USERS);
   const [currentUser, setCurrentUser] = useState(null);
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
-  const [showIntro, setShowIntro] = useState(
-    () => !sessionStorage.getItem("lj_intro_seen"),
-  );
+  const [showIntro, setShowIntro] = useState(() => !readIntroSeen());
 
   const [articles, setArticles] = useState(INITIAL_ADMIN_ARTICLES);
   const [categories, setCategories] = useState(INITIAL_ADMIN_CATEGORIES);
+
+  const handleDoneIntro = useCallback(() => {
+    writeIntroSeen();
+    setShowIntro(false);
+  }, []);
 
   const handleRegisterUser = (newUser) => {
     setUsers((prev) => [...prev, newUser]);
@@ -99,16 +130,18 @@ function AppContent() {
   };
 
   const syncUserState = (updater) => {
-    if (!currentUser) return;
-    const nextUser = updater(currentUser);
-    setCurrentUser(nextUser);
-    setUsers((prevUsers) =>
-      prevUsers.map((u) =>
-        u.email.toLowerCase() === currentUser.email.toLowerCase()
-          ? nextUser
-          : u,
-      ),
-    );
+    setCurrentUser((prevUser) => {
+      if (!prevUser) return null;
+      const nextUser = updater(prevUser);
+
+      setUsers((prevUsers) =>
+        prevUsers.map((u) =>
+          u.email.toLowerCase() === prevUser.email.toLowerCase() ? nextUser : u,
+        ),
+      );
+
+      return nextUser;
+    });
   };
 
   const handleSaveProfile = (updatedFields) => {
@@ -152,15 +185,16 @@ function AppContent() {
     );
   };
 
+  const handleDeleteArticle = (id) => {
+    setArticles((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#f8f5ed]">
+    <div className="flex min-h-screen flex-col bg-[#F4F1EA] text-[#141311]">
+      <ScrollToTop />
+
       {showIntro && location.pathname === "/" && (
-        <IntroCurtain
-          onDone={() => {
-            sessionStorage.setItem("lj_intro_seen", "1");
-            setShowIntro(false);
-          }}
-        />
+        <IntroCurtain onDone={handleDoneIntro} />
       )}
 
       {!isAdminRoute && (
@@ -232,9 +266,7 @@ function AppContent() {
                 <AdminArticlesPage
                   articles={articles}
                   categories={categories}
-                  onDeleteArticle={(id) =>
-                    setArticles((prev) => prev.filter((item) => item.id !== id))
-                  }
+                  onDeleteArticle={handleDeleteArticle}
                 />
               }
             />
@@ -245,9 +277,7 @@ function AppContent() {
                   articles={articles}
                   categories={categories}
                   onUpdateArticle={handleUpdateArticle}
-                  onDeleteArticle={(id) =>
-                    setArticles((prev) => prev.filter((item) => item.id !== id))
-                  }
+                  onDeleteArticle={handleDeleteArticle}
                 />
               }
             />
@@ -273,7 +303,6 @@ function AppContent() {
                 />
               }
             />
-
             <Route
               path="profile"
               element={
