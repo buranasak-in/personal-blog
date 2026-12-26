@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, Bell, CheckCheck, Trash2, X } from "lucide-react";
-import { toast } from "sonner";
+import { showAppToast } from "@/lib/appToast";
 
 import { useNotifications } from "@/context/useNotifications";
 
@@ -59,8 +59,10 @@ export default function AdminNotificationsPage() {
   const handleMarkAllAsRead = () => {
     if (unreadCount === 0) return;
     markAllAsRead();
-    toast.success("All notifications marked as read", {
+    showAppToast({
       id: "admin-notification-toast",
+      variant: "success",
+      title: "All notifications marked as read",
     });
   };
 
@@ -69,8 +71,10 @@ export default function AdminNotificationsPage() {
     if (selectedNotification?.id === id) {
       setSelectedNotification(null);
     }
-    toast.success("Notification removed", {
+    showAppToast({
       id: "admin-notification-toast",
+      variant: "success",
+      title: "Notification removed",
     });
   };
 

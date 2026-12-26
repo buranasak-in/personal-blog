@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { validateSignUpForm } from "../utils/authValidation";
+import { showAppToast } from "@/lib/appToast";
 
 const INITIAL_VALUES = {
   name: "",
@@ -61,6 +62,12 @@ export function SignUpForm({ existingUsers = [], onRegister, onSuccess }) {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      showAppToast({
+        id: "signup-toast",
+        variant: "error",
+        title: "Unable to sign up",
+        description: "Please check the highlighted fields and try again.",
+      });
       return;
     }
 
@@ -75,6 +82,12 @@ export function SignUpForm({ existingUsers = [], onRegister, onSuccess }) {
     setTimeout(() => {
       onRegister?.(newUser);
       setIsSubmitting(false);
+      showAppToast({
+        id: "signup-toast",
+        variant: "success",
+        title: "Account created",
+        description: "Your account is ready. Welcome aboard.",
+      });
       onSuccess?.(newUser);
     }, 250);
   };

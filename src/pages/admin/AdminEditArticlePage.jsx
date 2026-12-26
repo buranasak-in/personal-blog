@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, X } from "lucide-react";
-import { toast } from "sonner";
+import { showAppToast } from "@/lib/appToast";
 import { useAdminContent } from "@/context/useAdminContent";
 import { ArticleForm } from "@/features/admin/components/ArticleForm";
 import { useDialogLock } from "@/hooks/useDialogLock";
@@ -65,13 +65,17 @@ export default function AdminEditArticlePage() {
     updateArticle(updatedArticle);
 
     if (targetStatus === "draft") {
-      toast.success("Article saved as draft", {
+      showAppToast({
         id: "admin-article-toast",
+        variant: "success",
+        title: "Article saved as draft",
         description: "You can publish article later",
       });
     } else {
-      toast.success("Article updated", {
+      showAppToast({
         id: "admin-article-toast",
+        variant: "success",
+        title: "Article published",
         description: "Your changes have been saved",
       });
     }
@@ -90,8 +94,10 @@ export default function AdminEditArticlePage() {
 
     setIsDeleteModalOpen(false);
     deleteArticle(article.id);
-    toast.success("Article deleted", {
+    showAppToast({
       id: "admin-article-toast",
+      variant: "success",
+      title: "Article deleted",
     });
     navigate("/admin/articles", { replace: true });
   };
