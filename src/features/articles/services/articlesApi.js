@@ -34,3 +34,10 @@ export async function fetchPostsForSearch({
   });
   return extractPostsList(data);
 }
+
+export async function fetchPostById(postId, { signal } = {}) {
+  const { data } = await axios.get(`${ARTICLES_API_URL}/${postId}`, {
+    signal,
+  });
+  return data?.post ?? data;
+}

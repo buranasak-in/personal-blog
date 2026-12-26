@@ -1,14 +1,14 @@
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { useAuth } from "@/context/AuthContext";
+import { useAdminContent } from "@/context/AdminContentContext";
 import { ArticleForm } from "@/features/admin/components/ArticleForm";
 
-export default function AdminCreateArticlePage({
-  categories,
-  currentUser,
-  onCreateArticle,
-}) {
+export default function AdminCreateArticlePage() {
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
+  const { categories, createArticle } = useAdminContent();
   const isSubmittingRef = useRef(false);
 
   const handleCreate = (payload, status) => {
@@ -22,7 +22,7 @@ export default function AdminCreateArticlePage({
       updatedAt: new Date().toISOString().slice(0, 10),
     };
 
-    onCreateArticle?.(newArticle);
+    createArticle(newArticle);
 
     if (status === "draft") {
       toast.success("Create article and saved as draft", {

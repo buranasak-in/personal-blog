@@ -5,7 +5,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { DEFAULT_NOTIFICATIONS } from "@/data/mockNotifications";
+import { DEFAULT_NOTIFICATIONS } from "@/features/notifications/data/mockNotifications";
 
 const NotificationsContext = createContext(null);
 

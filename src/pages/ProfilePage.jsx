@@ -1,10 +1,15 @@
+import { useAuth } from "@/context/AuthContext";
 import { MemberLayout } from "@/features/member/components/MemberLayout";
 import { ProfileForm } from "@/features/member/components/ProfileForm";
 
-export default function ProfilePage({ user, onSaveProfile }) {
+export default function ProfilePage() {
+  const { currentUser, saveProfile } = useAuth();
+
+  if (!currentUser) return null;
+
   return (
-    <MemberLayout user={user} pageTitle="Profile">
-      <ProfileForm user={user} onSaveProfile={onSaveProfile} />
+    <MemberLayout user={currentUser} pageTitle="Profile">
+      <ProfileForm user={currentUser} onSaveProfile={saveProfile} />
     </MemberLayout>
   );
 }

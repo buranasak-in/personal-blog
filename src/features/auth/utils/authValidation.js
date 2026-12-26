@@ -1,10 +1,13 @@
+import { MEMBER_RULES } from "@/features/member/utils/memberValidation";
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function validateSignUpForm(values, existingUsers = []) {
+export function validateSignUpForm(values = {}, existingUsers = []) {
   const errors = {};
-  const trimmedName = values.name.trim();
-  const trimmedUsername = values.username.trim().toLowerCase();
-  const trimmedEmail = values.email.trim().toLowerCase();
+  const trimmedName = (values.name ?? "").trim();
+  const trimmedUsername = (values.username ?? "").trim().toLowerCase();
+  const trimmedEmail = (values.email ?? "").trim().toLowerCase();
+  const password = values.password ?? "";
 
   if (!trimmedName) {
     errors.name = "Please enter your full name.";
@@ -15,7 +18,7 @@ export function validateSignUpForm(values, existingUsers = []) {
   } else if (trimmedUsername.length < 3) {
     errors.username = "Username must be at least 3 characters.";
   } else if (
-    existingUsers.some((u) => u.username.toLowerCase() === trimmedUsername)
+    existingUsers.some((u) => u.username?.toLowerCase() === trimmedUsername)
   ) {
     errors.username = "This username is already taken.";
   }
@@ -25,23 +28,24 @@ export function validateSignUpForm(values, existingUsers = []) {
   } else if (!EMAIL_REGEX.test(trimmedEmail)) {
     errors.email = "Please enter a valid email address.";
   } else if (
-    existingUsers.some((u) => u.email.toLowerCase() === trimmedEmail)
+    existingUsers.some((u) => u.email?.toLowerCase() === trimmedEmail)
   ) {
     errors.email = "This email is already in use.";
   }
 
-  if (!values.password) {
+  if (!password) {
     errors.password = "Please enter a password.";
-  } else if (values.password.length < 6) {
-    errors.password = "Password must be at least 6 characters.";
+  } else if (password.length < MEMBER_RULES.minPasswordLength) {
+    errors.password = `Password must be at least ${MEMBER_RULES.minPasswordLength} characters.`;
   }
 
   return errors;
 }
 
-export function validateLoginForm(values) {
+export function validateLoginForm(values = {}) {
   const errors = {};
-  const trimmedEmail = values.email.trim();
+  const trimmedEmail = (values.email ?? "").trim();
+  const password = values.password ?? "";
 
   if (!trimmedEmail) {
     errors.email = "Please enter your email.";
@@ -49,7 +53,7 @@ export function validateLoginForm(values) {
     errors.email = "Please enter a valid email address.";
   }
 
-  if (!values.password) {
+  if (!password) {
     errors.password = "Please enter your password.";
   }
 

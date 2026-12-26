@@ -3,13 +3,12 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import { SmilePlus, Copy, Check, X } from "lucide-react";
+import { toast } from "sonner";
 import { formatArticleDate } from "../lib/formatDate";
 import { AuthRequiredDialog } from "../components/common/AuthRequiredDialog";
-import { toast } from "sonner";
+import { DEFAULT_AUTHOR_AVATAR } from "@/features/articles/constants/articles";
+import { fetchPostById } from "@/features/articles/services/articlesApi";
 
-const API_BASE_URL = "https://blog-post-project-api.vercel.app/posts";
-const DEFAULT_AVATAR =
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSoh3gTvN9fK1F5oxk-cMol0lM7AsJ6TBIISbWjq0DH3OE3ugTEyuMXb0&s=10";
 const COPY_TOAST_ID = "copy-article-link-toast";
 const COPY_RESET_MS = 1800;
 
@@ -23,7 +22,6 @@ export function ViewPostPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // สมมติสถานะว่ายังไม่ได้เข้าสู่ระบบตาม requirement
   const isLoggedIn = false;
   const copyTimeoutRef = useRef(null);
 
@@ -40,14 +38,12 @@ export function ViewPostPage() {
         setError(null);
         setPost(null);
 
-        const response = await axios.get(`${API_BASE_URL}/${postId}`, {
+        const postData = await fetchPostById(postId, {
           signal: controller.signal,
         });
-
-        const postData = response.data?.post ?? response.data;
         setPost(postData);
       } catch (err) {
-        if (axios.isCancel(err)) return;
+        if (axios.isCancel(err) || err?.name === "CanceledError") return;
         setError("ไม่สามารถโหลดรายละเอียดบทความได้");
       } finally {
         if (!controller.signal.aborted) {
@@ -319,7 +315,7 @@ export function ViewPostPage() {
           <aside className="rounded-2xl border border-[#C6A87C]/50 bg-white! p-6 shadow-[0_20px_50px_rgba(20,19,17,0.06)]">
             <div className="flex items-center gap-3.5">
               <img
-                src={post.avatar || DEFAULT_AVATAR}
+                src={post.avatar || DEFAULT_AUTHOR_AVATAR}
                 alt={post.author}
                 className="h-12 w-12 rounded-full border border-[#C6A87C]/50 object-cover object-top ring-2 ring-[#C6A87C]/20"
               />

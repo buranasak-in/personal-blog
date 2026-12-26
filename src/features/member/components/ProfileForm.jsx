@@ -10,13 +10,28 @@ import { showMemberSuccessToast } from "../utils/memberToast";
 
 const PROFILE_TOAST_ID = "profile-save-toast";
 
-export function ProfileForm({ user, onSaveProfile }) {
+export function ProfileForm({
+  user,
+  onSaveProfile,
+  showBio = false,
+  bioMaxLength = 120,
+  showToast = true,
+  toastConfig = {
+    id: PROFILE_TOAST_ID,
+    title: "Saved profile",
+    description: "Your profile has been successfully updated",
+  },
+  formId,
+  hideSubmitButton = false,
+  className = "max-w-lg space-y-6",
+}) {
   const fileInputRef = useRef(null);
   const saveTimerRef = useRef(null);
   const isSubmittingRef = useRef(false);
 
   const [name, setName] = useState(user?.name || "");
   const [username, setUsername] = useState(user?.username || "");
+  const [bio, setBio] = useState(user?.bio || "");
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || "");
   const [errors, setErrors] = useState({});
   const [isSaving, setIsSaving] = useState(false);
@@ -24,6 +39,7 @@ export function ProfileForm({ user, onSaveProfile }) {
   useEffect(() => {
     setName(user?.name || "");
     setUsername(user?.username || "");
+    setBio(user?.bio || "");
     setAvatarUrl(user?.avatarUrl || "");
     setErrors({});
   }, [user]);
@@ -70,7 +86,6 @@ export function ProfileForm({ user, onSaveProfile }) {
     if (isSubmittingRef.current) return;
 
     const nextErrors = validateProfileForm({ name, username });
-
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
@@ -79,19 +94,19 @@ export function ProfileForm({ user, onSaveProfile }) {
     isSubmittingRef.current = true;
     setIsSaving(true);
 
+    const payload = {
+      name: name.trim(),
+      username: username.trim(),
+      avatarUrl,
+      ...(showBio ? { bio: bio.slice(0, bioMaxLength) } : {}),
+    };
+
     saveTimerRef.current = setTimeout(() => {
       try {
-        onSaveProfile?.({
-          name: name.trim(),
-          username: username.trim(),
-          avatarUrl,
-        });
-
-        showMemberSuccessToast({
-          id: PROFILE_TOAST_ID,
-          title: "Saved profile",
-          description: "Your profile has been successfully updated",
-        });
+        onSaveProfile?.(payload);
+        if (showToast) {
+          showMemberSuccessToast(toastConfig);
+        }
       } finally {
         setIsSaving(false);
         isSubmittingRef.current = false;
@@ -100,16 +115,16 @@ export function ProfileForm({ user, onSaveProfile }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="max-w-lg space-y-6">
+    <form id={formId} onSubmit={handleSubmit} noValidate className={className}>
       {/* Avatar upload */}
       <div className="flex flex-col items-start gap-4 border-b border-[#C6A87C]/35 pb-6 sm:flex-row sm:items-center sm:gap-6">
         <UserAvatar
           src={avatarUrl}
           alt={name || "Profile picture"}
-          sizeClass="h-24 w-24 sm:h-28 sm:w-28"
+          sizeClass="h-24 w-24 shrink-0 sm:h-28 sm:w-28"
           iconClass="h-11 w-11"
         />
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <input
             ref={fileInputRef}
             type="file"
@@ -121,7 +136,7 @@ export function ProfileForm({ user, onSaveProfile }) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#FAF9F7] px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-[#141311] uppercase transition-colors hover:border-[#9A7B4F] hover:bg-[#EFECE6] active:scale-98"
+              className="max-w-full cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#FAF9F7] px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-[#141311] uppercase transition-colors hover:border-[#9A7B4F] hover:bg-[#EFECE6] active:scale-98"
             >
               Upload profile picture
             </button>
@@ -210,15 +225,42 @@ export function ProfileForm({ user, onSaveProfile }) {
         />
       </div>
 
-      <div className="pt-2">
-        <button
-          type="submit"
-          disabled={isSaving}
-          className="w-full cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#141311] px-10 py-3 text-xs font-medium tracking-[0.16em] text-[#F4F1EA] uppercase transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#1C1A17] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-        >
-          {isSaving ? "Saving..." : "Save"}
-        </button>
-      </div>
+      {/* Bio (optional for Admin) */}
+      {showBio && (
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="profile-bio"
+              className="block text-xs font-medium tracking-[0.12em] text-[#6E6A63] uppercase"
+            >
+              Bio (max {bioMaxLength} letters)
+            </label>
+            <span className="text-xs text-[#8F7247]">
+              {bio.length}/{bioMaxLength}
+            </span>
+          </div>
+          <textarea
+            id="profile-bio"
+            rows={4}
+            maxLength={bioMaxLength}
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+            className="w-full rounded-xl border border-[#C6A87C]/45 bg-[#FAF9F7] p-3.5 text-sm text-[#141311] transition-colors focus:border-[#9A7B4F] focus:ring-2 focus:ring-[#C6A87C]/30 focus:outline-none"
+          />
+        </div>
+      )}
+
+      {!hideSubmitButton && (
+        <div className="pt-2">
+          <button
+            type="submit"
+            disabled={isSaving}
+            className="w-full cursor-pointer rounded-full border border-[#C6A87C]/50 bg-[#141311] px-10 py-3 text-xs font-medium tracking-[0.16em] text-[#F4F1EA] uppercase transition-all duration-150 hover:border-[#C6A87C] hover:bg-[#1C1A17] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          >
+            {isSaving ? "Saving..." : "Save"}
+          </button>
+        </div>
+      )}
     </form>
   );
 }

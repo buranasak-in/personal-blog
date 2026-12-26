@@ -11,8 +11,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserAvatar } from "@/features/member/components/UserAvatar";
-import { NotificationDetailModal } from "@/components/notifications/NotificationDetailModal";
-import { useNotifications } from "@/context/NotificationsContext";
+import { NotificationDetailModal } from "@/features/notifications/components/NotificationDetailModal";
+import { useNotifications } from "@/features/notifications/context/NotificationsContext";
+import { useAuth } from "@/context/AuthContext";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", to: "/", hash: "" },
@@ -50,9 +51,10 @@ function scrollToTarget(targetId) {
   }
 }
 
-export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
+export function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { currentUser, logout } = useAuth();
   const { pathname, hash } = location;
 
   const { notifications, unreadCount, markAsRead } = useNotifications();
@@ -212,23 +214,15 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
   };
 
   const handleLogin = () => {
-    if (onLoginClick) {
-      onLoginClick();
-      return;
-    }
     navigate("/login");
   };
 
   const handleSignup = () => {
-    if (onSignupClick) {
-      onSignupClick();
-      return;
-    }
     navigate("/signup");
   };
 
   const handleLogout = () => {
-    onLogout?.();
+    logout();
     navigate("/");
   };
 
@@ -275,7 +269,7 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
               <DropdownMenu open={notifOpen} onOpenChange={setNotifOpen}>
                 <DropdownMenuTrigger
                   aria-label="Notifications"
-                  className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/55 bg-[#F4F1EA]/92 text-[#141311] shadow-[0_6px_18px_rgba(20,19,17,0.16)] transition-colors hover:border-[#C6A87C] hover:bg-white active:scale-95 data-[state=open]:border-[#C6A87C] data-[state=open]:bg-white focus:outline-none"
+                  className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/55 bg-[#F4F1EA]/92 text-[#141311] shadow-[0_6px_18px_rgba(20,19,17,0.16)] transition-colors hover:border-[#C6A87C] hover:bg-white data-[state=open]:border-[#C6A87C] data-[state=open]:bg-white focus:outline-none"
                 >
                   <Bell className="h-4 w-4 text-[#141311]" />
                   {unreadCount > 0 && (
@@ -323,7 +317,7 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
                           )}
                         </div>
                         <span className="text-[11px] text-[#6E6A63] group-focus:text-[#141311] group-data-highlighted:text-[#141311]">
-                          {item.timeLabel || item.createdAt || item.time}
+                          {item.timeLabel}
                         </span>
                       </DropdownMenuItem>
                     ))
@@ -333,7 +327,7 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
 
               {/* User Menu Dropdown */}
               <DropdownMenu>
-                <DropdownMenuTrigger className="flex cursor-pointer items-center gap-2 rounded-full border border-[#C6A87C]/55 bg-[#F4F1EA] py-1 pr-3.5 pl-1.5 text-left text-[#141311] shadow-[0_6px_18px_rgba(20,19,17,0.16)] transition-colors hover:border-[#C6A87C] hover:bg-white active:scale-98 data-[state=open]:border-[#C6A87C] data-[state=open]:bg-white focus:outline-none">
+                <DropdownMenuTrigger className="flex cursor-pointer items-center gap-2 rounded-full border border-[#C6A87C]/55 bg-[#F4F1EA] py-1 pr-3.5 pl-1.5 text-left text-[#141311] shadow-[0_6px_18px_rgba(20,19,17,0.16)] transition-colors hover:border-[#C6A87C] hover:bg-white data-[state=open]:border-[#C6A87C] data-[state=open]:bg-white focus:outline-none">
                   <UserAvatar
                     src={currentUser.avatarUrl}
                     alt={currentUser.name}
@@ -414,7 +408,7 @@ export function Navbar({ currentUser, onLogout, onLoginClick, onSignupClick }) {
                 <DropdownMenu>
                   <DropdownMenuTrigger
                     aria-label="Open menu"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/25 bg-[#1B1916] text-[#F4F1EA] transition-all duration-150 hover:border-[#C6A87C] active:scale-95"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C6A87C]/25 bg-[#1B1916] text-[#F4F1EA] transition-all duration-150 hover:border-[#C6A87C] active:scale-98"
                   >
                     <Menu className="h-5 w-5" />
                   </DropdownMenuTrigger>

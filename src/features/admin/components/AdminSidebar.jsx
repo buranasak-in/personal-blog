@@ -9,6 +9,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import { useNotifications } from "@/features/notifications/context/NotificationsContext";
 
 const ADMIN_NAV_ITEMS = [
   { to: "/admin/articles", label: "Article management", icon: FileText },
@@ -19,6 +20,8 @@ const ADMIN_NAV_ITEMS = [
 ];
 
 export function AdminSidebar({ onLogout, onCloseMobile }) {
+  const { unreadCount = 0 } = useNotifications();
+
   return (
     <aside className="flex h-full w-60 shrink-0 flex-col border-r border-[#C6A87C]/25 bg-[#141311] text-[#F4F1EA]">
       {/* Brand header */}
@@ -53,32 +56,47 @@ export function AdminSidebar({ onLogout, onCloseMobile }) {
         aria-label="Admin navigation"
         className="flex-1 space-y-1.5 px-3 py-4"
       >
-        {ADMIN_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            onClick={onCloseMobile}
-            className={({ isActive }) =>
-              `flex cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-xs font-medium tracking-[0.08em] transition ${
-                isActive
-                  ? "border-[#C6A87C]/60 bg-[#F4F1EA] text-[#141311] shadow-xs"
-                  : "border-transparent text-[#B8B1A6] hover:border-[#C6A87C]/20 hover:bg-[#1E1C19] hover:text-[#F4F1EA]"
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <Icon
-                  className={`h-4 w-4 shrink-0 ${
-                    isActive ? "text-[#8F7247]" : "text-[#C6A87C]/80"
-                  }`}
-                  strokeWidth={1.75}
-                />
-                <span className="truncate">{label}</span>
-              </>
-            )}
-          </NavLink>
-        ))}
+        {ADMIN_NAV_ITEMS.map(({ to, label, icon: Icon }) => {
+          const showBadge = to === "/admin/notifications" && unreadCount > 0;
+
+          return (
+            <NavLink
+              key={to}
+              to={to}
+              onClick={onCloseMobile}
+              className={({ isActive }) =>
+                `flex cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-xs font-medium tracking-[0.08em] transition ${
+                  isActive
+                    ? "border-[#C6A87C]/60 bg-[#F4F1EA] text-[#141311] shadow-xs"
+                    : "border-transparent text-[#B8B1A6] hover:border-[#C6A87C]/20 hover:bg-[#1E1C19] hover:text-[#F4F1EA]"
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${
+                      isActive ? "text-[#8F7247]" : "text-[#C6A87C]/80"
+                    }`}
+                    strokeWidth={1.75}
+                  />
+                  <span className="min-w-0 flex-1 truncate">{label}</span>
+                  {showBadge && (
+                    <span
+                      className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums ${
+                        isActive
+                          ? "bg-[#141311] text-[#F4F1EA]"
+                          : "bg-[#C6A87C]/20 text-[#F4F1EA]"
+                      }`}
+                    >
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  )}
+                </>
+              )}
+            </NavLink>
+          );
+        })}
       </nav>
 
       {/* Footer actions */}

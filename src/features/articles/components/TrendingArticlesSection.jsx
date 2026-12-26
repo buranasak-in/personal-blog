@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
-import { fetchTrendingPosts, getLikesCount } from "@/lib/trendingPosts";
+import { fetchTrendingPosts, getLikesCount } from "@/features/articles/services/trendingPosts";
 
 const CARD_HEIGHT_CLASSES = ["md:h-[500px]", "md:h-[440px]", "md:h-[380px]"];
 
