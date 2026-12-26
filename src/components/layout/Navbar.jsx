@@ -12,8 +12,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { UserAvatar } from "@/features/member/components/UserAvatar";
 import { NotificationDetailModal } from "@/features/notifications/components/NotificationDetailModal";
-import { useNotifications } from "@/features/notifications/context/NotificationsContext";
-import { useAuth } from "@/context/AuthContext";
+import { useNotifications } from "@/context/useNotifications";
+import { useAuth } from "@/context/useAuth";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", to: "/", hash: "" },
@@ -64,6 +64,8 @@ export function Navbar() {
   const isProgrammaticScrollRef = useRef(false);
   const scrollLockTimeoutRef = useRef(null);
 
+  const currentActiveSection = pathname === "/" ? activeSection : "";
+
   // Scroll to target after cross-route navigation
   useEffect(() => {
     const stateScrollTo = location.state?.scrollTo;
@@ -105,10 +107,7 @@ export function Navbar() {
 
   // Subtle scroll-spy on home page
   useEffect(() => {
-    if (pathname !== "/") {
-      setActiveSection("");
-      return;
-    }
+    if (pathname !== "/") return;
 
     const updateActiveSection = () => {
       if (isProgrammaticScrollRef.current) return;
@@ -243,7 +242,8 @@ export function Navbar() {
           {/* Center: Segmented Nav Pill */}
           <div className="hidden items-center gap-1 rounded-full border border-[#C6A87C]/25 bg-[#1B1916] p-1 md:flex">
             {NAV_ITEMS.map((item) => {
-              const isActive = pathname === "/" && activeSection === item.id;
+              const isActive =
+                pathname === "/" && currentActiveSection === item.id;
 
               return (
                 <Link
@@ -420,25 +420,26 @@ export function Navbar() {
                   >
                     {NAV_ITEMS.map((item) => {
                       const isActive =
-                        pathname === "/" && activeSection === item.id;
+                        pathname === "/" && currentActiveSection === item.id;
 
                       return (
                         <DropdownMenuItem
                           key={item.id}
-                          asChild
-                          className="p-0 focus:bg-transparent focus:text-inherit data-highlighted:bg-transparent data-highlighted:text-inherit"
+                          render={
+                            <Link
+                              to={
+                                item.hash ? `${item.to}#${item.hash}` : item.to
+                              }
+                              onClick={(e) => handleNavClick(e, item)}
+                            />
+                          }
+                          className={`flex w-full cursor-pointer items-center rounded-full px-4 py-2.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
+                            isActive
+                              ? "bg-[#F4F1EA] text-[#141311]!"
+                              : "bg-transparent text-[#F4F1EA]! hover:bg-[#F4F1EA]/15 hover:text-[#F4F1EA]!"
+                          }`}
                         >
-                          <Link
-                            to={item.hash ? `${item.to}#${item.hash}` : item.to}
-                            onClick={(e) => handleNavClick(e, item)}
-                            className={`flex w-full cursor-pointer items-center rounded-full px-4 py-2.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
-                              isActive
-                                ? "bg-[#F4F1EA] text-[#141311]!"
-                                : "bg-transparent text-[#F4F1EA]! hover:bg-[#F4F1EA]/15 hover:text-[#F4F1EA]!"
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
+                          {item.label}
                         </DropdownMenuItem>
                       );
                     })}

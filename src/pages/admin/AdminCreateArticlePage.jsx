@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { useAuth } from "@/context/AuthContext";
-import { useAdminContent } from "@/context/AdminContentContext";
+import { useAuth } from "@/context/useAuth";
+import { useAdminContent } from "@/context/useAdminContent";
 import { ArticleForm } from "@/features/admin/components/ArticleForm";
 
 export default function AdminCreateArticlePage() {
@@ -43,6 +43,7 @@ export default function AdminCreateArticlePage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-10 sm:py-10">
       <div className="rounded-2xl border border-[#C6A87C]/45 bg-white shadow-[0_18px_45px_rgba(20,19,17,0.08)]">
         <ArticleForm
+          key="create"
           mode="create"
           categories={categories}
           defaultAuthor={

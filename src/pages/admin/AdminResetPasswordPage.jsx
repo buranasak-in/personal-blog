@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { toast } from "sonner";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import { ResetPasswordForm } from "@/features/member/components/ResetPasswordForm";
 
 const ADMIN_RESET_FORM_ID = "admin-reset-password-form";

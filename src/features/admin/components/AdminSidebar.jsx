@@ -9,7 +9,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useNotifications } from "@/features/notifications/context/NotificationsContext";
+import { useNotifications } from "@/context/useNotifications";
 
 const ADMIN_NAV_ITEMS = [
   { to: "/admin/articles", label: "Article management", icon: FileText },

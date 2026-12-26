@@ -37,14 +37,6 @@ export function ProfileForm({
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    setName(user?.name || "");
-    setUsername(user?.username || "");
-    setBio(user?.bio || "");
-    setAvatarUrl(user?.avatarUrl || "");
-    setErrors({});
-  }, [user]);
-
-  useEffect(() => {
     return () => {
       if (saveTimerRef.current) {
         clearTimeout(saveTimerRef.current);

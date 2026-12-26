@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, Bell, CheckCheck, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
-import { useNotifications } from "@/features/notifications/context/NotificationsContext";
+import { useNotifications } from "@/context/useNotifications";
 
 export default function AdminNotificationsPage() {
   const {

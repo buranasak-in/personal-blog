@@ -1,4 +1,4 @@
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import { MemberLayout } from "@/features/member/components/MemberLayout";
 import { ResetPasswordForm } from "@/features/member/components/ResetPasswordForm";
 

@@ -1,44 +1,56 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
-import { fetchTrendingPosts, getLikesCount } from "@/features/articles/services/trendingPosts";
+import {
+  fetchTrendingPosts,
+  getLikesCount,
+} from "@/features/articles/services/trendingPosts";
 
 const CARD_HEIGHT_CLASSES = ["md:h-[500px]", "md:h-[440px]", "md:h-[380px]"];
 
+function getTopThreeByLikes(items) {
+  return [...items]
+    .sort((a, b) => getLikesCount(b) - getLikesCount(a))
+    .slice(0, 3);
+}
+
 export function TrendingArticlesSection({ articles }) {
-  const [posts, setPosts] = useState(Array.isArray(articles) ? articles : []);
-  const [loading, setLoading] = useState(!articles?.length);
+  const hasProvidedArticles = Array.isArray(articles) && articles.length > 0;
+
+  const [fetchedPosts, setFetchedPosts] = useState([]);
+  const [hasFetched, setHasFetched] = useState(false);
 
   useEffect(() => {
-    if (Array.isArray(articles) && articles.length > 0) {
-      const topThree = [...articles]
-        .sort((a, b) => getLikesCount(b) - getLikesCount(a))
-        .slice(0, 3);
-      setPosts(topThree);
-      setLoading(false);
-      return;
-    }
+    if (hasProvidedArticles) return;
 
     let cancelled = false;
-    setLoading(true);
 
     fetchTrendingPosts(3)
       .then((topThree) => {
-        if (!cancelled) setPosts(topThree);
+        if (!cancelled) {
+          setFetchedPosts(topThree);
+        }
       })
       .catch((err) => {
         console.error(err);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setHasFetched(true);
+        }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [articles]);
+  }, [hasProvidedArticles]);
 
-  if (loading) {
+  const isLoading = !hasProvidedArticles && !hasFetched;
+  const posts = hasProvidedArticles
+    ? getTopThreeByLikes(articles)
+    : fetchedPosts;
+
+  if (isLoading) {
     return (
       <section className="w-full bg-linear-to-b from-[#F6F2E9] via-[#EDE5D6] to-[#E4D9C6] px-4 pt-14 pb-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">

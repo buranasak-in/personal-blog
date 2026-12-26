@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import { ProfileForm } from "@/features/member/components/ProfileForm";
 import { showMemberSuccessToast } from "@/features/member/utils/memberToast";
 
@@ -50,6 +50,7 @@ export default function AdminProfilePage() {
 
         <ProfileForm
           formId={ADMIN_PROFILE_FORM_ID}
+          key={currentUser?.id ?? currentUser?.username ?? "guest"}
           user={currentUser}
           onSaveProfile={handleSave}
           showBio

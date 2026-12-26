@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import { AuthCardLayout } from "@/features/auth/components/AuthCardLayout";
 import { SignUpForm } from "@/features/auth/components/SignUpForm";
 import { SignUpSuccessView } from "@/features/auth/components/SignUpSuccessView";

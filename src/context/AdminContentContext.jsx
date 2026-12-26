@@ -1,16 +1,9 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   INITIAL_ADMIN_ARTICLES,
   INITIAL_ADMIN_CATEGORIES,
 } from "@/features/admin/data/mockAdminData";
-
-const AdminContentContext = createContext(null);
+import { AdminContentContext } from "./useAdminContent";
 
 export function AdminContentProvider({ children }) {
   const [articles, setArticles] = useState(INITIAL_ADMIN_ARTICLES);
@@ -81,14 +74,4 @@ export function AdminContentProvider({ children }) {
       {children}
     </AdminContentContext.Provider>
   );
-}
-
-export function useAdminContent() {
-  const context = useContext(AdminContentContext);
-  if (!context) {
-    throw new Error(
-      "useAdminContent must be used within an AdminContentProvider",
-    );
-  }
-  return context;
 }

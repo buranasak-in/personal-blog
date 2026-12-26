@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAdminContent } from "@/context/AdminContentContext";
+import { useAdminContent } from "@/context/useAdminContent";
 import { ArticleStatusBadge } from "@/features/admin/components/ArticleStatusBadge";
 import { useDialogLock } from "@/hooks/useDialogLock";
 

@@ -1,4 +1,4 @@
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import { MemberLayout } from "@/features/member/components/MemberLayout";
 import { ProfileForm } from "@/features/member/components/ProfileForm";
 
@@ -9,7 +9,11 @@ export default function ProfilePage() {
 
   return (
     <MemberLayout user={currentUser} pageTitle="Profile">
-      <ProfileForm user={currentUser} onSaveProfile={saveProfile} />
+      <ProfileForm
+        key={currentUser?.id ?? currentUser?.username ?? "guest"}
+        user={currentUser}
+        onSaveProfile={saveProfile}
+      />
     </MemberLayout>
   );
 }

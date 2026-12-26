@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pencil, Plus, Search, Trash2, Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
-import { useAdminContent } from "@/context/AdminContentContext";
+import { useAdminContent } from "@/context/useAdminContent";
 
 export default function AdminCategoriesPage() {
   const {
