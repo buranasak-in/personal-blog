@@ -108,7 +108,14 @@ function AppLayout() {
       </main>
 
       {!isAdminRoute && <Footer />}
-      <Toaster position="bottom-right" visibleToasts={1} />
+      <Toaster
+        position="bottom-right"
+        visibleToasts={1}
+        toastOptions={{
+          className:
+            "rounded-2xl border border-[#C6A87C]/45 bg-[#141311] text-[#F4F1EA] shadow-[0_18px_45px_rgba(20,19,17,0.35)]",
+        }}
+      />
     </div>
   );
 }

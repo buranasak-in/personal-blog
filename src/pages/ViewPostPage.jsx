@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
-import { SmilePlus, Copy, Check, X } from "lucide-react";
-import { toast } from "sonner";
+import { SmilePlus, Copy, Check } from "lucide-react";
+import { showAppToast } from "@/lib/appToast";
 import { formatArticleDate } from "../lib/formatDate";
 import { AuthRequiredDialog } from "../components/common/AuthRequiredDialog";
 import { DEFAULT_AUTHOR_AVATAR } from "@/features/articles/constants/articles";
@@ -110,37 +110,26 @@ export function ViewPostPage() {
         copyTimeoutRef.current = null;
       }, COPY_RESET_MS);
 
-      toast.dismiss(COPY_TOAST_ID);
-      toast.custom(
-        (t) => (
-          <div className="flex w-90 max-w-[calc(100vw-2rem)] items-start justify-between gap-3 rounded-xl border border-[#C6A87C]/50 bg-[#141311] px-5 py-4 text-[#F4F1EA] shadow-xl">
-            <div>
-              <p className="text-sm font-semibold tracking-wide text-[#C6A87C] uppercase">
-                Copied!
-              </p>
-              <p className="mt-0.5 text-sm leading-snug text-[#F4F1EA]/90">
-                This article has been copied to your clipboard.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => toast.dismiss(t)}
-              aria-label="Close notification"
-              className="cursor-pointer rounded-md p-0.5 text-[#B8B1A6] transition-colors hover:bg-white/10 hover:text-[#F4F1EA]"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-        ),
-        { id: COPY_TOAST_ID, duration: 3000 },
-      );
+      showAppToast({
+        id: COPY_TOAST_ID,
+        variant: "success",
+        title: "Copied!",
+        description: "This article has been copied to your clipboard.",
+        duration: 3000,
+      });
     } catch {
       if (copyTimeoutRef.current) {
         clearTimeout(copyTimeoutRef.current);
         copyTimeoutRef.current = null;
       }
       setCopied(false);
-      toast.error("ไม่สามารถคัดลอกลิงก์ได้");
+      showAppToast({
+        id: COPY_TOAST_ID,
+        variant: "error",
+        title: "Unable to copy link",
+        description: "ไม่สามารถคัดลอกลิงก์ได้",
+        duration: 3000,
+      });
     }
   };
 

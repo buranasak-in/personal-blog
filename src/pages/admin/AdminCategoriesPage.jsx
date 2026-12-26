@@ -1,17 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pencil, Plus, Search, Trash2, Check, X } from "lucide-react";
-import { toast } from "sonner";
+import { showAppToast } from "@/lib/appToast";
 import { Input } from "@/components/ui/input";
 import { useAdminContent } from "@/context/useAdminContent";
 
 export default function AdminCategoriesPage() {
-  const {
-    categories,
-    articles,
-    addCategory,
-    renameCategory,
-    deleteCategory,
-  } = useAdminContent();
+  const { categories, articles, addCategory, renameCategory, deleteCategory } =
+    useAdminContent();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [newCategoryName, setNewCategoryName] = useState("");
@@ -64,7 +59,11 @@ export default function AdminCategoriesPage() {
     setErrorMessage("");
     addCategory(trimmed);
     setNewCategoryName("");
-    toast.success("Category added", { id: "admin-category-toast" });
+    showAppToast({
+      id: "admin-category-toast",
+      variant: "success",
+      title: "Category added",
+    });
   };
 
   const startEdit = (category) => {
@@ -98,14 +97,20 @@ export default function AdminCategoriesPage() {
     renameCategory(oldName, trimmed);
     setEditingName(null);
     setEditingValue("");
-    toast.success("Category updated", { id: "admin-category-toast" });
+    showAppToast({
+      id: "admin-category-toast",
+      variant: "success",
+      title: "Category updated",
+    });
   };
 
   const requestDelete = (category) => {
     const usedCount = articleCountByCategory.get(category) || 0;
     if (usedCount > 0) {
-      toast.error("Cannot delete category in use", {
+      showAppToast({
         id: "admin-category-toast",
+        variant: "error",
+        title: "Cannot delete category in use",
         description: `${usedCount} article(s) still use "${category}".`,
       });
       return;
@@ -121,15 +126,21 @@ export default function AdminCategoriesPage() {
 
     const usedCount = articleCountByCategory.get(target) || 0;
     if (usedCount > 0) {
-      toast.error("Cannot delete category in use", {
+      showAppToast({
         id: "admin-category-toast",
+        variant: "error",
+        title: "Cannot delete category in use",
         description: `${usedCount} article(s) still use "${target}".`,
       });
       return;
     }
 
     deleteCategory(target);
-    toast.success("Category deleted", { id: "admin-category-toast" });
+    showAppToast({
+      id: "admin-category-toast",
+      variant: "success",
+      title: "Category deleted",
+    });
   };
 
   return (
