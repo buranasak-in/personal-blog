@@ -2,6 +2,13 @@ import { useRef, useState } from "react";
 import { Image as ImageIcon, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { validateAvatarFile } from "@/features/member/utils/memberValidation";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const INTRO_MAX_LENGTH = 120;
 
@@ -68,15 +75,13 @@ export function ArticleForm({
     );
   };
 
-  const primaryLabel = mode === "edit" ? "Save" : "Save and publish";
+  const primaryLabel = "Save and publish";
 
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        handleSaveWithStatus(
-          mode === "edit" ? initialValues?.status || "published" : "published",
-        );
+        handleSaveWithStatus("published");
       }}
       className="mx-auto max-w-4xl px-4 py-8 sm:px-10 sm:py-10"
     >
@@ -177,22 +182,32 @@ export function ArticleForm({
           >
             Category
           </label>
-          <select
-            id="article-category"
-            value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
+          <Select
+            value={category || undefined}
+            onValueChange={(nextCategory) => {
+              setCategory(nextCategory);
               if (formError) setFormError("");
             }}
-            className="h-11 w-full rounded-xl border border-[#C6A87C]/45 bg-[#FAF9F7] px-3.5 text-sm text-[#141311] transition focus:border-[#9A7B4F] focus:ring-2 focus:ring-[#C6A87C]/30 focus:outline-none"
           >
-            <option value="">Select category</option>
-            {categories.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id="article-category"
+              aria-label="Category"
+              className="h-11 w-full cursor-pointer rounded-xl border-[#C6A87C]/45 bg-[#FAF9F7] px-3.5 text-sm text-[#141311] transition focus:border-[#9A7B4F] focus:ring-2 focus:ring-[#C6A87C]/30 data-[state=open]:border-[#9A7B4F] data-[state=open]:bg-white"
+            >
+              <SelectValue placeholder="Select category" />
+            </SelectTrigger>
+            <SelectContent className="min-w-(--radix-select-trigger-width) rounded-xl border-[#C6A87C]/45 bg-[#FAF9F7] p-1.5 text-[#141311] shadow-[0_14px_36px_rgba(20,19,17,0.12)]">
+              {categories.map((item) => (
+                <SelectItem
+                  key={item}
+                  value={item}
+                  className="min-h-10 cursor-pointer rounded-lg px-3.5 py-2 text-sm text-[#141311] data-highlighted:bg-[#141311]! data-highlighted:text-[#F4F1EA]! data-highlighted:**:text-[#F4F1EA]! data-[state=checked]:bg-[#141311] data-[state=checked]:font-medium data-[state=checked]:text-[#F4F1EA]"
+                >
+                  {item}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         {/* Author name (read-only) */}

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { toast } from "sonner";
+import { showAppToast } from "@/lib/appToast";
 import { useAuth } from "@/context/useAuth";
 import { ResetPasswordForm } from "@/features/member/components/ResetPasswordForm";
 
@@ -17,8 +17,11 @@ export default function AdminResetPasswordPage() {
 
     try {
       resetPassword(newPassword);
-      toast.success("Password updated", {
+      resetPassword(newPassword);
+      showAppToast({
         id: "admin-reset-password-toast",
+        variant: "success",
+        title: "Password updated",
         description: "Your admin password has been changed.",
       });
     } finally {

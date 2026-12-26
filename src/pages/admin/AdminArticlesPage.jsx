@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, RotateCcw, Plus, Trash2, Pencil, X } from "lucide-react";
-import { toast } from "sonner";
+import { showAppToast } from "@/lib/appToast";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -71,8 +71,10 @@ export default function AdminArticlesPage() {
   const handleConfirmDelete = () => {
     if (!articleToDelete) return;
     deleteArticle(articleToDelete.id);
-    toast.success("Article deleted", {
+    showAppToast({
       id: "admin-article-toast",
+      variant: "success",
+      title: "Article deleted",
     });
     setArticleToDelete(null);
   };

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
+import { showAppToast } from "@/lib/appToast";
 import { Input } from "@/components/ui/input";
 import { validateLoginForm } from "../utils/authValidation";
 
@@ -45,38 +46,19 @@ export function LoginForm({ existingUsers = [], onSuccess }) {
   const showLoginErrorToast = ({ title, description }) => {
     if (activeToastIdRef.current) return;
 
-    const toastId = toast.custom(
-      (id) => (
-        <div className="flex w-[calc(100vw-2rem)] max-w-md items-start justify-between gap-3 rounded-xl border border-white/15 bg-[#E15566] px-5 py-4 text-white shadow-lg select-none">
-          <div>
-            <p className="text-sm font-semibold">{title}</p>
-            <p className="mt-0.5 text-xs text-white/90">{description}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              toast.dismiss(id);
-              activeToastIdRef.current = null;
-            }}
-            aria-label="Close notification"
-            className="cursor-pointer text-sm leading-none text-white/80 hover:text-white"
-          >
-            ✕
-          </button>
-        </div>
-      ),
-      {
-        id: LOGIN_ERROR_TOAST_ID,
-        duration: 4000,
-        dismissible: true,
-        onDismiss: () => {
-          activeToastIdRef.current = null;
-        },
-        onAutoClose: () => {
-          activeToastIdRef.current = null;
-        },
+    const toastId = showAppToast({
+      id: LOGIN_ERROR_TOAST_ID,
+      variant: "error",
+      title,
+      description,
+      duration: 4000,
+      onDismiss: () => {
+        activeToastIdRef.current = null;
       },
-    );
+      onAutoClose: () => {
+        activeToastIdRef.current = null;
+      },
+    });
 
     activeToastIdRef.current = toastId;
   };
@@ -130,7 +112,11 @@ export function LoginForm({ existingUsers = [], onSuccess }) {
 
       clearActiveErrorToast();
       setAuthError(false);
-      toast.success(`Welcome back, ${matchedUser.name}`);
+      showAppToast({
+        variant: "success",
+        title: "Welcome back",
+        description: matchedUser.name,
+      });
       onSuccess?.(matchedUser);
     }, 250);
   };

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
+import { showAppToast } from "@/lib/appToast";
 import { useAuth } from "@/context/useAuth";
 import { useAdminContent } from "@/context/useAdminContent";
 import { ArticleForm } from "@/features/admin/components/ArticleForm";
@@ -25,13 +25,17 @@ export default function AdminCreateArticlePage() {
     createArticle(newArticle);
 
     if (status === "draft") {
-      toast.success("Create article and saved as draft", {
+      showAppToast({
         id: "admin-article-toast",
+        variant: "success",
+        title: "Create article and saved as draft",
         description: "You can publish article later",
       });
     } else {
-      toast.success("Create article and published", {
+      showAppToast({
         id: "admin-article-toast",
+        variant: "success",
+        title: "Create article and published",
         description: "Your article has been successfully published",
       });
     }
