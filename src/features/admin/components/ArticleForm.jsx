@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Image as ImageIcon, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { validateAvatarFile } from "@/features/member/utils/memberValidation";
@@ -26,16 +26,6 @@ export function ArticleForm({
   const [content, setContent] = useState(initialValues?.content || "");
   const [imageError, setImageError] = useState("");
   const [formError, setFormError] = useState("");
-
-  useEffect(() => {
-    setThumbnailUrl(initialValues?.thumbnailUrl || "");
-    setCategory(initialValues?.category || "");
-    setTitle(initialValues?.title || "");
-    setIntroduction(initialValues?.introduction || "");
-    setContent(initialValues?.content || "");
-    setImageError("");
-    setFormError("");
-  }, [initialValues]);
 
   const authorName = initialValues?.author || defaultAuthor;
 

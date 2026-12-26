@@ -2,15 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import { Pencil, Plus, Search, Trash2, Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
-import { INITIAL_ADMIN_CATEGORIES } from "@/features/admin/data/mockAdminData";
+import { useAdminContent } from "@/context/useAdminContent";
 
-export default function AdminCategoriesPage({
-  categories = INITIAL_ADMIN_CATEGORIES,
-  articles = [],
-  onAddCategory,
-  onRenameCategory,
-  onDeleteCategory,
-}) {
+export default function AdminCategoriesPage() {
+  const {
+    categories,
+    articles,
+    addCategory,
+    renameCategory,
+    deleteCategory,
+  } = useAdminContent();
+
   const [searchQuery, setSearchQuery] = useState("");
   const [newCategoryName, setNewCategoryName] = useState("");
   const [editingName, setEditingName] = useState(null);
@@ -60,7 +62,7 @@ export default function AdminCategoriesPage({
     }
 
     setErrorMessage("");
-    onAddCategory?.(trimmed);
+    addCategory(trimmed);
     setNewCategoryName("");
     toast.success("Category added", { id: "admin-category-toast" });
   };
@@ -93,7 +95,7 @@ export default function AdminCategoriesPage({
     }
 
     setErrorMessage("");
-    onRenameCategory?.(oldName, trimmed);
+    renameCategory(oldName, trimmed);
     setEditingName(null);
     setEditingValue("");
     toast.success("Category updated", { id: "admin-category-toast" });
@@ -126,7 +128,7 @@ export default function AdminCategoriesPage({
       return;
     }
 
-    onDeleteCategory?.(target);
+    deleteCategory(target);
     toast.success("Category deleted", { id: "admin-category-toast" });
   };
 

@@ -16,6 +16,7 @@ export function useArticleSearch({
   const lastFetchedQueryRef = useRef("");
   const requestSeqRef = useRef(0);
   const resultsRef = useRef([]);
+  const prevResetSignalRef = useRef(resetSignal);
 
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
@@ -23,8 +24,6 @@ export function useArticleSearch({
   const [isSearching, setIsSearching] = useState(false);
   const [error, setError] = useState(null);
   const [activeIndex, setActiveIndex] = useState(-1);
-
-  resultsRef.current = results;
 
   const clearDebounceTimer = useCallback(() => {
     if (debounceTimerRef.current) {
@@ -45,6 +44,7 @@ export function useArticleSearch({
       clearDebounceTimer();
       abortInFlightRequest();
       lastFetchedQueryRef.current = "";
+      resultsRef.current = [];
       setQuery("");
       setResults([]);
       setIsOpen(false);
@@ -100,6 +100,7 @@ export function useArticleSearch({
         );
 
         lastFetchedQueryRef.current = trimmed;
+        resultsRef.current = matched;
         setResults(matched);
         setActiveIndex(-1);
 
@@ -111,6 +112,7 @@ export function useArticleSearch({
         }
       } catch (err) {
         if (axios.isCancel(err) || seq !== requestSeqRef.current) return;
+        resultsRef.current = [];
         setResults([]);
         setError("ไม่สามารถค้นหาบทความได้");
         setIsOpen(true);
@@ -159,8 +161,13 @@ export function useArticleSearch({
   }, [executeSearch, query]);
 
   useEffect(() => {
+    if (resetSignal === prevResetSignalRef.current) return;
+    prevResetSignalRef.current = resetSignal;
     if (resetSignal === 0) return;
-    resetSearchState({ notifyClear: false });
+
+    queueMicrotask(() => {
+      resetSearchState({ notifyClear: false });
+    });
   }, [resetSignal, resetSearchState]);
 
   useEffect(() => {

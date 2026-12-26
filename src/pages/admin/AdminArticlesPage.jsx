@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, RotateCcw, Plus, Trash2, Pencil, X } from "lucide-react";
+import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -9,39 +10,35 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { INITIAL_ADMIN_ARTICLES } from "@/features/admin/data/mockAdminData";
+import { useAdminContent } from "@/context/useAdminContent";
 import { ArticleStatusBadge } from "@/features/admin/components/ArticleStatusBadge";
+import { useDialogLock } from "@/hooks/useDialogLock";
 
-export default function AdminArticlesPage({
-  articles = INITIAL_ADMIN_ARTICLES,
-  categories: propCategories = [],
-  onDeleteArticle,
-}) {
+export default function AdminArticlesPage() {
+  const {
+    articles,
+    categories: adminCategories,
+    deleteArticle,
+  } = useAdminContent();
+
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [articleToDelete, setArticleToDelete] = useState(null);
 
-  useEffect(() => {
-    if (!articleToDelete) return;
-
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") setArticleToDelete(null);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [articleToDelete]);
+  useDialogLock(Boolean(articleToDelete), () => setArticleToDelete(null));
 
   const categories = useMemo(() => {
     const unique = new Set([
-      ...propCategories,
+      ...adminCategories,
       ...articles.map((item) => item.category).filter(Boolean),
     ]);
     return ["all", ...Array.from(unique)];
-  }, [articles, propCategories]);
+  }, [articles, adminCategories]);
 
   const filteredArticles = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
+    const normalizedCategory = categoryFilter.toLowerCase();
 
     return articles.filter((article) => {
       const matchesSearch =
@@ -53,7 +50,8 @@ export default function AdminArticlesPage({
         statusFilter === "all" || article.status === statusFilter;
 
       const matchesCategory =
-        categoryFilter === "all" || article.category === categoryFilter;
+        categoryFilter === "all" ||
+        (article.category ?? "").toLowerCase() === normalizedCategory;
 
       return matchesSearch && matchesStatus && matchesCategory;
     });
@@ -72,9 +70,21 @@ export default function AdminArticlesPage({
 
   const handleConfirmDelete = () => {
     if (!articleToDelete) return;
-    onDeleteArticle?.(articleToDelete.id);
+    deleteArticle(articleToDelete.id);
+    toast.success("Article deleted", {
+      id: "admin-article-toast",
+    });
     setArticleToDelete(null);
   };
+
+  const STATUS_LABELS = {
+    all: "All statuses",
+    published: "Published",
+    draft: "Draft",
+  };
+
+  const getCategoryLabel = (category) =>
+    category === "all" ? "All categories" : category;
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:px-10 sm:py-10">
@@ -127,44 +137,59 @@ export default function AdminArticlesPage({
           </div>
         </div>
 
+        {/* Filter by status */}
         <div className="lg:col-span-3">
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger
               aria-label="Filter by status"
-              className="h-11 w-full cursor-pointer rounded-xl border-[#C6A87C]/45 bg-[#FAF9F7] px-3.5 text-sm text-[#141311] transition focus:border-[#9A7B4F] focus:ring-[#C6A87C]/30 active:scale-98"
+              className="h-12 w-full cursor-pointer rounded-xl border-[#C6A87C]/45 bg-[#FAF9F7] px-4 text-base text-[#141311] transition focus:border-[#9A7B4F] focus:ring-[#C6A87C]/30 active:scale-98"
             >
-              <SelectValue placeholder="All statuses" />
+              <SelectValue placeholder="All statuses">
+                {STATUS_LABELS[statusFilter] ?? statusFilter}
+              </SelectValue>
             </SelectTrigger>
-            <SelectContent className="border-[#C6A87C]/40 bg-[#F4F1EA] text-[#141311]">
-              <SelectItem value="all" className="cursor-pointer">
+            <SelectContent className="min-w-(--radix-select-trigger-width) border-[#C6A87C]/40 bg-[#F4F1EA] p-1.5 text-[#141311]">
+              <SelectItem
+                value="all"
+                className="cursor-pointer rounded-lg py-2.5 pr-9 pl-3 text-sm sm:text-base"
+              >
                 All statuses
               </SelectItem>
-              <SelectItem value="published" className="cursor-pointer">
+              <SelectItem
+                value="published"
+                className="cursor-pointer rounded-lg py-2.5 pr-9 pl-3 text-sm sm:text-base"
+              >
                 Published
               </SelectItem>
-              <SelectItem value="draft" className="cursor-pointer">
+              <SelectItem
+                value="draft"
+                className="cursor-pointer rounded-lg py-2.5 pr-9 pl-3 text-sm sm:text-base"
+              >
                 Draft
               </SelectItem>
             </SelectContent>
           </Select>
         </div>
 
+        {/* Filter by category */}
         <div className="lg:col-span-3">
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
             <SelectTrigger
               aria-label="Filter by category"
-              className="h-11 w-full cursor-pointer rounded-xl border-[#C6A87C]/45 bg-[#FAF9F7] px-3.5 text-sm text-[#141311] transition focus:border-[#9A7B4F] focus:ring-[#C6A87C]/30 active:scale-98"
+              className="h-12 w-full cursor-pointer rounded-xl border-[#C6A87C]/45 bg-[#FAF9F7] px-4 text-base text-[#141311] transition focus:border-[#9A7B4F] focus:ring-[#C6A87C]/30 active:scale-98"
             >
-              <SelectValue placeholder="All categories" />
+              <SelectValue placeholder="All categories">
+                {getCategoryLabel(categoryFilter)}
+              </SelectValue>
             </SelectTrigger>
-            <SelectContent className="border-[#C6A87C]/40 bg-[#F4F1EA] text-[#141311]">
+            <SelectContent className="min-w-(--radix-select-trigger-width) border-[#C6A87C]/40 bg-[#F4F1EA] p-1.5 text-[#141311]">
               {categories.map((category) => (
                 <SelectItem
                   key={category}
                   value={category}
-                  className="cursor-pointer"
+                  className="cursor-pointer rounded-lg py-2.5 pr-9 pl-3 text-sm sm:text-base"
                 >
-                  {category === "all" ? "All categories" : category}
+                  {getCategoryLabel(category)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -213,16 +238,14 @@ export default function AdminArticlesPage({
                         >
                           <Pencil className="h-4 w-4" />
                         </Link>
-                        {onDeleteArticle && (
-                          <button
-                            type="button"
-                            onClick={() => setArticleToDelete(article)}
-                            aria-label={`Delete ${article.title}`}
-                            className="cursor-pointer rounded-lg p-1.5 text-[#6E6A63] transition hover:bg-[#FEF3F2] hover:text-[#B42318] active:scale-98"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => setArticleToDelete(article)}
+                          aria-label={`Delete ${article.title}`}
+                          className="cursor-pointer rounded-lg p-1.5 text-[#6E6A63] transition hover:bg-[#FEF3F2] hover:text-[#B42318] active:scale-98"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
                       </div>
                     </td>
                   </tr>

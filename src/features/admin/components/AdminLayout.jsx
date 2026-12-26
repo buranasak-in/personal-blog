@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { Menu } from "lucide-react";
+import { useAuth } from "@/context/useAuth";
 import { AdminSidebar } from "./AdminSidebar";
 
-export function AdminLayout({ onLogout }) {
+export function AdminLayout() {
+  const { logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export function AdminLayout({ onLogout }) {
       {/* Desktop / Tablet sidebar */}
       <div className="hidden md:block">
         <div className="sticky top-0 h-screen overflow-y-auto">
-          <AdminSidebar onLogout={onLogout} />
+          <AdminSidebar onLogout={logout} />
         </div>
       </div>
 
@@ -43,7 +45,7 @@ export function AdminLayout({ onLogout }) {
         >
           <div className="max-w-[80vw] shrink-0">
             <AdminSidebar
-              onLogout={onLogout}
+              onLogout={logout}
               onCloseMobile={() => setMobileOpen(false)}
             />
           </div>
