@@ -1,18 +1,20 @@
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/useAuth";
 import { AuthCardLayout } from "@/features/auth/components/AuthCardLayout";
 import { LoginForm } from "@/features/auth/components/LoginForm";
 
-export default function LoginPage({ existingUsers, onLoginSuccess }) {
+export default function LoginPage() {
   const navigate = useNavigate();
+  const { users, login } = useAuth();
 
   const handleSuccess = (user) => {
-    onLoginSuccess?.(user);
+    login(user);
     navigate(user?.role === "admin" ? "/admin" : "/", { replace: true });
   };
 
   return (
     <AuthCardLayout title="Log in" eyebrow="Welcome Back">
-      <LoginForm existingUsers={existingUsers} onSuccess={handleSuccess} />
+      <LoginForm existingUsers={users} onSuccess={handleSuccess} />
     </AuthCardLayout>
   );
 }

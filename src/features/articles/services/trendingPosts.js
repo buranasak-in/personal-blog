@@ -1,4 +1,5 @@
-const API_BASE_URL = "https://blog-post-project-api.vercel.app";
+import { ARTICLES_API_URL } from "@/features/articles/constants/articles";
+import { extractPostsList } from "@/features/articles/utils/searchArticles";
 
 export function getLikesCount(post) {
   const raw =
@@ -14,20 +15,14 @@ export function getLikesCount(post) {
   return Number.isFinite(num) ? num : 0;
 }
 
-export async function fetchTrendingPosts(limit = 3) {
-  const res = await fetch(`${API_BASE_URL}/posts`);
+export async function fetchTrendingPosts(limit = 3, { signal } = {}) {
+  const res = await fetch(ARTICLES_API_URL, { signal });
   if (!res.ok) {
     throw new Error(`Failed to fetch posts: ${res.status}`);
   }
 
   const data = await res.json();
-  const list = Array.isArray(data)
-    ? data
-    : Array.isArray(data?.posts)
-      ? data.posts
-      : Array.isArray(data?.data)
-        ? data.data
-        : [];
+  const list = extractPostsList(data);
 
   return [...list]
     .sort((a, b) => getLikesCount(b) - getLikesCount(a))

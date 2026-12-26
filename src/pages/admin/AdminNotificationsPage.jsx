@@ -3,10 +3,17 @@ import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, Bell, CheckCheck, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
-import { INITIAL_NOTIFICATIONS } from "@/features/admin/data/mockAdminData";
+import { useNotifications } from "@/context/useNotifications";
 
 export default function AdminNotificationsPage() {
-  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+  const {
+    notifications,
+    unreadCount,
+    markAsRead,
+    markAllAsRead,
+    removeNotification,
+  } = useNotifications();
+
   const [filter, setFilter] = useState("all"); // "all" | "unread"
   const [selectedNotification, setSelectedNotification] = useState(null);
 
@@ -17,11 +24,6 @@ export default function AdminNotificationsPage() {
     setSelectedNotification(null);
     navigate(item.targetPath);
   };
-
-  const unreadCount = useMemo(
-    () => notifications.filter((item) => !item.read).length,
-    [notifications],
-  );
 
   const visibleNotifications = useMemo(() => {
     if (filter === "unread") {
@@ -47,29 +49,23 @@ export default function AdminNotificationsPage() {
     };
   }, [selectedNotification]);
 
-  const handleMarkAsRead = (id) => {
-    setNotifications((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, read: true } : item)),
-    );
-  };
-
   const handleOpenNotification = (item) => {
     setSelectedNotification({ ...item, read: true });
     if (!item.read) {
-      handleMarkAsRead(item.id);
+      markAsRead(item.id);
     }
   };
 
   const handleMarkAllAsRead = () => {
     if (unreadCount === 0) return;
-    setNotifications((prev) => prev.map((item) => ({ ...item, read: true })));
+    markAllAsRead();
     toast.success("All notifications marked as read", {
       id: "admin-notification-toast",
     });
   };
 
   const handleDelete = (id) => {
-    setNotifications((prev) => prev.filter((item) => item.id !== id));
+    removeNotification(id);
     if (selectedNotification?.id === id) {
       setSelectedNotification(null);
     }
@@ -165,7 +161,7 @@ export default function AdminNotificationsPage() {
                       {item.title}
                     </p>
                     <span className="text-xs text-[#8F7247]">
-                      {item.createdAt}
+                      {item.timeLabel || item.createdAt}
                     </span>
                   </div>
                   <p className="text-sm text-[#6E6A63]">{item.description}</p>
@@ -222,7 +218,8 @@ export default function AdminNotificationsPage() {
                   {selectedNotification.title}
                 </h2>
                 <p className="mt-1 text-xs text-[#6E6A63]">
-                  {selectedNotification.createdAt}
+                  {selectedNotification.timeLabel ||
+                    selectedNotification.createdAt}
                 </p>
               </div>
 

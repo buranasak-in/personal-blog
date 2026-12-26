@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/useAuth";
 import { AuthCardLayout } from "@/features/auth/components/AuthCardLayout";
 import { SignUpForm } from "@/features/auth/components/SignUpForm";
 import { SignUpSuccessView } from "@/features/auth/components/SignUpSuccessView";
 
-export default function SignUpPage({ existingUsers, onRegister }) {
+export default function SignUpPage() {
   const navigate = useNavigate();
+  const { users, registerUser } = useAuth();
   const [isSuccess, setIsSuccess] = useState(false);
 
   return (
@@ -16,8 +18,8 @@ export default function SignUpPage({ existingUsers, onRegister }) {
         />
       ) : (
         <SignUpForm
-          existingUsers={existingUsers}
-          onRegister={onRegister}
+          existingUsers={users}
+          onRegister={registerUser}
           onSuccess={() => setIsSuccess(true)}
         />
       )}
